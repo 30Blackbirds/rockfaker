@@ -1,4 +1,5 @@
 import type { RockstarLocale } from "../../core/types.js";
+import { worldNames } from "../world-names.js";
 
 const en: RockstarLocale = {
   code: "en",
@@ -53,6 +54,7 @@ const en: RockstarLocale = {
       { value: "Love", weight: 2 },
     ],
     prefix: ["Dr.", "DJ", "MC", "Lil'", "The Notorious", "Big"],
+    worldNames,
     suffix: ["Jr.", "III", "the Destroyer", "von Shred"],
   },
   band: {

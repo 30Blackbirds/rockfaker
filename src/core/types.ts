@@ -12,6 +12,8 @@ export interface RockstarLocale {
     lastName: DataSource<string>;
     prefix?: DataSource<string>;
     suffix?: DataSource<string>;
+    /** Full names of world-famous musicians (used for demo members when present). */
+    worldNames?: string[];
   };
   band: {
     name: DataSource<string>;

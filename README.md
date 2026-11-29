@@ -143,7 +143,7 @@ const members = faker.education.members(orgs[0], { admins: 1, teachers: 2, learn
 const bundle = faker.education.demoBundle(); // orgs, members, courses, lessons, quizzes, attempts
 ```
 
-Emails use `<org slug>.example.test` (reserved test TLD). The committed bundle is
+Members carry world-famous musician names (pass `{ names: "locale" }` for locale names). Emails use `<org slug>.example.test` (reserved test TLD), ASCII only. The committed bundle is
 `fixtures/education/demo.seed-42.json`; regenerate with `bun run fixtures:gen`.
 Quizzes are general music questions and are not matched to a lesson's topic.
 

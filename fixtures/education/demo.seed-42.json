@@ -13,92 +13,92 @@
       "members": [
         {
           "id": "org-1-user-1",
-          "name": "Søren Graham",
-          "email": "soeren.graham@musikskolen.example.test",
+          "name": "Billie Joe Armstrong",
+          "email": "billie.joe.armstrong@musikskolen.example.test",
           "role": "admin"
         },
         {
           "id": "org-1-user-2",
-          "name": "Jesper Thomsen",
-          "email": "jesper.thomsen@musikskolen.example.test",
+          "name": "Roger Daltrey",
+          "email": "roger.daltrey@musikskolen.example.test",
           "role": "teacher"
         },
         {
           "id": "org-1-user-3",
-          "name": "Morten Sørensen",
-          "email": "morten.soerensen@musikskolen.example.test",
+          "name": "Chuck Berry",
+          "email": "chuck.berry@musikskolen.example.test",
           "role": "teacher"
         },
         {
           "id": "org-1-user-4",
-          "name": "Poul Larsen",
-          "email": "poul.larsen@musikskolen.example.test",
+          "name": "Ozzy Osbourne",
+          "email": "ozzy.osbourne@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-5",
-          "name": "DJ Rasmus Christensen",
-          "email": "dj.rasmus.christensen@musikskolen.example.test",
+          "name": "Lemmy Kilmister",
+          "email": "lemmy.kilmister@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-6",
-          "name": "Volbeat Ulrich",
-          "email": "volbeat.ulrich@musikskolen.example.test",
+          "name": "Patti Smith",
+          "email": "patti.smith@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-7",
-          "name": "Dr. Lars Dickow",
-          "email": "dr.lars.dickow@musikskolen.example.test",
+          "name": "Tina Turner",
+          "email": "tina.turner@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-8",
-          "name": "Dr. Mø Graham",
-          "email": "dr.moe.graham@musikskolen.example.test",
+          "name": "Neil Young",
+          "email": "neil.young@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-9",
-          "name": "Volbeat Graham",
-          "email": "volbeat.graham@musikskolen.example.test",
+          "name": "Ringo Starr",
+          "email": "ringo.starr@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-10",
-          "name": "Dr. Bjørk Øland",
-          "email": "dr.bjoerk.oeland@musikskolen.example.test",
+          "name": "Joey Ramone",
+          "email": "joey.ramone@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-11",
-          "name": "Agnes Hedegaard",
-          "email": "agnes.hedegaard@musikskolen.example.test",
+          "name": "Nina Simone",
+          "email": "nina.simone@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-12",
-          "name": "Rasmus Larsen",
-          "email": "rasmus.larsen@musikskolen.example.test",
+          "name": "Elvis Presley",
+          "email": "elvis.presley@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-13",
-          "name": "Lukas Thomsen",
-          "email": "lukas.thomsen@musikskolen.example.test",
+          "name": "Eddie Van Halen",
+          "email": "eddie.van.halen@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-14",
-          "name": "Morten Dickow",
-          "email": "morten.dickow@musikskolen.example.test",
+          "name": "Kurt Cobain",
+          "email": "kurt.cobain@musikskolen.example.test",
           "role": "learner"
         },
         {
           "id": "org-1-user-15",
-          "name": "Lars Ørsted",
-          "email": "lars.oersted@musikskolen.example.test",
+          "name": "John Lennon",
+          "email": "john.lennon@musikskolen.example.test",
           "role": "learner"
         }
       ],
@@ -106,37 +106,36 @@
         {
           "id": "org-1-course-1",
           "slug": "musikskolen-course-1",
-          "title": "Biologi — cellebiologi",
+          "title": "Matematik A — differentialregning",
           "moduleTitle": "Dybdegående gennemgang",
-          "subject": "Matematik",
-          "instructor": "Jesper Thomsen",
+          "subject": "Fysik",
+          "instructor": "Roger Daltrey",
           "lessons": [
             {
               "id": "org-1-course-1-lesson-1",
               "courseId": "org-1-course-1",
               "title": "Rytme og puls — hold takten som Lars Ulrich",
               "slug": "rytme-og-puls-hold-takten-som-lars-ulrich",
-              "body": "Producere lytter efter *det, der mangler*. Lyt til Volbeat og tæl lagene.\n\n- Hvad er foran?\n- Hvad er langt tilbage?",
+              "body": "Dynamik gør musik levende. Spil samme takt tre gange: **piano**, **mezzoforte**, **forte**.\n\n- Lyt efter forskellen\n- Spar på fortissimo",
               "order": 1,
               "quiz": {
                 "id": "org-1-course-1-lesson-1-quiz",
                 "lessonId": "org-1-course-1-lesson-1",
-                "question": "Hvor mange fortegn har C-dur?",
+                "question": "Hvilket band står bag sangen \"Kvinde min\"?",
                 "options": [
-                  "Ét b",
-                  "Ét kryds",
-                  "To kryds",
-                  "Ingen"
+                  "D-A-D",
+                  "Gasolin'",
+                  "Nephew"
                 ],
-                "correctIndex": 3
+                "correctIndex": 1
               }
             },
             {
               "id": "org-1-course-1-lesson-2",
               "courseId": "org-1-course-1",
-              "title": "Harmonier i flere stemmer",
-              "slug": "harmonier-i-flere-stemmer",
-              "body": "Dynamik gør musik levende. Spil samme takt tre gange: **piano**, **mezzoforte**, **forte**.\n\n- Lyt efter forskellen\n- Spar på fortissimo",
+              "title": "Lyt som en producer",
+              "slug": "lyt-som-en-producer",
+              "body": "Nerver er energi i forkert tøj. Tag tre dybe vejrtrækninger, inden du går på scenen.\n\n- Kend første akkord\n- Smil på første linje",
               "order": 2,
               "quiz": {
                 "id": "org-1-course-1-lesson-2-quiz",
@@ -153,9 +152,9 @@
             {
               "id": "org-1-course-1-lesson-3",
               "courseId": "org-1-course-1",
-              "title": "Lyt som en producer",
-              "slug": "lyt-som-en-producer",
-              "body": "En tekst skal kunne synges uden at snuble. Læs den højt, som Kim Larsen ville have gjort.\n\n- Korte linjer\n- Billeder frem for forklaringer",
+              "title": "Tekster der sidder fast som en Gasolin'-melodi",
+              "slug": "tekster-der-sidder-fast-som-en-gasolin-melodi",
+              "body": "Producere lytter efter *det, der mangler*. Lyt til Volbeat og tæl lagene.\n\n- Hvad er foran?\n- Hvad er langt tilbage?",
               "order": 3,
               "quiz": {
                 "id": "org-1-course-1-lesson-3-quiz",
@@ -175,10 +174,10 @@
         {
           "id": "org-1-course-2",
           "slug": "musikskolen-course-2",
-          "title": "Dansk skriftlig",
-          "moduleTitle": "Introduktion",
-          "subject": "Historie",
-          "instructor": "Morten Sørensen",
+          "title": "Matematik A — differentialregning",
+          "moduleTitle": "Øvelser og repetition",
+          "subject": "Fysik",
+          "instructor": "Chuck Berry",
           "lessons": [
             {
               "id": "org-1-course-2-lesson-1",
@@ -243,10 +242,10 @@
         {
           "id": "org-1-course-3",
           "slug": "musikskolen-course-3",
-          "title": "Matematik A — differentialregning",
-          "moduleTitle": "Case og analyse",
-          "subject": "Idræt",
-          "instructor": "Jesper Thomsen",
+          "title": "Idræt — holdtræning",
+          "moduleTitle": "Øvelser og repetition",
+          "subject": "Samfundsfag",
+          "instructor": "Roger Daltrey",
           "lessons": [
             {
               "id": "org-1-course-3-lesson-1",
@@ -311,10 +310,10 @@
         {
           "id": "org-1-course-4",
           "slug": "musikskolen-course-4",
-          "title": "Kemi — organiske forbindelser",
-          "moduleTitle": "Quiz og test",
-          "subject": "Dansk",
-          "instructor": "Morten Sørensen",
+          "title": "Dansk skriftlig",
+          "moduleTitle": "Dybdegående gennemgang",
+          "subject": "Kemi",
+          "instructor": "Chuck Berry",
           "lessons": [
             {
               "id": "org-1-course-4-lesson-1",
@@ -880,92 +879,92 @@
       "members": [
         {
           "id": "org-2-user-1",
-          "name": "Jesper Obel",
-          "email": "jesper.obel@sangakademiet.example.test",
+          "name": "Jim Morrison",
+          "email": "jim.morrison@sangakademiet.example.test",
           "role": "admin"
         },
         {
           "id": "org-2-user-2",
-          "name": "Karen Nørgaard",
-          "email": "karen.noergaard@sangakademiet.example.test",
+          "name": "Jimi Hendrix",
+          "email": "jimi.hendrix@sangakademiet.example.test",
           "role": "teacher"
         },
         {
           "id": "org-2-user-3",
-          "name": "Lukas Ulrich",
-          "email": "lukas.ulrich@sangakademiet.example.test",
+          "name": "Mick Jagger",
+          "email": "mick.jagger@sangakademiet.example.test",
           "role": "teacher"
         },
         {
           "id": "org-2-user-4",
-          "name": "Nikolaj Dickow",
-          "email": "nikolaj.dickow@sangakademiet.example.test",
+          "name": "Lou Reed",
+          "email": "lou.reed@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-5",
-          "name": "Anders Øland",
-          "email": "anders.oeland@sangakademiet.example.test",
+          "name": "Patti Smith",
+          "email": "patti.smith@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-6",
-          "name": "Volbeat Christensen",
-          "email": "volbeat.christensen@sangakademiet.example.test",
+          "name": "Ozzy Osbourne",
+          "email": "ozzy.osbourne@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-7",
-          "name": "Nanna Graham Jr.",
-          "email": "nanna.graham.jr@sangakademiet.example.test",
+          "name": "Iggy Pop",
+          "email": "iggy.pop@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-8",
-          "name": "Mikael Ulrich",
-          "email": "mikael.ulrich@sangakademiet.example.test",
+          "name": "Dave Grohl",
+          "email": "dave.grohl@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-9",
-          "name": "Mø Øland",
-          "email": "moe.oeland@sangakademiet.example.test",
+          "name": "Billie Joe Armstrong",
+          "email": "billie.joe.armstrong@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-10",
-          "name": "Volbeat Nørgaard",
-          "email": "volbeat.noergaard@sangakademiet.example.test",
+          "name": "Tom Petty",
+          "email": "tom.petty@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-11",
-          "name": "Søren Rasmussen",
-          "email": "soeren.rasmussen@sangakademiet.example.test",
+          "name": "Nina Simone",
+          "email": "nina.simone@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-12",
-          "name": "Rasmus Ørsted",
-          "email": "rasmus.oersted@sangakademiet.example.test",
+          "name": "John Lennon",
+          "email": "john.lennon@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-13",
-          "name": "Agnes Christensen",
-          "email": "agnes.christensen@sangakademiet.example.test",
+          "name": "Chuck Berry",
+          "email": "chuck.berry@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-14",
-          "name": "Dr. Mø Ulrich",
-          "email": "dr.moe.ulrich@sangakademiet.example.test",
+          "name": "Bruce Springsteen",
+          "email": "bruce.springsteen@sangakademiet.example.test",
           "role": "learner"
         },
         {
           "id": "org-2-user-15",
-          "name": "MC Anders Ulrich",
-          "email": "mc.anders.ulrich@sangakademiet.example.test",
+          "name": "Stevie Nicks",
+          "email": "stevie.nicks@sangakademiet.example.test",
           "role": "learner"
         }
       ],
@@ -974,68 +973,66 @@
           "id": "org-2-course-1",
           "slug": "sangakademiet-course-1",
           "title": "Matematik A — differentialregning",
-          "moduleTitle": "Case og analyse",
-          "subject": "Biologi",
-          "instructor": "Karen Nørgaard",
+          "moduleTitle": "Eksamenstræning",
+          "subject": "Oldtidskundskab",
+          "instructor": "Jimi Hendrix",
           "lessons": [
             {
               "id": "org-2-course-1-lesson-1",
               "courseId": "org-2-course-1",
               "title": "Rytme og puls — hold takten som Lars Ulrich",
               "slug": "rytme-og-puls-hold-takten-som-lars-ulrich",
-              "body": "Nerver er energi i forkert tøj. Tag tre dybe vejrtrækninger, inden du går på scenen.\n\n- Kend første akkord\n- Smil på første linje",
+              "body": "En tekst skal kunne synges uden at snuble. Læs den højt, som Kim Larsen ville have gjort.\n\n- Korte linjer\n- Billeder frem for forklaringer",
               "order": 1,
               "quiz": {
                 "id": "org-2-course-1-lesson-1-quiz",
                 "lessonId": "org-2-course-1-lesson-1",
-                "question": "Hvor mange fortegn har C-dur?",
+                "question": "Hvilket band spillede \"Smoke on the Water\"?",
                 "options": [
-                  "Ét b",
-                  "To kryds",
-                  "Ingen",
-                  "Ét kryds"
+                  "Black Sabbath",
+                  "Queen",
+                  "Led Zeppelin",
+                  "Deep Purple"
                 ],
-                "correctIndex": 2
+                "correctIndex": 3
               }
             },
             {
               "id": "org-2-course-1-lesson-2",
               "courseId": "org-2-course-1",
-              "title": "Tre akkorder og sandheden",
-              "slug": "tre-akkorder-og-sandheden",
-              "body": "Øv i korte, fokuserede blokke med en klar opgave.\n\n1. Opvarmning\n2. Det svære afsnit langsomt\n3. Spil det hele igennem",
+              "title": "Tekster der sidder fast som en Gasolin'-melodi",
+              "slug": "tekster-der-sidder-fast-som-en-gasolin-melodi",
+              "body": "Nerver er energi i forkert tøj. Tag tre dybe vejrtrækninger, inden du går på scenen.\n\n- Kend første akkord\n- Smil på første linje",
               "order": 2,
               "quiz": {
                 "id": "org-2-course-1-lesson-2-quiz",
                 "lessonId": "org-2-course-1-lesson-2",
-                "question": "Hvor mange strenge har en standardguitar?",
+                "question": "Hvor mange slag er der i en 4/4-takt?",
                 "options": [
-                  "7",
                   "4",
                   "6",
-                  "5"
+                  "2"
                 ],
-                "correctIndex": 2
+                "correctIndex": 0
               }
             },
             {
               "id": "org-2-course-1-lesson-3",
               "courseId": "org-2-course-1",
-              "title": "Dynamik: fra hvisken til brøl",
-              "slug": "dynamik-fra-hvisken-til-broel",
-              "body": "Et godt riff kan nynnes. Prøv at synge det, før du spiller det, som i **D-A-D**'s bedste øjeblikke.\n\n- Gentag det\n- Varier det en smule",
+              "title": "Fra riff til omkvæd",
+              "slug": "fra-riff-til-omkvaed",
+              "body": "Find pulsen først. Tæl **1-2-3-4** og klap med, som om hele Roskilde Festival kigger med.\n\n- Start langsomt\n- Hold tempoet, ikke tempo-trangen",
               "order": 3,
               "quiz": {
                 "id": "org-2-course-1-lesson-3-quiz",
                 "lessonId": "org-2-course-1-lesson-3",
-                "question": "Hvor mange fortegn har C-dur?",
+                "question": "Hvad betyder det italienske tempobegreb \"allegro\"?",
                 "options": [
-                  "Ét kryds",
-                  "Ingen",
-                  "Ét b",
-                  "To kryds"
+                  "Langsomt og tungt",
+                  "Blidt",
+                  "Hurtigt og livligt"
                 ],
-                "correctIndex": 1
+                "correctIndex": 2
               }
             }
           ]
@@ -1043,27 +1040,26 @@
         {
           "id": "org-2-course-2",
           "slug": "sangakademiet-course-2",
-          "title": "Historie — den kolde krig",
-          "moduleTitle": "Grundbegreber",
-          "subject": "Samfundsfag",
-          "instructor": "Lukas Ulrich",
+          "title": "Biologi — cellebiologi",
+          "moduleTitle": "Introduktion",
+          "subject": "Biologi",
+          "instructor": "Mick Jagger",
           "lessons": [
             {
               "id": "org-2-course-2-lesson-1",
               "courseId": "org-2-course-2",
-              "title": "Rytme og puls — hold takten som Lars Ulrich",
-              "slug": "rytme-og-puls-hold-takten-som-lars-ulrich",
-              "body": "Tre akkorder rækker langt. Spil dem i rækkefølge og lyt efter, hvornår omkvædet *lander*.\n\n- Grundtonen er hjemme\n- Dominanten vil videre",
+              "title": "Fra riff til omkvæd",
+              "slug": "fra-riff-til-omkvaed",
+              "body": "Soundcheck er øvelse i at lytte, ikke i at spille højt.\n\n1. Bed om lidt mere i monitoren\n2. Sig *tak* til lydmanden",
               "order": 1,
               "quiz": {
                 "id": "org-2-course-2-lesson-1-quiz",
                 "lessonId": "org-2-course-2-lesson-1",
-                "question": "Hvad betyder det italienske tempobegreb \"allegro\"?",
+                "question": "Hvilket band står bag sangen \"Kvinde min\"?",
                 "options": [
-                  "Langsomt og tungt",
-                  "Blidt",
-                  "Hurtigt og livligt",
-                  "Stærkt"
+                  "Nephew",
+                  "Aqua",
+                  "Gasolin'"
                 ],
                 "correctIndex": 2
               }
@@ -1071,9 +1067,9 @@
             {
               "id": "org-2-course-2-lesson-2",
               "courseId": "org-2-course-2",
-              "title": "Tekster der sidder fast som en Gasolin'-melodi",
-              "slug": "tekster-der-sidder-fast-som-en-gasolin-melodi",
-              "body": "Soundcheck er øvelse i at lytte, ikke i at spille højt.\n\n1. Bed om lidt mere i monitoren\n2. Sig *tak* til lydmanden",
+              "title": "Rytme og puls — hold takten som Lars Ulrich",
+              "slug": "rytme-og-puls-hold-takten-som-lars-ulrich",
+              "body": "En tekst skal kunne synges uden at snuble. Læs den højt, som Kim Larsen ville have gjort.\n\n- Korte linjer\n- Billeder frem for forklaringer",
               "order": 2,
               "quiz": {
                 "id": "org-2-course-2-lesson-2-quiz",
@@ -1090,8 +1086,8 @@
             {
               "id": "org-2-course-2-lesson-3",
               "courseId": "org-2-course-2",
-              "title": "Tre akkorder og sandheden",
-              "slug": "tre-akkorder-og-sandheden",
+              "title": "Sådan øver du smart, ikke bare længe",
+              "slug": "saadan-oever-du-smart-ikke-bare-laenge",
               "body": "Nerver er energi i forkert tøj. Tag tre dybe vejrtrækninger, inden du går på scenen.\n\n- Kend første akkord\n- Smil på første linje",
               "order": 3,
               "quiz": {
@@ -1111,10 +1107,10 @@
         {
           "id": "org-2-course-3",
           "slug": "sangakademiet-course-3",
-          "title": "Kemi — organiske forbindelser",
-          "moduleTitle": "Quiz og test",
-          "subject": "Kemi",
-          "instructor": "Karen Nørgaard",
+          "title": "Fysik — mekanik og energi",
+          "moduleTitle": "Opsamling",
+          "subject": "Fysik",
+          "instructor": "Jimi Hendrix",
           "lessons": [
             {
               "id": "org-2-course-3-lesson-1",
@@ -1180,10 +1176,10 @@
         {
           "id": "org-2-course-4",
           "slug": "sangakademiet-course-4",
-          "title": "Kemi — organiske forbindelser",
-          "moduleTitle": "Grundbegreber",
-          "subject": "Dansk",
-          "instructor": "Lukas Ulrich",
+          "title": "Samfundsfag — velfærdsstaten",
+          "moduleTitle": "Case og analyse",
+          "subject": "Engelsk",
+          "instructor": "Mick Jagger",
           "lessons": [
             {
               "id": "org-2-course-4-lesson-1",
