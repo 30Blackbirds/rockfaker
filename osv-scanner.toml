@@ -4,16 +4,5 @@
 # and "temporary" turns permanent without anyone deciding it. When the date
 # passes, `scripts/check-osv-ignore-expiry.py` fails and forces the decision again.
 #
-# Both entries are transitive via the dev dependency @mockoon/cli. rockfaker has
-# `dependencies: {}` and is not published, so the exposure is a dev tool, not a
-# runtime surface. Fixing either needs a major-version override of a transitive package.
-
-[[IgnoredVulns]]
-id = "GHSA-qxc2-j82w-r537"
-ignoreUntil = 2026-12-29
-reason = "transitive via @mockoon/cli (@faker-js/faker@9.9.0); fix needs major 10.x, no upstream fix in @mockoon/cli 9.10.0"
-
-[[IgnoredVulns]]
-id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2026-12-29
-reason = "transitive via @mockoon/cli (minimatch@10.2.5); fix needs major 11.x, no upstream fix in @mockoon/cli 9.10.0"
+# No accepts at the moment: the scan is clean. Add a [[IgnoredVulns]] entry with
+# id, ignoreUntil and reason only for a vulnerability that cannot be fixed yet.
