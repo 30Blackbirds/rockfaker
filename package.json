@@ -1,7 +1,7 @@
 {
   "name": "rockfaker",
   "version": "1.1.0",
-  "description": "Seeded fake data for KlangHaus — faker library, JSON fixtures, and Mockoon HTTP stubs",
+  "description": "Seeded fake data for development and tests — faker library, JSON fixtures, and Mockoon HTTP stubs",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -49,7 +49,6 @@
     "test-data",
     "rockstar",
     "education",
-    "klanghaus",
     "etude",
     "seeded"
   ],
@@ -57,7 +56,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/30Blackbirds/rockfaker.git"
   },
   "engines": {
     "node": ">=18"

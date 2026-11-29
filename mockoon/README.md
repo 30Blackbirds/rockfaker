@@ -1,6 +1,6 @@
 # Mockoon environments (rockfaker)
 
-HTTP stubs for KlangHaus services that are not running locally yet. Response bodies
+HTTP stubs for services that are not running locally yet. Response bodies
 are **committed JSON fixtures** under `../fixtures/` — regenerate with
 `bun run fixtures:gen` after changing rockfaker locale data or generators.
 
