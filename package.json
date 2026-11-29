@@ -1,7 +1,7 @@
 {
   "name": "rockfaker",
   "version": "1.1.0",
-  "description": "Seeded fake data for KlangHaus — faker library, JSON fixtures, and Mockoon HTTP stubs",
+  "description": "Seeded fake data for development and tests — faker library, JSON fixtures, and Mockoon HTTP stubs",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -49,7 +49,6 @@
     "test-data",
     "rockstar",
     "education",
-    "klanghaus",
     "etude",
     "seeded"
   ],
@@ -57,16 +56,30 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "git+https://github.com/30Blackbirds/rockfaker.git"
   },
   "engines": {
     "node": ">=18"
   },
   "sideEffects": false,
   "devDependencies": {
-    "@mockoon/cli": "^9.8.0",
-    "@types/bun": "latest",
+    "@mockoon/cli": "^9.10.0",
+    "@types/bun": "^1.4.5",
     "husky": "^9.1.7",
-    "typescript": "^5.4.0"
+    "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "@hono/node-server": "^2.1.6",
+    "body-parser": "^2.4.0",
+    "brace-expansion": "^5.0.12",
+    "fast-uri": "^3.1.9",
+    "follow-redirects": "^1.16.2",
+    "hono": "^4.13.16",
+    "ip-address": "^10.7.4",
+    "joi": "^18.3.1",
+    "proxy-addr": "^2.0.8",
+    "qs": "^6.16.1",
+    "@faker-js/faker": "^10.5.0",
+    "minimatch": "^11.0.1"
   }
 }

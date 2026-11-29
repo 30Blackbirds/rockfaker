@@ -1,6 +1,6 @@
 # rockfaker
 
-Seeded fake data for KlangHaus development and tests. Three layers in one repo:
+Seeded fake data for development and tests. Three layers in one repo:
 
 | Layer | Path | Use |
 | --- | --- | --- |

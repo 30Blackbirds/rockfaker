@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding assistants working in **rockfaker** — KlangHaus' centralized
+Guidance for AI coding assistants working in **rockfaker** — the centralized
 test-data repo: seeded faker library, committed JSON fixtures, and Mockoon HTTP stubs.
 
 ## Repo role
@@ -82,7 +82,7 @@ bun run playground        # interactive REPL
 | `mockoon/etude.json` | 4010 | Etude deps: Studio tokens, bootstrap, JWKS, notifications, permissions |
 
 Add new environments as `mockoon/<consumer>.json` — do not overload etude.json with
-unrelated product mocks unless shared across KlangHaus dev stacks.
+unrelated product mocks unless shared across dev stacks.
 
 ## Before opening a PR
 
@@ -96,4 +96,4 @@ unrelated product mocks unless shared across KlangHaus dev stacks.
 
 - Human overview: `README.md`
 - Mock endpoints: `mockoon/README.md`
-- KlangHaus Etude product context: `../docs/product-briefs/etude/` (sibling repo path)
+- Etude product context: `../docs/product-briefs/etude/` (sibling repo path, private docs)
