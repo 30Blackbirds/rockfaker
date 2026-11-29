@@ -42,6 +42,19 @@ describe("education demo data", () => {
     expect(new Set(members.map((m) => m.email)).size).toBe(members.length);
   });
 
+  it("uses world-famous names with ASCII emails by default", () => {
+    const f = make();
+    const [org] = f.education.organisations(1);
+    const members = f.education.members(org, { admins: 1, teachers: 2, learners: 12 });
+    const names = new Set(members.map((m) => m.name));
+    expect(names.size).toBe(members.length);
+    for (const m of members) {
+      expect(m.email).toMatch(/^[a-z0-9.]+@[a-z0-9-]+\.example\.test$/);
+    }
+    const danish = createRockstarFaker({ locale: "da", seed: 42 }).education.members(org, { admins: 0, teachers: 0, learners: 5 }, { names: "locale" });
+    expect(danish).toHaveLength(5);
+  });
+
   it("builds quizzes with 3-4 options and a valid correctIndex", () => {
     const f = make();
     for (let i = 0; i < 30; i++) {

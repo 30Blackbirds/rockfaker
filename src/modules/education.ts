@@ -135,10 +135,11 @@ export class EducationModule {
     });
   }
 
-  /** Members of an organisation; emails sit under `<org slug>.example.test` (reserved TLD). */
+  /** Members of an organisation (world-famous musician names by default); emails sit under `<org slug>.example.test` (reserved TLD). */
   members(
     org: Pick<OrganisationFixture, "id" | "slug">,
     counts: { admins: number; teachers: number; learners: number },
+    options: { names?: "world" | "locale" } = {},
   ): MemberFixture[] {
     const roles: MemberRole[] = [
       ...Array<MemberRole>(counts.admins).fill("admin"),
@@ -146,8 +147,10 @@ export class EducationModule {
       ...Array<MemberRole>(counts.learners).fill("learner"),
     ];
     const used = new Set<string>();
+    const world = (options.names ?? "world") === "world" ? this.locale.person.worldNames : undefined;
+    const pool = world ? this.engine.shuffle(world) : undefined;
     return roles.map((role, index) => {
-      const name = this.person.fullName();
+      const name = pool ? pool[index % pool.length] : this.person.fullName();
       const local = slugify(name).replace(/-/g, ".") || "member";
       let candidate = local;
       for (let n = 2; used.has(candidate); n++) candidate = `${local}${n}`;
