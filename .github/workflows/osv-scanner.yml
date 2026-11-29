@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: OSV-Scanner
         run: |
           set -e
@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # 🔴 EGET JOB, ikke et trin i scanningen. Accepterne skal tjekkes ogsaa
       # naar scanningen selv fejler — ellers kan en udloebet accept ligge og
       # gemme sig bag et andet roedt check.
