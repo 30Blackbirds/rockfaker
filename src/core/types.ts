@@ -22,5 +22,17 @@ export interface RockstarLocale {
     courseTitle: DataSource<string>;
     moduleTitle: DataSource<string>;
     subject: DataSource<string>;
+    /** Demo data below is optional per locale; modules throw a clear error if absent. */
+    organisation?: { name: string; slug: string }[];
+    lessonTitle?: string[];
+    lessonBody?: string[];
+    quiz?: QuizTemplate[];
   };
+}
+
+/** Multiple-choice template; `answer` is the correct option, `distractors` the wrong ones. */
+export interface QuizTemplate {
+  question: string;
+  answer: string;
+  distractors: string[];
 }

@@ -80,15 +80,25 @@ function generate(seed: number) {
   writeJson("etude/courses.seed-42.json", courses);
   writeJson("etude/tenant-bootstrap.json", tenantBootstrap);
 
+  // Separate faker instance so the existing fixtures above stay byte-identical.
+  const demoFaker = createRockstarFaker({ locale: "da", seed });
+  writeJson(`education/demo.seed-${seed}.json`, {
+    _meta: { seed, locale: "da", generator: "rockfaker/scripts/generate-fixtures.ts" },
+    ...demoFaker.education.demoBundle(),
+  });
+
   return { courses, tokens, tenantBootstrap };
 }
 
 function checkMode(): boolean {
-  const coursesPath = join(FIXTURES, "etude/courses.seed-42.json");
-  const expected = readFileSync(coursesPath, "utf8");
+  const paths = [
+    join(FIXTURES, "etude/courses.seed-42.json"),
+    join(FIXTURES, `education/demo.seed-${DEFAULT_SEED}.json`),
+  ];
+  const expected = paths.map((path) => readFileSync(path, "utf8"));
   generate(DEFAULT_SEED);
-  const actual = readFileSync(coursesPath, "utf8");
-  if (expected !== actual) {
+  const actual = paths.map((path) => readFileSync(path, "utf8"));
+  if (expected.some((text, i) => text !== actual[i])) {
     console.error("fixtures:check failed — run `bun run fixtures:gen` and commit changes");
     process.exit(1);
   }
