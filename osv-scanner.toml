@@ -1,47 +1,19 @@
-# osv-scanner-accepter for rockfaker.
+# osv-scanner accepts for rockfaker.
 #
-# 🔴 HVER accept har en UDLOEBSDATO. En accept uden udloeb er permanent,
-# og 'midlertidigt' bliver varigt uden at nogen beslutter det. Naar datoen
-# passeres, fejler `scripts/check-osv-ignore-expiry.py` og tvinger
-# beslutningen frem igen.
+# Every accept has an expiry date. An accept without an expiry is permanent,
+# and "temporary" turns permanent without anyone deciding it. When the date
+# passes, `scripts/check-osv-ignore-expiry.py` fails and forces the decision again.
 #
-# Alle nedenstaaende er TRANSITIVE via devDependencyen @mockoon/cli.
-# rockfaker har `dependencies: {}` og udgives ikke — eksponeringen er et
-# dev-vaerktoej, ikke en runtime-flade. Det goer dem ikke harmloese, men
-# det er grunden til at de accepteres kortvarigt frem for at blokere.
-
-
-[[IgnoredVulns]]
-id = "GHSA-3jxr-9vmj-r5cp"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (brace-expansion@2.1.1, brace-expansion@5.0.6); intet upstream-fix i 9.8.0"
-
-[[IgnoredVulns]]
-id = "GHSA-4mjr-xmp4-gh2g"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (qs@6.15.2, qs@6.15.3); intet upstream-fix i 9.8.0"
-
-[[IgnoredVulns]]
-id = "GHSA-mh99-v99m-4gvg"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (brace-expansion@2.1.1, brace-expansion@5.0.6); intet upstream-fix i 9.8.0"
+# Both entries are transitive via the dev dependency @mockoon/cli. rockfaker has
+# `dependencies: {}` and is not published, so the exposure is a dev tool, not a
+# runtime surface. Fixing either needs a major-version override of a transitive package.
 
 [[IgnoredVulns]]
 id = "GHSA-qxc2-j82w-r537"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (@faker-js/faker@9.9.0); intet upstream-fix i 9.8.0"
+ignoreUntil = 2026-12-29
+reason = "transitive via @mockoon/cli (@faker-js/faker@9.9.0); fix needs major 10.x, no upstream fix in @mockoon/cli 9.10.0"
 
 [[IgnoredVulns]]
-id = "GHSA-rgw5-rvv9-x895"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (brace-expansion@2.1.1, brace-expansion@5.0.6); intet upstream-fix i 9.8.0"
-
-[[IgnoredVulns]]
-id = "GHSA-v422-hmwv-36x6"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (body-parser@1.20.5); intet upstream-fix i 9.8.0"
-
-[[IgnoredVulns]]
-id = "GHSA-x5fp-wj9c-mxmx"
-ignoreUntil = 2026-11-06
-reason = "transitiv via @mockoon/cli (qs@6.15.2, qs@6.15.3); intet upstream-fix i 9.8.0"
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2026-12-29
+reason = "transitive via @mockoon/cli (minimatch@10.2.5); fix needs major 11.x, no upstream fix in @mockoon/cli 9.10.0"
