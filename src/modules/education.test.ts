@@ -16,3 +16,55 @@ describe("education module", () => {
     expect(course.id).toBe("course-1");
   });
 });
+
+describe("education demo data", () => {
+  const make = () => createRockstarFaker({ locale: "da", seed: 42 });
+
+  it("is deterministic for a fixed seed", () => {
+    expect(make().education.demoBundle()).toEqual(make().education.demoBundle());
+  });
+
+  it("builds organisations with .localhost hostnames", () => {
+    const orgs = make().education.organisations(2);
+    expect(orgs).toHaveLength(2);
+    for (const org of orgs) expect(org.hostname).toBe(`${org.slug}.localhost`);
+    expect(new Set(orgs.map((o) => o.slug)).size).toBe(2);
+  });
+
+  it("builds members with roles and reserved test-domain emails", () => {
+    const f = make();
+    const [org] = f.education.organisations(1);
+    const members = f.education.members(org, { admins: 1, teachers: 2, learners: 12 });
+    expect(members.filter((m) => m.role === "admin")).toHaveLength(1);
+    expect(members.filter((m) => m.role === "teacher")).toHaveLength(2);
+    expect(members.filter((m) => m.role === "learner")).toHaveLength(12);
+    for (const m of members) expect(m.email.endsWith(".example.test")).toBe(true);
+    expect(new Set(members.map((m) => m.email)).size).toBe(members.length);
+  });
+
+  it("builds quizzes with 3-4 options and a valid correctIndex", () => {
+    const f = make();
+    for (let i = 0; i < 30; i++) {
+      const quiz = f.education.quiz(`lesson-${i}`);
+      expect(quiz.options.length).toBeGreaterThanOrEqual(3);
+      expect(quiz.options.length).toBeLessThanOrEqual(4);
+      expect(quiz.correctIndex).toBeGreaterThanOrEqual(0);
+      expect(quiz.correctIndex).toBeLessThan(quiz.options.length);
+    }
+  });
+
+  it("produces partial progress and stable timestamps", () => {
+    const bundle = make().education.demoBundle();
+    for (const org of bundle.organisations) {
+      const learners = org.members.filter((m) => m.role === "learner").length;
+      const quizzes = org.courses.reduce((n, c) => n + c.lessons.length, 0);
+      expect(org.attempts.length).toBeGreaterThan(0);
+      expect(org.attempts.length).toBeLessThan(learners * quizzes);
+      for (const a of org.attempts) expect(a.answeredAt >= "2026-01-05T08:00:00.000Z").toBe(true);
+    }
+  });
+
+  it("throws a clear error for a locale without demo data", () => {
+    expect(() => createRockstarFaker({ locale: "en", seed: 1 }).education.organisations(1)).toThrow(/no demo education data/);
+  });
+});

@@ -131,3 +131,19 @@ bun run fixtures:gen
 ## License
 
 MIT
+
+## Education demo data (`da` locale)
+
+Seeded and deterministic, for local demos of a learning platform:
+
+```ts
+const faker = createRockstarFaker({ locale: "da", seed: 42 });
+const orgs = faker.education.organisations(2); // { id, slug, name, hostname: "<slug>.localhost" }
+const members = faker.education.members(orgs[0], { admins: 1, teachers: 2, learners: 12 });
+const bundle = faker.education.demoBundle(); // orgs, members, courses, lessons, quizzes, attempts
+```
+
+Emails use `<org slug>.example.test` (reserved test TLD). The committed bundle is
+`fixtures/education/demo.seed-42.json`; regenerate with `bun run fixtures:gen`.
+Quizzes are general music questions and are not matched to a lesson's topic.
+

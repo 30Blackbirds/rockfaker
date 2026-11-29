@@ -6,8 +6,17 @@ import { EducationModule } from "./modules/education.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
-export type { RockstarLocale, Weighted, DataSource } from "./core/types.js";
-export type { CourseFixture } from "./modules/education.js";
+export type { RockstarLocale, Weighted, DataSource, QuizTemplate } from "./core/types.js";
+export type {
+  AttemptFixture,
+  CourseFixture,
+  DemoBundleOptions,
+  LessonFixture,
+  MemberFixture,
+  MemberRole,
+  OrganisationFixture,
+  QuizFixture,
+} from "./modules/education.js";
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
