@@ -147,3 +147,17 @@ Members carry world-famous musician names (pass `{ names: "locale" }` for locale
 `fixtures/education/demo.seed-42.json`; regenerate with `bun run fixtures:gen`.
 Quizzes are general music questions and are not matched to a lesson's topic.
 
+
+## Music industry objects (`da` and `en`)
+
+Whole, coherent objects instead of loose strings. Names of bands, labels and venues are
+invented from evocative words, not real acts.
+
+```ts
+const { industry } = createRockstarFaker({ locale: "en", seed: 42 });
+industry.band();    // { name, genre, formedYear, origin, members: [{ name, stageName, instrument }] }
+industry.album();   // { title, artist, year, label, genre, tracks: [{ title, durationSec, bpm, key, timeSignature, isrc }] }
+industry.tour({ shows: 8 }); // { name, artist, dates: [{ date, venue, city, country, ticketPrice }] }
+industry.venue();   // { name, city, country, capacity }
+industry.term();    // { term: "Rider", definition: "..." }  also: instrument(), bpm(), key(), isrc()
+```

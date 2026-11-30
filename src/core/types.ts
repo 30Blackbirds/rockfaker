@@ -4,6 +4,25 @@ export type Weighted<T> = { value: T; weight: number };
 /** A data source can be plain items or weighted items */
 export type DataSource<T> = T[] | Weighted<T>[];
 
+/** Vocabulary for the music-industry modules (all optional per locale). */
+export interface IndustryLocale {
+  instruments: string[];
+  /** Words for "major" and "minor", e.g. ["major", "minor"]. */
+  modes: [string, string];
+  /** Evocative words for invented band, song, album and label names. */
+  words: string[];
+  /** Leading article for some band names ("The", "De"). */
+  article: string;
+  labelSuffixes: string[];
+  /** Venue kinds with a plausible capacity range. */
+  venueKinds: { kind: string; min: number; max: number }[];
+  tourSuffixes: string[];
+  cities: { city: string; country: string }[];
+  /** ISO country code used for ISRC prefixes. */
+  isrcCountry: string;
+  glossary: { term: string; definition: string }[];
+}
+
 /** Locale data shape */
 export interface RockstarLocale {
   code: string;
@@ -20,6 +39,7 @@ export interface RockstarLocale {
     genre: DataSource<string>;
     album: DataSource<string>;
   };
+  industry?: IndustryLocale;
   education: {
     courseTitle: DataSource<string>;
     moduleTitle: DataSource<string>;
