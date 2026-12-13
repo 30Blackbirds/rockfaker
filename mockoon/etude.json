@@ -1,7 +1,7 @@
 {
   "uuid": "rockfaker-etude-mock-env",
   "lastMigration": 32,
-  "name": "KlangHaus Etude deps (rockfaker)",
+  "name": "Etude deps (rockfaker)",
   "endpointPrefix": "",
   "latency": 0,
   "port": 4010,
@@ -117,7 +117,7 @@
     {
       "uuid": "auth-jwks",
       "type": "http",
-      "documentation": "KlangHaus Auth JWKS stub (until auth service runs)",
+      "documentation": "Auth JWKS stub (until auth service runs)",
       "method": "get",
       "endpoint": ".well-known/jwks.json",
       "responses": [
