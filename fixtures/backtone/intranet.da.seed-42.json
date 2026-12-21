@@ -1,0 +1,651 @@
+{
+  "_meta": {
+    "seed": 42,
+    "locale": "da",
+    "generator": "rockfaker/scripts/generate-fixtures.ts",
+    "dayOffsets": "relative to the test's today"
+  },
+  "intranets": [
+    {
+      "placeId": "place-1",
+      "houseRooms": [
+        {
+          "id": "place-1-house-kitchen",
+          "key": "kitchen",
+          "name": "Køkkenet",
+          "audience": "house"
+        },
+        {
+          "id": "place-1-house-tenants",
+          "key": "tenants",
+          "name": "Lejerrummet",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [
+        {
+          "id": "place-1-lease-1",
+          "roomId": "place-1-room-1",
+          "tenantId": "place-1-person-3",
+          "bandId": "place-1-band-1",
+          "state": "active",
+          "startDayOffset": -565
+        },
+        {
+          "id": "place-1-lease-2",
+          "roomId": "place-1-room-3",
+          "tenantId": "place-1-person-20",
+          "bandId": "place-1-band-5",
+          "state": "notice",
+          "startDayOffset": -437,
+          "endDayOffset": 39
+        },
+        {
+          "id": "place-1-lease-3",
+          "roomId": "place-1-room-4",
+          "tenantId": "place-1-person-23",
+          "bandId": "place-1-band-6",
+          "state": "starting",
+          "startDayOffset": 33
+        }
+      ],
+      "messages": [
+        {
+          "id": "place-1-house-kitchen-message-6",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-1",
+          "text": "Kaffen er løbet tør. Jeg køber mere mandag",
+          "minutesAgo": 856
+        },
+        {
+          "id": "place-1-house-kitchen-message-5",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-23",
+          "text": "Husk at tage opvasken, inden I går hjem",
+          "minutesAgo": 713
+        },
+        {
+          "id": "place-1-house-kitchen-message-4",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-17",
+          "text": "Husk at tage opvasken, inden I går hjem",
+          "minutesAgo": 598
+        },
+        {
+          "id": "place-1-house-kitchen-message-3",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-9",
+          "text": "Er der nogen, der har set det lange XLR-kabel fra Studie C?",
+          "minutesAgo": 432
+        },
+        {
+          "id": "place-1-house-kitchen-message-2",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-14",
+          "text": "Kaffen er løbet tør. Jeg køber mere søndag",
+          "minutesAgo": 252
+        },
+        {
+          "id": "place-1-house-kitchen-message-1",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-15",
+          "text": "Kaffen er løbet tør. Jeg køber mere fredag",
+          "minutesAgo": 44
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-1-notice-4",
+          "authorId": "place-1-person-1",
+          "audience": "studios",
+          "roomIds": [
+            "place-1-room-1",
+            "place-1-room-3"
+          ],
+          "title": "Fællesmøde fredag",
+          "body": "Vi holder fællesmøde i køkkenet fredag kl. 9:00. Skriv punkter i lejerrummet.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 6695
+        },
+        {
+          "id": "place-1-notice-3",
+          "authorId": "place-1-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Hoveddøren låser ikke",
+          "body": "Hoveddøren låser ikke. Lås jer ind med nøglen, til låsesmeden har været her.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 5238
+        },
+        {
+          "id": "place-1-notice-2",
+          "authorId": "place-1-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Vand lukket onsdag",
+          "body": "VVS'eren lukker for vandet onsdag fra kl. 12:00 i cirka to timer.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 4886
+        },
+        {
+          "id": "place-1-notice-1",
+          "authorId": "place-1-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Oprydning i kælderen",
+          "body": "Alt i kælderen uden navn bliver kørt på genbrugspladsen tirsdag.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 214
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Cykler står i cykelkælderen, ikke i gangen.\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet.\nRygning er ikke tilladt indendørs."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Cykler står i cykelkælderen, ikke i gangen!\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet.\nRygning er ikke tilladt indendørs."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Cykler står i cykelkælderen, ikke i gangen.\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet.\nRygning er ikke tilladt indendørs.\nIngen høj musik i fællesrum efter kl. 22.\nGæster skal følges af en, der har adgang til huset."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Cykler står i cykelkælderen, ikke i gangen!\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet.\nRygning er ikke tilladt indendørs.\nIngen høj musik i fællesrum efter kl. 22.\nGæster skal følges af en, der har adgang til huset."
+        }
+      ],
+      "details": {
+        "street": "Trommeallé 84",
+        "postcode": "8000",
+        "city": "Aarhus C",
+        "email": "kontakt@hitsville-u-s-a.example.test"
+      }
+    },
+    {
+      "placeId": "place-2",
+      "houseRooms": [
+        {
+          "id": "place-2-house-kitchen",
+          "key": "kitchen",
+          "name": "Køkkenet",
+          "audience": "house"
+        },
+        {
+          "id": "place-2-house-tenants",
+          "key": "tenants",
+          "name": "Lejerrummet",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [
+        {
+          "id": "place-2-lease-1",
+          "roomId": "place-2-room-3",
+          "tenantId": "place-2-person-22",
+          "bandId": "place-2-band-6",
+          "state": "active",
+          "startDayOffset": -840
+        },
+        {
+          "id": "place-2-lease-2",
+          "roomId": "place-2-room-4",
+          "tenantId": "place-2-person-26",
+          "bandId": "place-2-band-7",
+          "state": "notice",
+          "startDayOffset": -133,
+          "endDayOffset": 34
+        },
+        {
+          "id": "place-2-lease-3",
+          "roomId": "place-2-room-5",
+          "tenantId": "place-2-person-29",
+          "bandId": "place-2-band-8",
+          "state": "starting",
+          "startDayOffset": 23
+        },
+        {
+          "id": "place-2-lease-4",
+          "roomId": "place-2-room-6",
+          "tenantId": "place-2-person-33",
+          "bandId": "place-2-band-9",
+          "state": "active",
+          "startDayOffset": -852
+        }
+      ],
+      "messages": [
+        {
+          "id": "place-2-house-kitchen-message-6",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-35",
+          "text": "Pakken til Studie F står i gangen",
+          "minutesAgo": 641
+        },
+        {
+          "id": "place-2-house-kitchen-message-5",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-20",
+          "text": "Husk at slukke lyset i gangen, når I går",
+          "minutesAgo": 610
+        },
+        {
+          "id": "place-2-house-kitchen-message-4",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-12",
+          "text": "Tak for i går, det var en god aften i køkkenet",
+          "minutesAgo": 565
+        },
+        {
+          "id": "place-2-house-kitchen-message-3",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-5",
+          "text": "Tak for i går, det var en god aften i køkkenet",
+          "minutesAgo": 340
+        },
+        {
+          "id": "place-2-house-kitchen-message-2",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-18",
+          "text": "Hvem låner man stigen af?",
+          "minutesAgo": 123
+        },
+        {
+          "id": "place-2-house-kitchen-message-1",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-6",
+          "text": "Husk at tage opvasken, inden I går hjem",
+          "minutesAgo": 35
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-2-notice-4",
+          "authorId": "place-2-person-1",
+          "audience": "studios",
+          "roomIds": [
+            "place-2-room-3",
+            "place-2-room-4"
+          ],
+          "title": "Oprydning i kælderen",
+          "body": "Alt i kælderen uden navn bliver kørt på genbrugspladsen mandag.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 12965
+        },
+        {
+          "id": "place-2-notice-3",
+          "authorId": "place-2-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Hoveddøren låser ikke",
+          "body": "Hoveddøren låser ikke. Lås jer ind med nøglen, til låsesmeden har været her.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 11218
+        },
+        {
+          "id": "place-2-notice-2",
+          "authorId": "place-2-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Ingen parkering i gården lørdag",
+          "body": "Der kommer en vognmand lørdag kl. 15:00. Flyt jeres biler fra gården inden da.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 6083
+        },
+        {
+          "id": "place-2-notice-1",
+          "authorId": "place-2-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Fællesmøde onsdag",
+          "body": "Vi holder fællesmøde i køkkenet onsdag kl. 15:00. Skriv punkter i lejerrummet.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 3459
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Rygning er ikke tilladt indendørs.\nIngen høj musik i fællesrum efter kl. 22.\nSluk forstærkere og lys, når du forlader dit studie.\nGæster skal følges af en, der har adgang til huset."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Rygning er ikke tilladt indendørs!\nIngen høj musik i fællesrum efter kl. 22.\nSluk forstærkere og lys, når du forlader dit studie.\nGæster skal følges af en, der har adgang til huset."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Rygning er ikke tilladt indendørs.\nIngen høj musik i fællesrum efter kl. 22.\nSluk forstærkere og lys, når du forlader dit studie.\nGæster skal følges af en, der har adgang til huset.\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Rygning er ikke tilladt indendørs!\nIngen høj musik i fællesrum efter kl. 22.\nSluk forstærkere og lys, når du forlader dit studie.\nGæster skal følges af en, der har adgang til huset.\nLås hoveddøren, når du går som den sidste.\nRyd op efter dig i køkkenet."
+        }
+      ],
+      "details": {
+        "street": "Trommeallé 84",
+        "postcode": "2200",
+        "city": "København N",
+        "email": "kontakt@ekko-studios.example.test"
+      }
+    },
+    {
+      "placeId": "place-3",
+      "houseRooms": [
+        {
+          "id": "place-3-house-kitchen",
+          "key": "kitchen",
+          "name": "Køkkenet",
+          "audience": "house"
+        },
+        {
+          "id": "place-3-house-tenants",
+          "key": "tenants",
+          "name": "Lejerrummet",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [],
+      "messages": [
+        {
+          "id": "place-3-house-kitchen-message-6",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-20",
+          "text": "Er der nogen, der vil dele en bestilling af strenge?",
+          "minutesAgo": 692
+        },
+        {
+          "id": "place-3-house-kitchen-message-5",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-1",
+          "text": "Tak for i går, det var en god aften i køkkenet",
+          "minutesAgo": 538
+        },
+        {
+          "id": "place-3-house-kitchen-message-4",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-3",
+          "text": "Husk at slukke lyset i gangen, når I går",
+          "minutesAgo": 448
+        },
+        {
+          "id": "place-3-house-kitchen-message-3",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-8",
+          "text": "Tak for i går, det var en god aften i køkkenet",
+          "minutesAgo": 352
+        },
+        {
+          "id": "place-3-house-kitchen-message-2",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-5",
+          "text": "Hvem låner man stigen af?",
+          "minutesAgo": 138
+        },
+        {
+          "id": "place-3-house-kitchen-message-1",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-10",
+          "text": "Er der nogen, der har set det lange XLR-kabel fra Lokale 3?",
+          "minutesAgo": 56
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-3-notice-3",
+          "authorId": "place-3-person-6",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Hoveddøren låser ikke",
+          "body": "Hoveddøren låser ikke. Lås jer ind med nøglen, til låsesmeden har været her.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 4149
+        },
+        {
+          "id": "place-3-notice-2",
+          "authorId": "place-3-person-6",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Oprydning i kælderen",
+          "body": "Alt i kælderen uden navn bliver kørt på genbrugspladsen tirsdag.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 2830
+        },
+        {
+          "id": "place-3-notice-1",
+          "authorId": "place-3-person-6",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Fællesmøde mandag",
+          "body": "Vi holder fællesmøde i køkkenet mandag kl. 15:00. Skriv punkter i lejerrummet.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 1109
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Rygning er ikke tilladt indendørs.\nRyd op efter dig i køkkenet.\nGæster skal følges af en, der har adgang til huset.\nSluk forstærkere og lys, når du forlader dit studie."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Rygning er ikke tilladt indendørs!\nRyd op efter dig i køkkenet.\nGæster skal følges af en, der har adgang til huset.\nSluk forstærkere og lys, når du forlader dit studie."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Rygning er ikke tilladt indendørs.\nRyd op efter dig i køkkenet.\nGæster skal følges af en, der har adgang til huset.\nSluk forstærkere og lys, når du forlader dit studie.\nLås hoveddøren, når du går som den sidste.\nMeld fejl og skader i appen, så snart du ser dem."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Rygning er ikke tilladt indendørs!\nRyd op efter dig i køkkenet.\nGæster skal følges af en, der har adgang til huset.\nSluk forstærkere og lys, når du forlader dit studie.\nLås hoveddøren, når du går som den sidste.\nMeld fejl og skader i appen, så snart du ser dem."
+        }
+      ],
+      "details": {
+        "street": "Trommeallé 48",
+        "postcode": "1799",
+        "city": "København V",
+        "email": "kontakt@oevelokaleforeningen-havn.example.test"
+      }
+    },
+    {
+      "placeId": "place-4",
+      "houseRooms": [
+        {
+          "id": "place-4-house-kitchen",
+          "key": "kitchen",
+          "name": "Køkkenet",
+          "audience": "house"
+        },
+        {
+          "id": "place-4-house-tenants",
+          "key": "tenants",
+          "name": "Lejerrummet",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [],
+      "messages": [
+        {
+          "id": "place-4-house-kitchen-message-6",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-3",
+          "text": "Kaffen er løbet tør. Jeg køber mere torsdag",
+          "minutesAgo": 513
+        },
+        {
+          "id": "place-4-house-kitchen-message-5",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-1",
+          "text": "Der står en kasse med gamle trommeskind ved døren. Tag hvad I vil have",
+          "minutesAgo": 500
+        },
+        {
+          "id": "place-4-house-kitchen-message-4",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-1",
+          "text": "Er der nogen, der har set det lange XLR-kabel fra Ulve-rummet?",
+          "minutesAgo": 423
+        },
+        {
+          "id": "place-4-house-kitchen-message-3",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-2",
+          "text": "Kaffen er løbet tør. Jeg køber mere onsdag",
+          "minutesAgo": 261
+        },
+        {
+          "id": "place-4-house-kitchen-message-2",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-3",
+          "text": "Pakken til Ulve-rummet står i gangen",
+          "minutesAgo": 202
+        },
+        {
+          "id": "place-4-house-kitchen-message-1",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-4",
+          "text": "Der står en kasse med gamle trommeskind ved døren. Tag hvad I vil have",
+          "minutesAgo": 82
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-4-notice-3",
+          "authorId": "place-4-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Hoveddøren låser ikke",
+          "body": "Hoveddøren låser ikke. Lås jer ind med nøglen, til låsesmeden har været her.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 8638
+        },
+        {
+          "id": "place-4-notice-2",
+          "authorId": "place-4-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Oprydning i kælderen",
+          "body": "Alt i kælderen uden navn bliver kørt på genbrugspladsen lørdag.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 7743
+        },
+        {
+          "id": "place-4-notice-1",
+          "authorId": "place-4-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Ingen parkering i gården torsdag",
+          "body": "Der kommer en vognmand torsdag kl. 8:00. Flyt jeres biler fra gården inden da.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 4687
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Ryd op efter dig i køkkenet.\nSluk forstærkere og lys, når du forlader dit studie.\nMeld fejl og skader i appen, så snart du ser dem.\nCykler står i cykelkælderen, ikke i gangen."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Ryd op efter dig i køkkenet!\nSluk forstærkere og lys, når du forlader dit studie.\nMeld fejl og skader i appen, så snart du ser dem.\nCykler står i cykelkælderen, ikke i gangen."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Ryd op efter dig i køkkenet.\nSluk forstærkere og lys, når du forlader dit studie.\nMeld fejl og skader i appen, så snart du ser dem.\nCykler står i cykelkælderen, ikke i gangen.\nRygning er ikke tilladt indendørs.\nGæster skal følges af en, der har adgang til huset."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Ryd op efter dig i køkkenet!\nSluk forstærkere og lys, når du forlader dit studie.\nMeld fejl og skader i appen, så snart du ser dem.\nCykler står i cykelkælderen, ikke i gangen.\nRygning er ikke tilladt indendørs.\nGæster skal følges af en, der har adgang til huset."
+        }
+      ],
+      "details": {
+        "street": "Studievej 9",
+        "postcode": "8000",
+        "city": "Aarhus C",
+        "email": "kontakt@oevelokalet-hos-de-havn.example.test"
+      }
+    }
+  ]
+}

@@ -41,6 +41,7 @@ export interface RockstarLocale {
   };
   industry?: IndustryLocale;
   places?: PlacesLocale;
+  intranet?: IntranetLocale;
   education: {
     courseTitle: DataSource<string>;
     moduleTitle: DataSource<string>;
@@ -92,4 +93,25 @@ export interface PlacesLocale {
    */
   roomNames: Record<PlaceKind, string[]>;
   areas: { area: string; city: string; country: string }[];
+}
+
+/** Who a house room or an official notice is for (Backtone US-016, US-020, US-021). */
+export type HouseAudience = "house" | "tenants" | "studios";
+
+/**
+ * Text building blocks for a place's intranet: shared rooms, messages, notices, house rules and
+ * contact details. Placeholders: {room} (a studio name), {weekday}, {time}, {word}.
+ */
+export interface IntranetLocale {
+  /** Shared rooms every place starts with; `audience` is "house" or "tenants". */
+  houseRooms: { key: string; name: string; audience: Exclude<HouseAudience, "studios"> }[];
+  weekdays: string[];
+  messages: string[];
+  notices: { title: string; body: string; urgent?: boolean }[];
+  /** Lines of house rules; a version is a selection of them. */
+  ruleLines: string[];
+  streets: string[];
+  postcodes: { postcode: string; city: string }[];
+  /** Local part of a place's contact mail address, e.g. "kontakt". */
+  contactLocal: string;
 }

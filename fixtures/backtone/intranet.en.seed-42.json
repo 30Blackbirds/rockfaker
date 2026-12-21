@@ -1,0 +1,651 @@
+{
+  "_meta": {
+    "seed": 42,
+    "locale": "en",
+    "generator": "rockfaker/scripts/generate-fixtures.ts",
+    "dayOffsets": "relative to the test's today"
+  },
+  "intranets": [
+    {
+      "placeId": "place-1",
+      "houseRooms": [
+        {
+          "id": "place-1-house-kitchen",
+          "key": "kitchen",
+          "name": "Kitchen",
+          "audience": "house"
+        },
+        {
+          "id": "place-1-house-tenants",
+          "key": "tenants",
+          "name": "Tenants' room",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [
+        {
+          "id": "place-1-lease-1",
+          "roomId": "place-1-room-1",
+          "tenantId": "place-1-person-3",
+          "bandId": "place-1-band-1",
+          "state": "active",
+          "startDayOffset": -565
+        },
+        {
+          "id": "place-1-lease-2",
+          "roomId": "place-1-room-3",
+          "tenantId": "place-1-person-20",
+          "bandId": "place-1-band-5",
+          "state": "notice",
+          "startDayOffset": -437,
+          "endDayOffset": 39
+        },
+        {
+          "id": "place-1-lease-3",
+          "roomId": "place-1-room-4",
+          "tenantId": "place-1-person-23",
+          "bandId": "place-1-band-6",
+          "state": "starting",
+          "startDayOffset": 33
+        }
+      ],
+      "messages": [
+        {
+          "id": "place-1-house-kitchen-message-6",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-1",
+          "text": "We are out of coffee. I will buy more on Monday",
+          "minutesAgo": 856
+        },
+        {
+          "id": "place-1-house-kitchen-message-5",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-23",
+          "text": "Please do the dishes before you leave",
+          "minutesAgo": 713
+        },
+        {
+          "id": "place-1-house-kitchen-message-4",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-17",
+          "text": "Please do the dishes before you leave",
+          "minutesAgo": 598
+        },
+        {
+          "id": "place-1-house-kitchen-message-3",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-9",
+          "text": "Has anyone seen the long XLR cable from Studio C?",
+          "minutesAgo": 432
+        },
+        {
+          "id": "place-1-house-kitchen-message-2",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-14",
+          "text": "We are out of coffee. I will buy more on Sunday",
+          "minutesAgo": 252
+        },
+        {
+          "id": "place-1-house-kitchen-message-1",
+          "roomId": "place-1-house-kitchen",
+          "authorId": "place-1-person-15",
+          "text": "We are out of coffee. I will buy more on Friday",
+          "minutesAgo": 44
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-1-notice-4",
+          "authorId": "place-1-person-1",
+          "audience": "studios",
+          "roomIds": [
+            "place-1-room-1",
+            "place-1-room-3"
+          ],
+          "title": "House meeting on Friday",
+          "body": "We meet in the kitchen on Friday at 9:00. Add topics in the tenants' room.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 6695
+        },
+        {
+          "id": "place-1-notice-3",
+          "authorId": "place-1-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "The front door does not lock",
+          "body": "The front door does not lock. Use your key until the locksmith has been.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 5238
+        },
+        {
+          "id": "place-1-notice-2",
+          "authorId": "place-1-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Water off on Wednesday",
+          "body": "The plumber turns off the water on Wednesday from 12:00 for about two hours.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 4886
+        },
+        {
+          "id": "place-1-notice-1",
+          "authorId": "place-1-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "Clearing the basement",
+          "body": "Everything in the basement without a name goes to the recycling centre on Tuesday.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 214
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Bikes go in the bike basement, not in the hallway.\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen.\nNo smoking indoors."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Bikes go in the bike basement, not in the hallway!\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen.\nNo smoking indoors."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Bikes go in the bike basement, not in the hallway.\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen.\nNo smoking indoors.\nNo loud music in shared rooms after 10 pm.\nGuests must be with someone who has access to the house."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Bikes go in the bike basement, not in the hallway!\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen.\nNo smoking indoors.\nNo loud music in shared rooms after 10 pm.\nGuests must be with someone who has access to the house."
+        }
+      ],
+      "details": {
+        "street": "Drum Avenue 84",
+        "postcode": "8000",
+        "city": "Aarhus C",
+        "email": "contact@hitsville-u-s-a.example.test"
+      }
+    },
+    {
+      "placeId": "place-2",
+      "houseRooms": [
+        {
+          "id": "place-2-house-kitchen",
+          "key": "kitchen",
+          "name": "Kitchen",
+          "audience": "house"
+        },
+        {
+          "id": "place-2-house-tenants",
+          "key": "tenants",
+          "name": "Tenants' room",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [
+        {
+          "id": "place-2-lease-1",
+          "roomId": "place-2-room-3",
+          "tenantId": "place-2-person-22",
+          "bandId": "place-2-band-6",
+          "state": "active",
+          "startDayOffset": -840
+        },
+        {
+          "id": "place-2-lease-2",
+          "roomId": "place-2-room-4",
+          "tenantId": "place-2-person-26",
+          "bandId": "place-2-band-7",
+          "state": "notice",
+          "startDayOffset": -133,
+          "endDayOffset": 34
+        },
+        {
+          "id": "place-2-lease-3",
+          "roomId": "place-2-room-5",
+          "tenantId": "place-2-person-29",
+          "bandId": "place-2-band-8",
+          "state": "starting",
+          "startDayOffset": 23
+        },
+        {
+          "id": "place-2-lease-4",
+          "roomId": "place-2-room-6",
+          "tenantId": "place-2-person-33",
+          "bandId": "place-2-band-9",
+          "state": "active",
+          "startDayOffset": -852
+        }
+      ],
+      "messages": [
+        {
+          "id": "place-2-house-kitchen-message-6",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-35",
+          "text": "The parcel for Studio F is in the hallway",
+          "minutesAgo": 641
+        },
+        {
+          "id": "place-2-house-kitchen-message-5",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-20",
+          "text": "Please switch off the hallway lights when you leave",
+          "minutesAgo": 610
+        },
+        {
+          "id": "place-2-house-kitchen-message-4",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-12",
+          "text": "Thanks for yesterday, it was a good evening in the kitchen",
+          "minutesAgo": 565
+        },
+        {
+          "id": "place-2-house-kitchen-message-3",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-5",
+          "text": "Thanks for yesterday, it was a good evening in the kitchen",
+          "minutesAgo": 340
+        },
+        {
+          "id": "place-2-house-kitchen-message-2",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-18",
+          "text": "Who do I borrow the ladder from?",
+          "minutesAgo": 123
+        },
+        {
+          "id": "place-2-house-kitchen-message-1",
+          "roomId": "place-2-house-kitchen",
+          "authorId": "place-2-person-6",
+          "text": "Please do the dishes before you leave",
+          "minutesAgo": 35
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-2-notice-4",
+          "authorId": "place-2-person-1",
+          "audience": "studios",
+          "roomIds": [
+            "place-2-room-3",
+            "place-2-room-4"
+          ],
+          "title": "Clearing the basement",
+          "body": "Everything in the basement without a name goes to the recycling centre on Monday.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 12965
+        },
+        {
+          "id": "place-2-notice-3",
+          "authorId": "place-2-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "The front door does not lock",
+          "body": "The front door does not lock. Use your key until the locksmith has been.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 11218
+        },
+        {
+          "id": "place-2-notice-2",
+          "authorId": "place-2-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "No parking in the yard on Saturday",
+          "body": "A removal van arrives on Saturday at 15:00. Move your cars out of the yard before then.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 6083
+        },
+        {
+          "id": "place-2-notice-1",
+          "authorId": "place-2-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "House meeting on Wednesday",
+          "body": "We meet in the kitchen on Wednesday at 15:00. Add topics in the tenants' room.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 3459
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "No smoking indoors.\nNo loud music in shared rooms after 10 pm.\nSwitch off amplifiers and lights when you leave your studio.\nGuests must be with someone who has access to the house."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "No smoking indoors!\nNo loud music in shared rooms after 10 pm.\nSwitch off amplifiers and lights when you leave your studio.\nGuests must be with someone who has access to the house."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "No smoking indoors.\nNo loud music in shared rooms after 10 pm.\nSwitch off amplifiers and lights when you leave your studio.\nGuests must be with someone who has access to the house.\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "No smoking indoors!\nNo loud music in shared rooms after 10 pm.\nSwitch off amplifiers and lights when you leave your studio.\nGuests must be with someone who has access to the house.\nLock the front door when you are the last to leave.\nClean up after yourself in the kitchen."
+        }
+      ],
+      "details": {
+        "street": "Drum Avenue 84",
+        "postcode": "2200",
+        "city": "Copenhagen N",
+        "email": "contact@vinyl-studios.example.test"
+      }
+    },
+    {
+      "placeId": "place-3",
+      "houseRooms": [
+        {
+          "id": "place-3-house-kitchen",
+          "key": "kitchen",
+          "name": "Kitchen",
+          "audience": "house"
+        },
+        {
+          "id": "place-3-house-tenants",
+          "key": "tenants",
+          "name": "Tenants' room",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [],
+      "messages": [
+        {
+          "id": "place-3-house-kitchen-message-6",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-20",
+          "text": "Does anyone want to share an order of strings?",
+          "minutesAgo": 692
+        },
+        {
+          "id": "place-3-house-kitchen-message-5",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-1",
+          "text": "Thanks for yesterday, it was a good evening in the kitchen",
+          "minutesAgo": 538
+        },
+        {
+          "id": "place-3-house-kitchen-message-4",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-3",
+          "text": "Please switch off the hallway lights when you leave",
+          "minutesAgo": 448
+        },
+        {
+          "id": "place-3-house-kitchen-message-3",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-8",
+          "text": "Thanks for yesterday, it was a good evening in the kitchen",
+          "minutesAgo": 352
+        },
+        {
+          "id": "place-3-house-kitchen-message-2",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-5",
+          "text": "Who do I borrow the ladder from?",
+          "minutesAgo": 138
+        },
+        {
+          "id": "place-3-house-kitchen-message-1",
+          "roomId": "place-3-house-kitchen",
+          "authorId": "place-3-person-10",
+          "text": "Has anyone seen the long XLR cable from Room 3?",
+          "minutesAgo": 56
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-3-notice-3",
+          "authorId": "place-3-person-6",
+          "audience": "house",
+          "roomIds": [],
+          "title": "The front door does not lock",
+          "body": "The front door does not lock. Use your key until the locksmith has been.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 4149
+        },
+        {
+          "id": "place-3-notice-2",
+          "authorId": "place-3-person-6",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Clearing the basement",
+          "body": "Everything in the basement without a name goes to the recycling centre on Tuesday.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 2830
+        },
+        {
+          "id": "place-3-notice-1",
+          "authorId": "place-3-person-6",
+          "audience": "house",
+          "roomIds": [],
+          "title": "House meeting on Monday",
+          "body": "We meet in the kitchen on Monday at 15:00. Add topics in the tenants' room.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 1109
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "No smoking indoors.\nClean up after yourself in the kitchen.\nGuests must be with someone who has access to the house.\nSwitch off amplifiers and lights when you leave your studio."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "No smoking indoors!\nClean up after yourself in the kitchen.\nGuests must be with someone who has access to the house.\nSwitch off amplifiers and lights when you leave your studio."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "No smoking indoors.\nClean up after yourself in the kitchen.\nGuests must be with someone who has access to the house.\nSwitch off amplifiers and lights when you leave your studio.\nLock the front door when you are the last to leave.\nReport faults and damage in the app as soon as you see them."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "No smoking indoors!\nClean up after yourself in the kitchen.\nGuests must be with someone who has access to the house.\nSwitch off amplifiers and lights when you leave your studio.\nLock the front door when you are the last to leave.\nReport faults and damage in the app as soon as you see them."
+        }
+      ],
+      "details": {
+        "street": "Drum Avenue 48",
+        "postcode": "1799",
+        "city": "Copenhagen V",
+        "email": "contact@harbor-rehearsal-rooms.example.test"
+      }
+    },
+    {
+      "placeId": "place-4",
+      "houseRooms": [
+        {
+          "id": "place-4-house-kitchen",
+          "key": "kitchen",
+          "name": "Kitchen",
+          "audience": "house"
+        },
+        {
+          "id": "place-4-house-tenants",
+          "key": "tenants",
+          "name": "Tenants' room",
+          "audience": "tenants"
+        }
+      ],
+      "leases": [],
+      "messages": [
+        {
+          "id": "place-4-house-kitchen-message-6",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-3",
+          "text": "We are out of coffee. I will buy more on Thursday",
+          "minutesAgo": 513
+        },
+        {
+          "id": "place-4-house-kitchen-message-5",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-1",
+          "text": "There is a box of old drum heads by the door. Take what you want",
+          "minutesAgo": 500
+        },
+        {
+          "id": "place-4-house-kitchen-message-4",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-1",
+          "text": "Has anyone seen the long XLR cable from The Velvet Room?",
+          "minutesAgo": 423
+        },
+        {
+          "id": "place-4-house-kitchen-message-3",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-2",
+          "text": "We are out of coffee. I will buy more on Wednesday",
+          "minutesAgo": 261
+        },
+        {
+          "id": "place-4-house-kitchen-message-2",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-3",
+          "text": "The parcel for The Velvet Room is in the hallway",
+          "minutesAgo": 202
+        },
+        {
+          "id": "place-4-house-kitchen-message-1",
+          "roomId": "place-4-house-kitchen",
+          "authorId": "place-4-person-4",
+          "text": "There is a box of old drum heads by the door. Take what you want",
+          "minutesAgo": 82
+        }
+      ],
+      "notices": [
+        {
+          "id": "place-4-notice-3",
+          "authorId": "place-4-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "The front door does not lock",
+          "body": "The front door does not lock. Use your key until the locksmith has been.",
+          "urgent": true,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 8638
+        },
+        {
+          "id": "place-4-notice-2",
+          "authorId": "place-4-person-1",
+          "audience": "tenants",
+          "roomIds": [],
+          "title": "Clearing the basement",
+          "body": "Everything in the basement without a name goes to the recycling centre on Saturday.",
+          "urgent": false,
+          "pinned": false,
+          "channels": [
+            "mail",
+            "push"
+          ],
+          "minutesAgo": 7743
+        },
+        {
+          "id": "place-4-notice-1",
+          "authorId": "place-4-person-1",
+          "audience": "house",
+          "roomIds": [],
+          "title": "No parking in the yard on Thursday",
+          "body": "A removal van arrives on Thursday at 8:00. Move your cars out of the yard before then.",
+          "urgent": false,
+          "pinned": true,
+          "channels": [
+            "push"
+          ],
+          "minutesAgo": 4687
+        }
+      ],
+      "rules": [
+        {
+          "version": 1,
+          "significant": true,
+          "text": "Clean up after yourself in the kitchen.\nSwitch off amplifiers and lights when you leave your studio.\nReport faults and damage in the app as soon as you see them.\nBikes go in the bike basement, not in the hallway."
+        },
+        {
+          "version": 2,
+          "significant": false,
+          "text": "Clean up after yourself in the kitchen!\nSwitch off amplifiers and lights when you leave your studio.\nReport faults and damage in the app as soon as you see them.\nBikes go in the bike basement, not in the hallway."
+        },
+        {
+          "version": 3,
+          "significant": true,
+          "text": "Clean up after yourself in the kitchen.\nSwitch off amplifiers and lights when you leave your studio.\nReport faults and damage in the app as soon as you see them.\nBikes go in the bike basement, not in the hallway.\nNo smoking indoors.\nGuests must be with someone who has access to the house."
+        },
+        {
+          "version": 4,
+          "significant": false,
+          "text": "Clean up after yourself in the kitchen!\nSwitch off amplifiers and lights when you leave your studio.\nReport faults and damage in the app as soon as you see them.\nBikes go in the bike basement, not in the hallway.\nNo smoking indoors.\nGuests must be with someone who has access to the house."
+        }
+      ],
+      "details": {
+        "street": "Studio Road 9",
+        "postcode": "8000",
+        "city": "Aarhus C",
+        "email": "contact@the-harbor-rehearsal-room.example.test"
+      }
+    }
+  ]
+}

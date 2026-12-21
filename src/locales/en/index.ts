@@ -1,12 +1,14 @@
 import type { RockstarLocale } from "../../core/types.js";
 import { worldNames } from "../world-names.js";
 import { enIndustry } from "./industry.js";
+import { enIntranet } from "./intranet.js";
 import { enPlaces } from "./places.js";
 
 const en: RockstarLocale = {
   code: "en",
   industry: enIndustry,
   places: enPlaces,
+  intranet: enIntranet,
   person: {
     firstName: [
       { value: "Axl", weight: 5 },
