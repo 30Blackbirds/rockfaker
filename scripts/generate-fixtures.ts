@@ -114,6 +114,12 @@ function writeBacktone(seed: number): void {
       actors: backtoneActors(locale, seed),
       ...places.demoBundle(),
     });
+    // Built on the same demo places, so ids match; its own faker keeps the places file unchanged.
+    const { intranet } = createRockstarFaker({ locale, seed });
+    writeJson(`backtone/intranet.${locale}.seed-${seed}.json`, {
+      _meta: { seed, locale, generator: "rockfaker/scripts/generate-fixtures.ts", dayOffsets: "relative to the test's today" },
+      ...intranet.demoBundle(createRockstarFaker({ locale, seed }).places.demoBundle().places),
+    });
   }
   writeJson("backtone/famous-places.json", createRockstarFaker({ seed }).places.famous());
 }
@@ -139,6 +145,7 @@ function checkMode(): boolean {
     join(FIXTURES, "etude/courses.seed-42.json"),
     join(FIXTURES, `education/demo.seed-${DEFAULT_SEED}.json`),
     ...BACKTONE_LOCALES.map((locale) => join(FIXTURES, `backtone/places.${locale}.seed-${DEFAULT_SEED}.json`)),
+    ...BACKTONE_LOCALES.map((locale) => join(FIXTURES, `backtone/intranet.${locale}.seed-${DEFAULT_SEED}.json`)),
     join(FIXTURES, "backtone/famous-places.json"),
   ];
   const expected = paths.map((path) => readFileSync(path, "utf8"));
