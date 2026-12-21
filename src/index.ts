@@ -6,6 +6,7 @@ import { EducationModule } from "./modules/education.js";
 import { IndustryModule } from "./modules/industry.js";
 import { IntranetModule } from "./modules/intranet.js";
 import { PlacesModule } from "./modules/places.js";
+import { WorldModule } from "./modules/world.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
@@ -33,6 +34,16 @@ export type {
   Tenancy,
 } from "./modules/places.js";
 export { PLACE_KINDS, PLACE_ROLES } from "./modules/places.js";
+export type {
+  AddressKind,
+  ArtistGenre,
+  FestivalEntry,
+  MusicAddress,
+  MusicianName,
+  RecordLabel,
+  StudioEntry,
+} from "./locales/music-world.js";
+export { ARTIST_GENRES } from "./locales/music-world.js";
 export type {
   HouseDetailsFixture,
   HouseIntranetFixture,
@@ -73,6 +84,7 @@ export class RockstarFaker {
   industry: IndustryModule;
   places: PlacesModule;
   intranet: IntranetModule;
+  world: WorldModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -86,6 +98,7 @@ export class RockstarFaker {
     this.industry = new IndustryModule(this.engine, this._locale);
     this.places = new PlacesModule(this.engine, this._locale);
     this.intranet = new IntranetModule(this.engine, this._locale);
+    this.world = new WorldModule(this.engine);
   }
 
   /** Switch locale on the fly */
@@ -97,6 +110,7 @@ export class RockstarFaker {
     this.industry = new IndustryModule(this.engine, this._locale);
     this.places = new PlacesModule(this.engine, this._locale);
     this.intranet = new IntranetModule(this.engine, this._locale);
+    this.world = new WorldModule(this.engine);
     return this;
   }
 

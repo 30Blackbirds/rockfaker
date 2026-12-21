@@ -84,6 +84,20 @@ import courses from "rockfaker/fixtures/etude/courses.seed-42.json";
 | `subject()` | `"Matematik"` |
 | `courses(n)` | Array of `{ id, slug, title, moduleTitle, subject, instructor }` |
 
+### `world` (real music reference data, locale independent)
+
+| Method | Example |
+| --- | --- |
+| `musician()` | `{ first: "Joe", last: "Strummer" }`; mononyms such as Slash or Morrissey have `last: null` |
+| `musicianName()` | `"Joe Strummer"` or `"Slash"` |
+| `artist(genre?)` | Band or artist from `rock`, `metal`, `blues`, `jazz`, `electronic` or `post-punk` |
+| `label()` | `{ name: "Sub Pop", focus }` |
+| `studio()` | Studios not already in `famousStudio()`, e.g. Pachyderm Studio |
+| `festival()` | `{ name, city, country, genre, kind, year?, defunct? }` |
+| `address(kind?)` | Verified street address of a famous venue, studio or landmark |
+
+Addresses were checked against public listings; closed venues carry `closed: true`.
+
 ### `places` (Backtone: studio houses, rehearsal rooms, associations)
 
 | Method | Example |
