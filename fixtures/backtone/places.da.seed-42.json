@@ -1,0 +1,1783 @@
+{
+  "_meta": {
+    "seed": 42,
+    "locale": "da",
+    "generator": "rockfaker/scripts/generate-fixtures.ts"
+  },
+  "labels": {
+    "kinds": {
+      "studio_house": "Studiehus",
+      "rehearsal_association": "Øvelokaleforening",
+      "band": "Band"
+    },
+    "roles": {
+      "studio_house": {
+        "owner": "Ejer",
+        "board_member": "Bestyrelsesmedlem",
+        "tenant": "Lejer",
+        "time_share": "Deler tid",
+        "engineer": "Tekniker",
+        "internal": "Personale"
+      },
+      "rehearsal_association": {
+        "owner": "Bestyrelse",
+        "board_member": "Bestyrelsesmedlem",
+        "tenant": "Medlemsband",
+        "time_share": "Deler tid",
+        "engineer": "Tekniker",
+        "internal": "Personale"
+      },
+      "band": {
+        "owner": "Administrator",
+        "board_member": "Bestyrelsesmedlem",
+        "tenant": "Medlem",
+        "time_share": "Deler tid",
+        "engineer": "Tekniker",
+        "internal": "Personale"
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000b1",
+      "role": "owner",
+      "name": "Tom Petty",
+      "email": "tom.petty@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b2",
+      "role": "tenant",
+      "name": "Stevie Wonder",
+      "email": "stevie.wonder@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b3",
+      "role": "outsider",
+      "name": "Trent Reznor",
+      "email": "trent.reznor@backtone.example.test"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b4",
+      "role": "team",
+      "name": "Chuck Berry",
+      "email": "chuck.berry@backtone.example.test"
+    }
+  ],
+  "places": [
+    {
+      "id": "place-1",
+      "slug": "hitsville-u-s-a",
+      "kind": "studio_house",
+      "kindLabel": "Studiehus",
+      "name": "Hitsville U.S.A.",
+      "area": "Detroit",
+      "city": "Detroit",
+      "country": "United States",
+      "famous": {
+        "knownFor": "Motown's Studio A"
+      },
+      "roomCount": 5,
+      "rooms": [
+        {
+          "id": "place-1-room-1",
+          "name": "Kilmister-rummet",
+          "kind": "control_room",
+          "kindLabel": "Kontrolrum",
+          "sizeM2": 42,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-2",
+          "name": "Studie B",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 75,
+          "capacity": 10,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-1-room-3",
+          "name": "Studie C",
+          "kind": "vocal_booth",
+          "kindLabel": "Vokalboks",
+          "sizeM2": 7,
+          "capacity": 2,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-4",
+          "name": "Neon-rummet",
+          "kind": "drum_room",
+          "kindLabel": "Trommerum",
+          "sizeM2": 21,
+          "capacity": 1,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-5",
+          "name": "Havn-studiet",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 32,
+          "capacity": 5,
+          "tenancy": "vacant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-1-person-1",
+          "name": "Johnny Cash",
+          "email": "johnny.cash@hitsville-u-s-a.example.test",
+          "roles": [
+            "owner"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-1-person-2",
+          "name": "Ray Charles",
+          "email": "ray.charles@hitsville-u-s-a.example.test",
+          "roles": [
+            "engineer"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ]
+        },
+        {
+          "id": "place-1-person-3",
+          "name": "Karen Larsen",
+          "email": "karen.larsen@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "El Nørgaard",
+          "instrument": "Saxofon"
+        },
+        {
+          "id": "place-1-person-4",
+          "name": "Søren Ørsted",
+          "email": "soeren.oersted@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Jesper",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-5",
+          "name": "Anders Obel",
+          "email": "anders.obel@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Kim \"Storm\" Obel",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-6",
+          "name": "Lars Møller",
+          "email": "lars.moeller@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Old Larsen",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-1-person-7",
+          "name": "Tina Øland",
+          "email": "tina.oeland@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "El Obel",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-1-person-8",
+          "name": "Anders Obel",
+          "email": "anders.obel2@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "Agnes \"Wolf\" Dickow",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-1-person-9",
+          "name": "Bjørk Dickow",
+          "email": "bjoerk.dickow@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "El Larsen",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-10",
+          "name": "Lukas Obel",
+          "email": "lukas.obel@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "Lars",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-11",
+          "name": "Tina Graham III",
+          "email": "tina.graham.iii@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Old Møller",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-12",
+          "name": "Lars Ulrich",
+          "email": "lars.ulrich@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Rasmus \"Raven\" Rasmussen",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-1-person-13",
+          "name": "Mø Christensen",
+          "email": "moe.christensen@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Big Obel",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-1-person-14",
+          "name": "Stig Sørensen",
+          "email": "stig.soerensen@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Pernille \"Phoenix\" Obel",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-15",
+          "name": "Mikael Ørsted",
+          "email": "mikael.oersted@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "The Ørsted",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-1-person-16",
+          "name": "Nanna Øland",
+          "email": "nanna.oeland@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Stig \"Lightning\" Obel",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-1-person-17",
+          "name": "Kim Graham",
+          "email": "kim.graham@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Agnes \"Phoenix\" Øland",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-1-person-18",
+          "name": "Kim Ulrich",
+          "email": "kim.ulrich@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "The Thomsen",
+          "instrument": "Vokal"
+        },
+        {
+          "id": "place-1-person-19",
+          "name": "Lil' Stig Graham",
+          "email": "lil.stig.graham@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Tina",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-1-person-20",
+          "name": "Rasmus Hedegaard Jr.",
+          "email": "rasmus.hedegaard.jr@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Bjørk \"Thunder\" Thomsen",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-21",
+          "name": "Agnes Larsen the Great",
+          "email": "agnes.larsen.the.great@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Nanna",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-22",
+          "name": "Nikolaj Rasmussen",
+          "email": "nikolaj.rasmussen@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Mø \"Lightning\" Graham",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-1-person-23",
+          "name": "Agnes Thomsen",
+          "email": "agnes.thomsen@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Lil' Larsen",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-1-person-24",
+          "name": "Poul Rasmussen",
+          "email": "poul.rasmussen@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Jesper",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-25",
+          "name": "Mø Møller",
+          "email": "moe.moeller@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Nikolaj",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-1-person-26",
+          "name": "Anders Graham",
+          "email": "anders.graham@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Nanna",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-1-person-27",
+          "name": "Anders Ørsted",
+          "email": "anders.oersted@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Jesper \"Raven\" Graham",
+          "instrument": "Bas"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-1-band-1",
+          "name": "De Natbus",
+          "genre": "Rødgrød Punk",
+          "roomId": "place-1-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-3",
+            "place-1-person-4",
+            "place-1-person-5",
+            "place-1-person-6"
+          ]
+        },
+        {
+          "id": "place-1-band-2",
+          "name": "De Lyskaster",
+          "genre": "Dansk Rock",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-7",
+            "place-1-person-8",
+            "place-1-person-9",
+            "place-1-person-10"
+          ]
+        },
+        {
+          "id": "place-1-band-3",
+          "name": "Natbus Fyrtårne",
+          "genre": "Smørrebrød Soul",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-11",
+            "place-1-person-12",
+            "place-1-person-13",
+            "place-1-person-14"
+          ]
+        },
+        {
+          "id": "place-1-band-4",
+          "name": "De Storm",
+          "genre": "Viking Metal",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-15",
+            "place-1-person-16",
+            "place-1-person-17",
+            "place-1-person-18",
+            "place-1-person-19"
+          ]
+        },
+        {
+          "id": "place-1-band-5",
+          "name": "De Nordlys",
+          "genre": "Viking Metal",
+          "roomId": "place-1-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-20",
+            "place-1-person-21",
+            "place-1-person-22"
+          ]
+        },
+        {
+          "id": "place-1-band-6",
+          "name": "Ekko Kobber",
+          "genre": "Copenhagen Electronica",
+          "roomId": "place-1-room-4",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-23",
+            "place-1-person-24",
+            "place-1-person-25",
+            "place-1-person-26",
+            "place-1-person-27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-2",
+      "slug": "ekko-studios",
+      "kind": "studio_house",
+      "kindLabel": "Studiehus",
+      "name": "Ekko Studios",
+      "area": "Nørrebro",
+      "city": "København",
+      "country": "Danmark",
+      "roomCount": 6,
+      "rooms": [
+        {
+          "id": "place-2-room-1",
+          "name": "Plant-rummet",
+          "kind": "control_room",
+          "kindLabel": "Kontrolrum",
+          "sizeM2": 23,
+          "capacity": 6,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-2-room-2",
+          "name": "Natbus-studiet",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 61,
+          "capacity": 4,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-2-room-3",
+          "name": "Studie C",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 73,
+          "capacity": 6,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-4",
+          "name": "Sølv-rummet",
+          "kind": "drum_room",
+          "kindLabel": "Trommerum",
+          "sizeM2": 27,
+          "capacity": 2,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-5",
+          "name": "Feedback-studiet",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 113,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-6",
+          "name": "Studie F",
+          "kind": "live_room",
+          "kindLabel": "Optagerum",
+          "sizeM2": 60,
+          "capacity": 6,
+          "tenancy": "tenant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-2-person-1",
+          "name": "Little Richard",
+          "email": "little.richard@ekko-studios.example.test",
+          "roles": [
+            "owner"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-2-person-2",
+          "name": "George Harrison",
+          "email": "george.harrison@ekko-studios.example.test",
+          "roles": [
+            "internal"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-2-person-3",
+          "name": "Bob Dylan",
+          "email": "bob.dylan@ekko-studios.example.test",
+          "roles": [
+            "engineer"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ]
+        },
+        {
+          "id": "place-2-person-4",
+          "name": "Nikolaj Obel",
+          "email": "nikolaj.obel@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Nanna",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-2-person-5",
+          "name": "Lil' Lars Ørsted",
+          "email": "lil.lars.oersted@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Lil' Petersen",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-2-person-6",
+          "name": "Lars Hedegaard",
+          "email": "lars.hedegaard@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Nanna \"Viper\" Øland",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-2-person-7",
+          "name": "Nanna Møller",
+          "email": "nanna.moeller@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Big Rasmussen",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-8",
+          "name": "Lil' Volbeat Graham",
+          "email": "lil.volbeat.graham@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Nanna",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-2-person-9",
+          "name": "Nanna Ørsted",
+          "email": "nanna.oersted@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Nikolaj \"Phoenix\" Rasmussen",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-2-person-10",
+          "name": "Karen Rasmussen",
+          "email": "karen.rasmussen@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Old Larsen",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-2-person-11",
+          "name": "Kim Dickow",
+          "email": "kim.dickow@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "Rasmus \"Blade\" Nørgaard",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-2-person-12",
+          "name": "MC Mø Møller",
+          "email": "mc.moe.moeller@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "El Hedegaard",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-2-person-13",
+          "name": "Anders Øland",
+          "email": "anders.oeland@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "Lil' Obel",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-2-person-14",
+          "name": "Agnes Christensen",
+          "email": "agnes.christensen@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "The Ulrich",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-2-person-15",
+          "name": "Dr. Lars Sørensen",
+          "email": "dr.lars.soerensen@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Lars \"Raven\" Christensen",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-2-person-16",
+          "name": "Lars Nørgaard",
+          "email": "lars.noergaard@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Morten \"Raven\" Ørsted",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-2-person-17",
+          "name": "Lars Christensen",
+          "email": "lars.christensen@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Big Nørgaard",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-2-person-18",
+          "name": "Anders Graham Jr.",
+          "email": "anders.graham.jr@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Bjørk",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-2-person-19",
+          "name": "Karen Graham Jr.",
+          "email": "karen.graham.jr@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Jesper \"Blade\" Dickow",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-2-person-20",
+          "name": "Karen Larsen Jr.",
+          "email": "karen.larsen.jr@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Tina \"Thunder\" Dickow",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-2-person-21",
+          "name": "Pernille Christensen",
+          "email": "pernille.christensen@ekko-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Bjørk \"Viper\" Larsen",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-2-person-22",
+          "name": "Bjørk Ulrich",
+          "email": "bjoerk.ulrich@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Poul \"The Hammer\" Øland",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-2-person-23",
+          "name": "Lukas Larsen",
+          "email": "lukas.larsen@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Poul",
+          "instrument": "Saxofon"
+        },
+        {
+          "id": "place-2-person-24",
+          "name": "Jesper Obel",
+          "email": "jesper.obel@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Nanna \"Storm\" Ulrich",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-2-person-25",
+          "name": "Morten Obel",
+          "email": "morten.obel@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Old Øland",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-2-person-26",
+          "name": "Karen Graham",
+          "email": "karen.graham@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Anders \"Storm\" Ulrich",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-2-person-27",
+          "name": "Morten Sørensen",
+          "email": "morten.soerensen@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Big Øland",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-28",
+          "name": "Bjørk Obel",
+          "email": "bjoerk.obel@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Nikolaj \"Storm\" Dickow",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-2-person-29",
+          "name": "Tina Rasmussen",
+          "email": "tina.rasmussen@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Bjørk \"Raven\" Dickow",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-2-person-30",
+          "name": "Mikael Dickow",
+          "email": "mikael.dickow@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "El Ulrich",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-2-person-31",
+          "name": "Pernille Ulrich",
+          "email": "pernille.ulrich@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Lars \"Phoenix\" Sørensen",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-32",
+          "name": "Søren Thomsen",
+          "email": "soeren.thomsen@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Big Nørgaard",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-2-person-33",
+          "name": "Lukas Graham",
+          "email": "lukas.graham@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Lars",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-2-person-34",
+          "name": "Volbeat Sørensen Jr.",
+          "email": "volbeat.soerensen.jr@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Lars",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-2-person-35",
+          "name": "Pernille Ørsted",
+          "email": "pernille.oersted@ekko-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Rasmus",
+          "instrument": "Akustisk guitar"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-2-band-1",
+          "name": "Fortissimo Tordenskrald",
+          "genre": "Hygge Pop",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-4",
+            "place-2-person-5",
+            "place-2-person-6"
+          ]
+        },
+        {
+          "id": "place-2-band-2",
+          "name": "De Tordenskrald",
+          "genre": "Smørrebrød Soul",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-7",
+            "place-2-person-8",
+            "place-2-person-9",
+            "place-2-person-10"
+          ]
+        },
+        {
+          "id": "place-2-band-3",
+          "name": "De Storm",
+          "genre": "Nordic Noir Wave",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-11",
+            "place-2-person-12",
+            "place-2-person-13"
+          ]
+        },
+        {
+          "id": "place-2-band-4",
+          "name": "Rav Midnat",
+          "genre": "Fjord Folk",
+          "roomId": "place-2-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-14",
+            "place-2-person-15",
+            "place-2-person-16",
+            "place-2-person-17"
+          ]
+        },
+        {
+          "id": "place-2-band-5",
+          "name": "Vinyl Lyskaster",
+          "genre": "Skandinavisk Indie",
+          "roomId": "place-2-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-18",
+            "place-2-person-19",
+            "place-2-person-20",
+            "place-2-person-21"
+          ]
+        },
+        {
+          "id": "place-2-band-6",
+          "name": "Frekvens Rav",
+          "genre": "Viking Metal",
+          "roomId": "place-2-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-22",
+            "place-2-person-23",
+            "place-2-person-24",
+            "place-2-person-25"
+          ]
+        },
+        {
+          "id": "place-2-band-7",
+          "name": "De Brændende Bro",
+          "genre": "Rødgrød Punk",
+          "roomId": "place-2-room-4",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-26",
+            "place-2-person-27",
+            "place-2-person-28"
+          ]
+        },
+        {
+          "id": "place-2-band-8",
+          "name": "De Fyrtårne",
+          "genre": "Fjord Folk",
+          "roomId": "place-2-room-5",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-29",
+            "place-2-person-30",
+            "place-2-person-31",
+            "place-2-person-32"
+          ]
+        },
+        {
+          "id": "place-2-band-9",
+          "name": "Feedback Lyskaster",
+          "genre": "Copenhagen Electronica",
+          "roomId": "place-2-room-6",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-33",
+            "place-2-person-34",
+            "place-2-person-35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-3",
+      "slug": "oevelokaleforeningen-havn",
+      "kind": "rehearsal_association",
+      "kindLabel": "Øvelokaleforening",
+      "name": "Øvelokaleforeningen Havn",
+      "area": "Odense C",
+      "city": "Odense",
+      "country": "Danmark",
+      "roomCount": 4,
+      "rooms": [
+        {
+          "id": "place-3-room-1",
+          "name": "Lokale 1",
+          "kind": "rehearsal_room",
+          "kindLabel": "Øvelokale",
+          "sizeM2": 27,
+          "capacity": 8,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-2",
+          "name": "Kælderen",
+          "kind": "rehearsal_room",
+          "kindLabel": "Øvelokale",
+          "sizeM2": 24,
+          "capacity": 4,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-3",
+          "name": "Lokale 3",
+          "kind": "rehearsal_room",
+          "kindLabel": "Øvelokale",
+          "sizeM2": 48,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-4",
+          "name": "Fortissimo",
+          "kind": "rehearsal_room",
+          "kindLabel": "Øvelokale",
+          "sizeM2": 22,
+          "capacity": 5,
+          "tenancy": "time_share"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-3-person-1",
+          "name": "Lars Møller",
+          "email": "lars.moeller@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Bjørk \"Phoenix\" Hedegaard",
+          "instrument": "Saxofon"
+        },
+        {
+          "id": "place-3-person-2",
+          "name": "Poul Petersen",
+          "email": "poul.petersen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Lil' Graham",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-3-person-3",
+          "name": "Tina Hedegaard Jr.",
+          "email": "tina.hedegaard.jr@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Tina \"Thunder\" Ørsted",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-4",
+          "name": "Bjørk Larsen",
+          "email": "bjoerk.larsen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Big Rasmussen",
+          "instrument": "Vokal"
+        },
+        {
+          "id": "place-3-person-5",
+          "name": "Nikolaj Sørensen",
+          "email": "nikolaj.soerensen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Tina \"Storm\" Dickow",
+          "instrument": "Trompet"
+        },
+        {
+          "id": "place-3-person-6",
+          "name": "Lars Ørsted",
+          "email": "lars.oersted@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Big Dickow",
+          "instrument": "Fløjte"
+        },
+        {
+          "id": "place-3-person-7",
+          "name": "Jesper Christensen",
+          "email": "jesper.christensen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Lil' Christensen",
+          "instrument": "Trommer"
+        },
+        {
+          "id": "place-3-person-8",
+          "name": "Jesper Graham III",
+          "email": "jesper.graham.iii@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Old Ulrich",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-9",
+          "name": "Lil' Agnes Larsen",
+          "email": "lil.agnes.larsen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Poul",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-3-person-10",
+          "name": "Karen Ørsted",
+          "email": "karen.oersted@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Morten",
+          "instrument": "Trompet"
+        },
+        {
+          "id": "place-3-person-11",
+          "name": "Morten Sørensen III",
+          "email": "morten.soerensen.iii@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Mø \"Shredder\" Hedegaard",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-3-person-12",
+          "name": "Stig Hedegaard",
+          "email": "stig.hedegaard@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Nanna \"Viper\" Ørsted",
+          "instrument": "Vokal"
+        },
+        {
+          "id": "place-3-person-13",
+          "name": "Morten Ørsted",
+          "email": "morten.oersted@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Kim \"Lightning\" Larsen",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-14",
+          "name": "DJ Mø Graham",
+          "email": "dj.moe.graham@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "Mø",
+          "instrument": "Trompet"
+        },
+        {
+          "id": "place-3-person-15",
+          "name": "Nanna Larsen",
+          "email": "nanna.larsen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "board_member",
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "Lukas \"Raven\" Rasmussen",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-3-person-16",
+          "name": "Nanna Thomsen the Great",
+          "email": "nanna.thomsen.the.great@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "El Larsen",
+          "instrument": "Bas"
+        },
+        {
+          "id": "place-3-person-17",
+          "name": "Karen Petersen",
+          "email": "karen.petersen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "Anders \"Lightning\" Hedegaard",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-18",
+          "name": "Lars Obel",
+          "email": "lars.obel@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "El Ørsted",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-19",
+          "name": "Morten Petersen",
+          "email": "morten.petersen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "Kim",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-3-person-20",
+          "name": "Morten Nørgaard",
+          "email": "morten.noergaard@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Hedegaard",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-21",
+          "name": "Mø Obel the Great",
+          "email": "moe.obel.the.great@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "board_member",
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Larsen",
+          "instrument": "Akustisk guitar"
+        },
+        {
+          "id": "place-3-person-22",
+          "name": "Nanna Sørensen",
+          "email": "nanna.soerensen@oevelokaleforeningen-havn.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Ulrich",
+          "instrument": "Synthesizer"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-3-band-1",
+          "name": "Neon Rav",
+          "genre": "Hygge Pop",
+          "roomId": "place-3-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-1",
+            "place-3-person-2",
+            "place-3-person-3",
+            "place-3-person-4",
+            "place-3-person-5"
+          ]
+        },
+        {
+          "id": "place-3-band-2",
+          "name": "Brændende Bro Storm",
+          "genre": "Copenhagen Electronica",
+          "roomId": "place-3-room-2",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-6",
+            "place-3-person-7",
+            "place-3-person-8"
+          ]
+        },
+        {
+          "id": "place-3-band-3",
+          "name": "De Nordlys",
+          "genre": "Skandinavisk Indie",
+          "roomId": "place-3-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-9",
+            "place-3-person-10",
+            "place-3-person-11",
+            "place-3-person-12",
+            "place-3-person-13"
+          ]
+        },
+        {
+          "id": "place-3-band-4",
+          "name": "Havn Lyskaster",
+          "genre": "Dansk Rock",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-14",
+            "place-3-person-15",
+            "place-3-person-16"
+          ]
+        },
+        {
+          "id": "place-3-band-5",
+          "name": "Sølv Lyskaster",
+          "genre": "Fjord Folk",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-17",
+            "place-3-person-18",
+            "place-3-person-19"
+          ]
+        },
+        {
+          "id": "place-3-band-6",
+          "name": "Feedback Brændende Bro",
+          "genre": "Fjord Folk",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-20",
+            "place-3-person-21",
+            "place-3-person-22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-4",
+      "slug": "oevelokalet-hos-de-havn",
+      "kind": "band",
+      "kindLabel": "Band",
+      "name": "Øvelokalet hos De Havn",
+      "area": "Aalborg Øst",
+      "city": "Aalborg",
+      "country": "Danmark",
+      "roomCount": 1,
+      "rooms": [
+        {
+          "id": "place-4-room-1",
+          "name": "Ulve-rummet",
+          "kind": "rehearsal_room",
+          "kindLabel": "Øvelokale",
+          "sizeM2": 22,
+          "capacity": 6,
+          "tenancy": "tenant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-4-person-1",
+          "name": "Mø Petersen",
+          "email": "moe.petersen@oevelokalet-hos-de-havn.example.test",
+          "roles": [
+            "owner",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Søren",
+          "instrument": "Elguitar"
+        },
+        {
+          "id": "place-4-person-2",
+          "name": "Kim Sørensen",
+          "email": "kim.soerensen@oevelokalet-hos-de-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Agnes \"Thunder\" Christensen",
+          "instrument": "Klaver"
+        },
+        {
+          "id": "place-4-person-3",
+          "name": "Nikolaj Obel",
+          "email": "nikolaj.obel@oevelokalet-hos-de-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Old Møller",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-4-person-4",
+          "name": "Lars Graham Jr.",
+          "email": "lars.graham.jr@oevelokalet-hos-de-havn.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Lars",
+          "instrument": "Vokal"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-4-band-1",
+          "name": "De Havn",
+          "genre": "Fjord Folk",
+          "roomId": "place-4-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-4-person-1",
+            "place-4-person-2",
+            "place-4-person-3",
+            "place-4-person-4"
+          ]
+        }
+      ]
+    }
+  ]
+}

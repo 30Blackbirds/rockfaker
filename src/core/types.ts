@@ -40,6 +40,7 @@ export interface RockstarLocale {
     album: DataSource<string>;
   };
   industry?: IndustryLocale;
+  places?: PlacesLocale;
   education: {
     courseTitle: DataSource<string>;
     moduleTitle: DataSource<string>;
@@ -57,4 +58,38 @@ export interface QuizTemplate {
   question: string;
   answer: string;
   distractors: string[];
+}
+
+/** Kinds of place in Backtone (matches PlaceKind in backtone's places.proto, lower snake case). */
+export type PlaceKind = "studio_house" | "rehearsal_association" | "band";
+
+/** Roles a person can hold at a place. */
+export type PlaceRole = "owner" | "board_member" | "tenant" | "time_share" | "engineer" | "internal";
+
+export type RoomKind =
+  | "live_room"
+  | "control_room"
+  | "vocal_booth"
+  | "mixing_suite"
+  | "drum_room"
+  | "rehearsal_room";
+
+/** Wording and invented-name building blocks for places (all optional per locale). */
+export interface PlacesLocale {
+  kindLabels: Record<PlaceKind, string>;
+  /** Default role words; `roleLabelsByKind` overrides them per kind (an owner is "Board" in an association). */
+  roleLabels: Record<PlaceRole, string>;
+  roleLabelsByKind: Partial<Record<PlaceKind, Partial<Record<PlaceRole, string>>>>;
+  /** Room kinds with a label, a size range in m² and a capacity range in people. */
+  roomKinds: Record<RoomKind, { label: string; size: [number, number]; capacity: [number, number] }>;
+  /**
+   * Name patterns per place kind. Placeholders: {word} (industry word), {area}, {band}.
+   */
+  placeNames: Record<PlaceKind, string[]>;
+  /**
+   * Room name patterns per place kind. Placeholders: {letter} (A, B, ...), {n} (1, 2, ...),
+   * {legend} (surname of a world-famous musician), {word} (industry word).
+   */
+  roomNames: Record<PlaceKind, string[]>;
+  areas: { area: string; city: string; country: string }[];
 }

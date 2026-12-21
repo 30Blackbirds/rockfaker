@@ -1,0 +1,1783 @@
+{
+  "_meta": {
+    "seed": 42,
+    "locale": "en",
+    "generator": "rockfaker/scripts/generate-fixtures.ts"
+  },
+  "labels": {
+    "kinds": {
+      "studio_house": "Studio house",
+      "rehearsal_association": "Rehearsal-room association",
+      "band": "Band"
+    },
+    "roles": {
+      "studio_house": {
+        "owner": "Owner",
+        "board_member": "Board member",
+        "tenant": "Tenant",
+        "time_share": "Time-share user",
+        "engineer": "Engineer",
+        "internal": "Staff"
+      },
+      "rehearsal_association": {
+        "owner": "Board",
+        "board_member": "Board member",
+        "tenant": "Member band",
+        "time_share": "Time-share user",
+        "engineer": "Engineer",
+        "internal": "Staff"
+      },
+      "band": {
+        "owner": "Administrator",
+        "board_member": "Board member",
+        "tenant": "Member",
+        "time_share": "Time-share user",
+        "engineer": "Engineer",
+        "internal": "Staff"
+      }
+    }
+  },
+  "actors": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000b1",
+      "role": "owner",
+      "name": "Tom Petty",
+      "email": "tom.petty@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b2",
+      "role": "tenant",
+      "name": "Stevie Wonder",
+      "email": "stevie.wonder@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b3",
+      "role": "outsider",
+      "name": "Trent Reznor",
+      "email": "trent.reznor@backtone.example.test"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b4",
+      "role": "team",
+      "name": "Chuck Berry",
+      "email": "chuck.berry@backtone.example.test"
+    }
+  ],
+  "places": [
+    {
+      "id": "place-1",
+      "slug": "hitsville-u-s-a",
+      "kind": "studio_house",
+      "kindLabel": "Studio house",
+      "name": "Hitsville U.S.A.",
+      "area": "Detroit",
+      "city": "Detroit",
+      "country": "United States",
+      "famous": {
+        "knownFor": "Motown's Studio A"
+      },
+      "roomCount": 5,
+      "rooms": [
+        {
+          "id": "place-1-room-1",
+          "name": "The Kilmister Room",
+          "kind": "control_room",
+          "kindLabel": "Control room",
+          "sizeM2": 42,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-2",
+          "name": "Studio B",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 75,
+          "capacity": 10,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-1-room-3",
+          "name": "Studio C",
+          "kind": "vocal_booth",
+          "kindLabel": "Vocal booth",
+          "sizeM2": 7,
+          "capacity": 2,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-4",
+          "name": "Neon Room",
+          "kind": "drum_room",
+          "kindLabel": "Drum room",
+          "sizeM2": 21,
+          "capacity": 1,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-1-room-5",
+          "name": "The Harbor Suite",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 32,
+          "capacity": 5,
+          "tenancy": "vacant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-1-person-1",
+          "name": "Johnny Cash",
+          "email": "johnny.cash@hitsville-u-s-a.example.test",
+          "roles": [
+            "owner"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-1-person-2",
+          "name": "Ray Charles",
+          "email": "ray.charles@hitsville-u-s-a.example.test",
+          "roles": [
+            "engineer"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ]
+        },
+        {
+          "id": "place-1-person-3",
+          "name": "Bono Cobain",
+          "email": "bono.cobain@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "El Osbourne",
+          "instrument": "Saxophone"
+        },
+        {
+          "id": "place-1-person-4",
+          "name": "Jimi Young",
+          "email": "jimi.young@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Angus",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-5",
+          "name": "Bonnie Jagger",
+          "email": "bonnie.jagger@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Jimi \"Storm\" Richards",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-6",
+          "name": "Axl Kilmister",
+          "email": "axl.kilmister@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-1"
+          ],
+          "bandId": "place-1-band-1",
+          "stageName": "Old Mercury",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-1-person-7",
+          "name": "Ozzy Osbourne",
+          "email": "ozzy.osbourne@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "El Richards",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-1-person-8",
+          "name": "Bonnie Jagger",
+          "email": "bonnie.jagger2@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "Stevie \"Wolf\" Mercury",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-1-person-9",
+          "name": "Mick Jagger",
+          "email": "mick.jagger@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "El Cobain",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-10",
+          "name": "Lemmy Jagger",
+          "email": "lemmy.jagger@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-2",
+          "stageName": "Axl",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-11",
+          "name": "Ozzy Nicks III",
+          "email": "ozzy.nicks.iii@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Old Kilmister",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-1-person-12",
+          "name": "Axl Hendrix",
+          "email": "axl.hendrix@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Lemmy \"Raven\" Love",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-1-person-13",
+          "name": "Eddie Jett",
+          "email": "eddie.jett@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Big Richards",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-1-person-14",
+          "name": "Dave Van Halen",
+          "email": "dave.van.halen@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-3",
+          "stageName": "Flea \"Phoenix\" Jagger",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-15",
+          "name": "Debbie Kilmister",
+          "email": "debbie.kilmister@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "The Young",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-1-person-16",
+          "name": "Stevie Grohl",
+          "email": "stevie.grohl@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Ozzy \"Lightning\" Jagger",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-1-person-17",
+          "name": "Jimi Joplin",
+          "email": "jimi.joplin@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Stevie \"Phoenix\" Grohl",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-1-person-18",
+          "name": "Jimi Rose",
+          "email": "jimi.rose@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "The Van Halen",
+          "instrument": "Vocals"
+        },
+        {
+          "id": "place-1-person-19",
+          "name": "The Notorious Ozzy Joplin",
+          "email": "the.notorious.ozzy.joplin@hitsville-u-s-a.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-1-room-2"
+          ],
+          "bandId": "place-1-band-4",
+          "stageName": "Keith",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-1-person-20",
+          "name": "Lemmy Nicks Jr.",
+          "email": "lemmy.nicks.jr@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Keith \"Thunder\" Van Halen",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-1-person-21",
+          "name": "Stevie Mercury von Shred",
+          "email": "stevie.mercury.von.shred@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Stevie",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-22",
+          "name": "Jack White",
+          "email": "jack.white@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-3"
+          ],
+          "bandId": "place-1-band-5",
+          "stageName": "Eddie \"Lightning\" Joplin",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-1-person-23",
+          "name": "Stevie Van Halen",
+          "email": "stevie.van.halen@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Lil' Cobain",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-1-person-24",
+          "name": "Freddie Raitt",
+          "email": "freddie.raitt@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Angus",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-1-person-25",
+          "name": "Trent Kilmister",
+          "email": "trent.kilmister@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Billie",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-1-person-26",
+          "name": "Courtney Nicks",
+          "email": "courtney.nicks@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Janis",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-1-person-27",
+          "name": "Bonnie Young",
+          "email": "bonnie.young@hitsville-u-s-a.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-1-room-4"
+          ],
+          "bandId": "place-1-band-6",
+          "stageName": "Joan \"Raven\" Joplin",
+          "instrument": "Bass"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-1-band-1",
+          "name": "The Night Bus",
+          "genre": "Doom Metal",
+          "roomId": "place-1-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-3",
+            "place-1-person-4",
+            "place-1-person-5",
+            "place-1-person-6"
+          ]
+        },
+        {
+          "id": "place-1-band-2",
+          "name": "The Spotlight",
+          "genre": "Grunge",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-7",
+            "place-1-person-8",
+            "place-1-person-9",
+            "place-1-person-10"
+          ]
+        },
+        {
+          "id": "place-1-band-3",
+          "name": "Night Bus Wolves",
+          "genre": "Garage Rock",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-11",
+            "place-1-person-12",
+            "place-1-person-13",
+            "place-1-person-14"
+          ]
+        },
+        {
+          "id": "place-1-band-4",
+          "name": "The Midnight",
+          "genre": "Hard Rock",
+          "roomId": "place-1-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-1-person-15",
+            "place-1-person-16",
+            "place-1-person-17",
+            "place-1-person-18",
+            "place-1-person-19"
+          ]
+        },
+        {
+          "id": "place-1-band-5",
+          "name": "The Thunder",
+          "genre": "Hard Rock",
+          "roomId": "place-1-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-20",
+            "place-1-person-21",
+            "place-1-person-22"
+          ]
+        },
+        {
+          "id": "place-1-band-6",
+          "name": "Vinyl Storm",
+          "genre": "Progressive Rock",
+          "roomId": "place-1-room-4",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-1-person-23",
+            "place-1-person-24",
+            "place-1-person-25",
+            "place-1-person-26",
+            "place-1-person-27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-2",
+      "slug": "vinyl-studios",
+      "kind": "studio_house",
+      "kindLabel": "Studio house",
+      "name": "Vinyl Studios",
+      "area": "Camden",
+      "city": "London",
+      "country": "United Kingdom",
+      "roomCount": 6,
+      "rooms": [
+        {
+          "id": "place-2-room-1",
+          "name": "The Plant Room",
+          "kind": "control_room",
+          "kindLabel": "Control room",
+          "sizeM2": 23,
+          "capacity": 6,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-2-room-2",
+          "name": "The Night Bus Suite",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 61,
+          "capacity": 4,
+          "tenancy": "time_share"
+        },
+        {
+          "id": "place-2-room-3",
+          "name": "Studio C",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 73,
+          "capacity": 6,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-4",
+          "name": "Silver Room",
+          "kind": "drum_room",
+          "kindLabel": "Drum room",
+          "sizeM2": 27,
+          "capacity": 2,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-5",
+          "name": "The Feedback Suite",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 113,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-2-room-6",
+          "name": "Studio F",
+          "kind": "live_room",
+          "kindLabel": "Live room",
+          "sizeM2": 60,
+          "capacity": 6,
+          "tenancy": "tenant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-2-person-1",
+          "name": "Little Richard",
+          "email": "little.richard@vinyl-studios.example.test",
+          "roles": [
+            "owner"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-2-person-2",
+          "name": "George Harrison",
+          "email": "george.harrison@vinyl-studios.example.test",
+          "roles": [
+            "internal"
+          ],
+          "roomIds": []
+        },
+        {
+          "id": "place-2-person-3",
+          "name": "Bob Dylan",
+          "email": "bob.dylan@vinyl-studios.example.test",
+          "roles": [
+            "engineer"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ]
+        },
+        {
+          "id": "place-2-person-4",
+          "name": "Jack Richards",
+          "email": "jack.richards@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Janis",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-2-person-5",
+          "name": "Big Axl Young",
+          "email": "big.axl.young@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Lil' Reznor",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-2-person-6",
+          "name": "Axl Harry",
+          "email": "axl.harry@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-1",
+          "stageName": "Janis \"Viper\" Grohl",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-2-person-7",
+          "name": "Dave Pop",
+          "email": "dave.pop@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Big Raitt",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-8",
+          "name": "Big Billie Joplin",
+          "email": "big.billie.joplin@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Janis",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-2-person-9",
+          "name": "Janis Young",
+          "email": "janis.young@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Jack \"Phoenix\" Love",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-2-person-10",
+          "name": "Bono Raitt",
+          "email": "bono.raitt@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-2",
+          "stageName": "Old Cobain",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-2-person-11",
+          "name": "Jimi Mercury",
+          "email": "jimi.mercury@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "Angus \"Blade\" Osbourne",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-2-person-12",
+          "name": "The Notorious Eddie Kilmister",
+          "email": "the.notorious.eddie.kilmister@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "El Harry",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-2-person-13",
+          "name": "Courtney Grohl",
+          "email": "courtney.grohl@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-1"
+          ],
+          "bandId": "place-2-band-3",
+          "stageName": "Lil' Jagger",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-2-person-14",
+          "name": "Stevie Jett",
+          "email": "stevie.jett@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "The Hendrix",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-2-person-15",
+          "name": "Dr. Slash Armstrong",
+          "email": "dr.slash.armstrong@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Axl \"Raven\" Jett",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-2-person-16",
+          "name": "Axl Osbourne",
+          "email": "axl.osbourne@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Kurt \"Raven\" Young",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-2-person-17",
+          "name": "Axl Jett",
+          "email": "axl.jett@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-4",
+          "stageName": "Big Osbourne",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-2-person-18",
+          "name": "Courtney Joplin Jr.",
+          "email": "courtney.joplin.jr@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Mick",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-2-person-19",
+          "name": "Bono Joplin Jr.",
+          "email": "bono.joplin.jr@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Joan \"Blade\" Mercury",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-2-person-20",
+          "name": "Flea Mercury III",
+          "email": "flea.mercury.iii@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Ozzy \"Thunder\" Jagger",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-2-person-21",
+          "name": "Flea Jett",
+          "email": "flea.jett@vinyl-studios.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-2-room-2"
+          ],
+          "bandId": "place-2-band-5",
+          "stageName": "Keith \"Viper\" Cobain",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-2-person-22",
+          "name": "Mick Rose",
+          "email": "mick.rose@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Freddie \"The Hammer\" Grohl",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-2-person-23",
+          "name": "Lemmy Cobain",
+          "email": "lemmy.cobain@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Freddie",
+          "instrument": "Saxophone"
+        },
+        {
+          "id": "place-2-person-24",
+          "name": "Joan Richards",
+          "email": "joan.richards@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Dave \"Storm\" Hendrix",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-2-person-25",
+          "name": "Kurt Richards",
+          "email": "kurt.richards@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-3"
+          ],
+          "bandId": "place-2-band-6",
+          "stageName": "Old Grohl",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-2-person-26",
+          "name": "Bono Joplin",
+          "email": "bono.joplin@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Courtney \"Storm\" Hendrix",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-2-person-27",
+          "name": "Kurt White",
+          "email": "kurt.white@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Big Grohl",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-28",
+          "name": "Mick Richards",
+          "email": "mick.richards@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-4"
+          ],
+          "bandId": "place-2-band-7",
+          "stageName": "Jack \"Storm\" Mercury",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-2-person-29",
+          "name": "Keith Love",
+          "email": "keith.love@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Keith \"Raven\" Jagger",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-2-person-30",
+          "name": "Debbie Mercury",
+          "email": "debbie.mercury@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "El Hendrix",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-2-person-31",
+          "name": "Flea Rose",
+          "email": "flea.rose@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Slash \"Phoenix\" Van Halen",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-2-person-32",
+          "name": "Kurt Van Halen",
+          "email": "kurt.van.halen@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-5"
+          ],
+          "bandId": "place-2-band-8",
+          "stageName": "Big Osbourne",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-2-person-33",
+          "name": "Lemmy Joplin",
+          "email": "lemmy.joplin@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Axl",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-2-person-34",
+          "name": "Billie Armstrong Jr.",
+          "email": "billie.armstrong.jr@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Axl",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-2-person-35",
+          "name": "Flea Young",
+          "email": "flea.young@vinyl-studios.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-2-room-6"
+          ],
+          "bandId": "place-2-band-9",
+          "stageName": "Angus",
+          "instrument": "Acoustic guitar"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-2-band-1",
+          "name": "Fortissimo Shadows",
+          "genre": "Punk Rock",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-4",
+            "place-2-person-5",
+            "place-2-person-6"
+          ]
+        },
+        {
+          "id": "place-2-band-2",
+          "name": "The Shadows",
+          "genre": "Psychedelic Rock",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-7",
+            "place-2-person-8",
+            "place-2-person-9",
+            "place-2-person-10"
+          ]
+        },
+        {
+          "id": "place-2-band-3",
+          "name": "The Midnight",
+          "genre": "Classic Rock",
+          "roomId": "place-2-room-1",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-11",
+            "place-2-person-12",
+            "place-2-person-13"
+          ]
+        },
+        {
+          "id": "place-2-band-4",
+          "name": "Lighthouse Amber",
+          "genre": "Glam Rock",
+          "roomId": "place-2-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-14",
+            "place-2-person-15",
+            "place-2-person-16",
+            "place-2-person-17"
+          ]
+        },
+        {
+          "id": "place-2-band-5",
+          "name": "Copper Spotlight",
+          "genre": "Progressive Rock",
+          "roomId": "place-2-room-2",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-2-person-18",
+            "place-2-person-19",
+            "place-2-person-20",
+            "place-2-person-21"
+          ]
+        },
+        {
+          "id": "place-2-band-6",
+          "name": "Frequency Lighthouse",
+          "genre": "Hard Rock",
+          "roomId": "place-2-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-22",
+            "place-2-person-23",
+            "place-2-person-24",
+            "place-2-person-25"
+          ]
+        },
+        {
+          "id": "place-2-band-7",
+          "name": "The Burning Bridge",
+          "genre": "Psychedelic Rock",
+          "roomId": "place-2-room-4",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-26",
+            "place-2-person-27",
+            "place-2-person-28"
+          ]
+        },
+        {
+          "id": "place-2-band-8",
+          "name": "The Wolves",
+          "genre": "Stoner Rock",
+          "roomId": "place-2-room-5",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-29",
+            "place-2-person-30",
+            "place-2-person-31",
+            "place-2-person-32"
+          ]
+        },
+        {
+          "id": "place-2-band-9",
+          "name": "Feedback Spotlight",
+          "genre": "Progressive Rock",
+          "roomId": "place-2-room-6",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-2-person-33",
+            "place-2-person-34",
+            "place-2-person-35"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-3",
+      "slug": "harbor-rehearsal-rooms",
+      "kind": "rehearsal_association",
+      "kindLabel": "Rehearsal-room association",
+      "name": "Harbor Rehearsal Rooms",
+      "area": "Kreuzberg",
+      "city": "Berlin",
+      "country": "Germany",
+      "roomCount": 4,
+      "rooms": [
+        {
+          "id": "place-3-room-1",
+          "name": "Room 1",
+          "kind": "rehearsal_room",
+          "kindLabel": "Rehearsal room",
+          "sizeM2": 27,
+          "capacity": 8,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-2",
+          "name": "The Basement",
+          "kind": "rehearsal_room",
+          "kindLabel": "Rehearsal room",
+          "sizeM2": 24,
+          "capacity": 4,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-3",
+          "name": "Room 3",
+          "kind": "rehearsal_room",
+          "kindLabel": "Rehearsal room",
+          "sizeM2": 48,
+          "capacity": 5,
+          "tenancy": "tenant"
+        },
+        {
+          "id": "place-3-room-4",
+          "name": "Fortissimo",
+          "kind": "rehearsal_room",
+          "kindLabel": "Rehearsal room",
+          "sizeM2": 22,
+          "capacity": 5,
+          "tenancy": "time_share"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-3-person-1",
+          "name": "Slash Kilmister",
+          "email": "slash.kilmister@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Keith \"Phoenix\" Harry",
+          "instrument": "Saxophone"
+        },
+        {
+          "id": "place-3-person-2",
+          "name": "Mick Pop",
+          "email": "mick.pop@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Lil' Joplin",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-3-person-3",
+          "name": "Keith Harry III",
+          "email": "keith.harry.iii@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Ozzy \"Thunder\" Young",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-4",
+          "name": "Keith Cobain",
+          "email": "keith.cobain@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Big Love",
+          "instrument": "Vocals"
+        },
+        {
+          "id": "place-3-person-5",
+          "name": "Jack Armstrong",
+          "email": "jack.armstrong@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-1"
+          ],
+          "bandId": "place-3-band-1",
+          "stageName": "Ozzy \"Storm\" Mercury",
+          "instrument": "Trumpet"
+        },
+        {
+          "id": "place-3-person-6",
+          "name": "Slash Kilmister",
+          "email": "slash.kilmister2@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Big Mercury",
+          "instrument": "Flute"
+        },
+        {
+          "id": "place-3-person-7",
+          "name": "Joan Jett",
+          "email": "joan.jett@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Lil' Jett",
+          "instrument": "Drums"
+        },
+        {
+          "id": "place-3-person-8",
+          "name": "Angus Joplin III",
+          "email": "angus.joplin.iii@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "board_member",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-2"
+          ],
+          "bandId": "place-3-band-2",
+          "stageName": "Old Hendrix",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-9",
+          "name": "Big Stevie Cobain",
+          "email": "big.stevie.cobain@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Mick",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-3-person-10",
+          "name": "Bono Young",
+          "email": "bono.young@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Kurt",
+          "instrument": "Trumpet"
+        },
+        {
+          "id": "place-3-person-11",
+          "name": "Kurt Armstrong the Destroyer",
+          "email": "kurt.armstrong.the.destroyer@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Iggy \"Shredder\" Nicks",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-3-person-12",
+          "name": "Dave Harry",
+          "email": "dave.harry@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Janis \"Viper\" Young",
+          "instrument": "Vocals"
+        },
+        {
+          "id": "place-3-person-13",
+          "name": "Kurt Young",
+          "email": "kurt.young@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-3-room-3"
+          ],
+          "bandId": "place-3-band-3",
+          "stageName": "Jimi \"Lightning\" Cobain",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-14",
+          "name": "DJ Eddie Joplin",
+          "email": "dj.eddie.joplin@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "Eddie",
+          "instrument": "Trumpet"
+        },
+        {
+          "id": "place-3-person-15",
+          "name": "Dave Cobain",
+          "email": "dave.cobain@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "board_member",
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "Iggy \"Raven\" Raitt",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-3-person-16",
+          "name": "Janis Van Halen the Destroyer",
+          "email": "janis.van.halen.the.destroyer@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-4",
+          "stageName": "El Cobain",
+          "instrument": "Bass"
+        },
+        {
+          "id": "place-3-person-17",
+          "name": "Bono Reznor",
+          "email": "bono.reznor@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "Courtney \"Lightning\" Nicks",
+          "instrument": "Synthesizer"
+        },
+        {
+          "id": "place-3-person-18",
+          "name": "Axl Richards",
+          "email": "axl.richards@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "El Young",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-19",
+          "name": "Kurt Pop",
+          "email": "kurt.pop@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-5",
+          "stageName": "Jimi",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-3-person-20",
+          "name": "Freddie Osbourne",
+          "email": "freddie.osbourne@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Nicks",
+          "instrument": "Cello"
+        },
+        {
+          "id": "place-3-person-21",
+          "name": "Billie Richards von Shred",
+          "email": "billie.richards.von.shred@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "board_member",
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Cobain",
+          "instrument": "Acoustic guitar"
+        },
+        {
+          "id": "place-3-person-22",
+          "name": "Janis Armstrong",
+          "email": "janis.armstrong@harbor-rehearsal-rooms.example.test",
+          "roles": [
+            "time_share"
+          ],
+          "roomIds": [
+            "place-3-room-4"
+          ],
+          "bandId": "place-3-band-6",
+          "stageName": "The Rose",
+          "instrument": "Synthesizer"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-3-band-1",
+          "name": "Neon Lighthouse",
+          "genre": "Punk Rock",
+          "roomId": "place-3-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-1",
+            "place-3-person-2",
+            "place-3-person-3",
+            "place-3-person-4",
+            "place-3-person-5"
+          ]
+        },
+        {
+          "id": "place-3-band-2",
+          "name": "Burning Bridge Midnight",
+          "genre": "Stoner Rock",
+          "roomId": "place-3-room-2",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-6",
+            "place-3-person-7",
+            "place-3-person-8"
+          ]
+        },
+        {
+          "id": "place-3-band-3",
+          "name": "The Thunder",
+          "genre": "Blues Rock",
+          "roomId": "place-3-room-3",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-3-person-9",
+            "place-3-person-10",
+            "place-3-person-11",
+            "place-3-person-12",
+            "place-3-person-13"
+          ]
+        },
+        {
+          "id": "place-3-band-4",
+          "name": "Harbor Spotlight",
+          "genre": "Grunge",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-14",
+            "place-3-person-15",
+            "place-3-person-16"
+          ]
+        },
+        {
+          "id": "place-3-band-5",
+          "name": "Silver Spotlight",
+          "genre": "Stoner Rock",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-17",
+            "place-3-person-18",
+            "place-3-person-19"
+          ]
+        },
+        {
+          "id": "place-3-band-6",
+          "name": "Feedback Burning Bridge",
+          "genre": "Glam Rock",
+          "roomId": "place-3-room-4",
+          "tenancy": "time_share",
+          "memberIds": [
+            "place-3-person-20",
+            "place-3-person-21",
+            "place-3-person-22"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "place-4",
+      "slug": "the-harbor-rehearsal-room",
+      "kind": "band",
+      "kindLabel": "Band",
+      "name": "The Harbor Rehearsal Room",
+      "area": "Temple Bar",
+      "city": "Dublin",
+      "country": "Ireland",
+      "roomCount": 1,
+      "rooms": [
+        {
+          "id": "place-4-room-1",
+          "name": "The Velvet Room",
+          "kind": "rehearsal_room",
+          "kindLabel": "Rehearsal room",
+          "sizeM2": 22,
+          "capacity": 6,
+          "tenancy": "tenant"
+        }
+      ],
+      "people": [
+        {
+          "id": "place-4-person-1",
+          "name": "Trent Reznor",
+          "email": "trent.reznor@the-harbor-rehearsal-room.example.test",
+          "roles": [
+            "owner",
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Kurt",
+          "instrument": "Electric guitar"
+        },
+        {
+          "id": "place-4-person-2",
+          "name": "Jimi Armstrong",
+          "email": "jimi.armstrong@the-harbor-rehearsal-room.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Stevie \"Thunder\" Harry",
+          "instrument": "Piano"
+        },
+        {
+          "id": "place-4-person-3",
+          "name": "Bonnie Jagger",
+          "email": "bonnie.jagger@the-harbor-rehearsal-room.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Old Kilmister",
+          "instrument": "Violin"
+        },
+        {
+          "id": "place-4-person-4",
+          "name": "Axl Joplin Jr.",
+          "email": "axl.joplin.jr@the-harbor-rehearsal-room.example.test",
+          "roles": [
+            "tenant"
+          ],
+          "roomIds": [
+            "place-4-room-1"
+          ],
+          "bandId": "place-4-band-1",
+          "stageName": "Axl",
+          "instrument": "Vocals"
+        }
+      ],
+      "bands": [
+        {
+          "id": "place-4-band-1",
+          "name": "The Harbor",
+          "genre": "Glam Rock",
+          "roomId": "place-4-room-1",
+          "tenancy": "tenant",
+          "memberIds": [
+            "place-4-person-1",
+            "place-4-person-2",
+            "place-4-person-3",
+            "place-4-person-4"
+          ]
+        }
+      ]
+    }
+  ]
+}
