@@ -1,10 +1,12 @@
 import type { RockstarLocale } from "../../core/types.js";
 import { worldNames } from "../world-names.js";
 import { daIndustry } from "./industry.js";
+import { daPlaces } from "./places.js";
 
 const da: RockstarLocale = {
   code: "da",
   industry: daIndustry,
+  places: daPlaces,
   person: {
     firstName: [
       { value: "Lars", weight: 5 },     // Lars Ulrich

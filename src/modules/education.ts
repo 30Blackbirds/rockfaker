@@ -1,5 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import type { RockstarLocale } from "../core/types.js";
+import { slugify, uniqueIn } from "../core/text.js";
 import { PersonModule } from "./person.js";
 
 export interface CourseFixture {
@@ -59,19 +60,6 @@ export interface DemoBundleOptions {
   courses?: number;
   lessons?: number;
   attemptRate?: number;
-}
-
-/** Lowercase ASCII slug; Danish letters are transliterated. */
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .replace(/æ/g, "ae")
-    .replace(/ø/g, "oe")
-    .replace(/å/g, "aa")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 export class EducationModule {
@@ -152,9 +140,7 @@ export class EducationModule {
     return roles.map((role, index) => {
       const name = pool ? pool[index % pool.length] : this.person.fullName();
       const local = slugify(name).replace(/-/g, ".") || "member";
-      let candidate = local;
-      for (let n = 2; used.has(candidate); n++) candidate = `${local}${n}`;
-      used.add(candidate);
+      const candidate = uniqueIn(used, local);
       return {
         id: `${org.id}-user-${index + 1}`,
         name,

@@ -4,10 +4,32 @@ import { PersonModule } from "./modules/person.js";
 import { BandModule } from "./modules/band.js";
 import { EducationModule } from "./modules/education.js";
 import { IndustryModule } from "./modules/industry.js";
+import { PlacesModule } from "./modules/places.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
-export type { RockstarLocale, Weighted, DataSource, QuizTemplate, IndustryLocale } from "./core/types.js";
+export type {
+  RockstarLocale,
+  Weighted,
+  DataSource,
+  QuizTemplate,
+  IndustryLocale,
+  PlacesLocale,
+  PlaceKind,
+  PlaceRole,
+  RoomKind,
+} from "./core/types.js";
+export type {
+  FamousPlace,
+  PlaceBandFixture,
+  PlaceBundle,
+  PlaceFixture,
+  PlaceOptions,
+  PlacePersonFixture,
+  RoomFixture,
+  Tenancy,
+} from "./modules/places.js";
+export { PLACE_KINDS, PLACE_ROLES } from "./modules/places.js";
 export type {
   AlbumRecord,
   BandProfile,
@@ -36,6 +58,7 @@ export class RockstarFaker {
   band: BandModule;
   education: EducationModule;
   industry: IndustryModule;
+  places: PlacesModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -47,6 +70,7 @@ export class RockstarFaker {
     this.band = new BandModule(this.engine, this._locale);
     this.education = new EducationModule(this.engine, this._locale);
     this.industry = new IndustryModule(this.engine, this._locale);
+    this.places = new PlacesModule(this.engine, this._locale);
   }
 
   /** Switch locale on the fly */
@@ -56,6 +80,7 @@ export class RockstarFaker {
     this.band = new BandModule(this.engine, this._locale);
     this.education = new EducationModule(this.engine, this._locale);
     this.industry = new IndustryModule(this.engine, this._locale);
+    this.places = new PlacesModule(this.engine, this._locale);
     return this;
   }
 
