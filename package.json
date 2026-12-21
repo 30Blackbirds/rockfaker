@@ -63,7 +63,7 @@
   },
   "sideEffects": false,
   "devDependencies": {
-    "@mockoon/cli": "^9.10.0",
+    "@mockoon/cli": "^9.12.0",
     "@types/bun": "^1.4.5",
     "husky": "^9.1.7",
     "typescript": "^7.0.2"
@@ -80,6 +80,8 @@
     "proxy-addr": "^2.0.8",
     "qs": "^6.16.1",
     "@faker-js/faker": "^10.5.0",
-    "minimatch": "^11.0.1"
+    "minimatch": "^11.0.10",
+    "cross-spawn": "^7.1.1",
+    "semver": "^7.8.6"
   }
 }
