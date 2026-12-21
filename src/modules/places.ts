@@ -31,6 +31,8 @@ export interface PlaceFixture {
   area: string;
   city: string;
   country: string;
+  /** Same as `rooms.length`; Backtone's Place carries it as room_count. */
+  roomCount: number;
   /** Set when the name is a real, famous place; `knownFor` says why. */
   famous?: { knownFor: string };
   rooms: RoomFixture[];
@@ -191,6 +193,7 @@ export class PlacesModule {
     const spot = this.engine.pick(this.data.areas);
     const name = famous?.name ?? this.placeName(kind, spot.area, bandName);
     const [min, max] = ROOM_COUNT[kind];
+    const rooms = this.rooms(kind, kind === "band" ? 1 : (options.rooms ?? this.engine.int(min, max)), id);
     return {
       id,
       slug: slugify(name),
@@ -201,7 +204,8 @@ export class PlacesModule {
       city: famous?.city ?? spot.city,
       country: famous?.country ?? spot.country,
       ...(famous ? { famous: { knownFor: famous.knownFor } } : {}),
-      rooms: this.rooms(kind, kind === "band" ? 1 : (options.rooms ?? this.engine.int(min, max)), id),
+      roomCount: rooms.length,
+      rooms,
     };
   }
 

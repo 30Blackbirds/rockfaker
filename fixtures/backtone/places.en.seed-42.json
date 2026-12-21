@@ -37,6 +37,34 @@
       }
     }
   },
+  "actors": [
+    {
+      "id": "00000000-0000-4000-8000-0000000000b1",
+      "role": "owner",
+      "name": "Tom Petty",
+      "email": "tom.petty@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b2",
+      "role": "tenant",
+      "name": "Stevie Wonder",
+      "email": "stevie.wonder@backtone.example.test",
+      "placeId": "place-1"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b3",
+      "role": "outsider",
+      "name": "Trent Reznor",
+      "email": "trent.reznor@backtone.example.test"
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000000000b4",
+      "role": "team",
+      "name": "Chuck Berry",
+      "email": "chuck.berry@backtone.example.test"
+    }
+  ],
   "places": [
     {
       "id": "place-1",
@@ -50,6 +78,7 @@
       "famous": {
         "knownFor": "Motown's Studio A"
       },
+      "roomCount": 5,
       "rooms": [
         {
           "id": "place-1-room-1",
@@ -560,6 +589,7 @@
       "area": "Camden",
       "city": "London",
       "country": "United Kingdom",
+      "roomCount": 6,
       "rooms": [
         {
           "id": "place-2-room-1",
@@ -1220,6 +1250,7 @@
       "area": "Kreuzberg",
       "city": "Berlin",
       "country": "Germany",
+      "roomCount": 4,
       "rooms": [
         {
           "id": "place-3-room-1",
@@ -1661,6 +1692,7 @@
       "area": "Temple Bar",
       "city": "Dublin",
       "country": "Ireland",
+      "roomCount": 1,
       "rooms": [
         {
           "id": "place-4-room-1",

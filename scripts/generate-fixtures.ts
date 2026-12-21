@@ -7,6 +7,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRockstarFaker, PLACE_KINDS, PLACE_ROLES } from "../src/index.js";
+import { slugify } from "../src/core/text.js";
+import { worldNames } from "../src/locales/world-names.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURES = join(ROOT, "fixtures");
@@ -109,10 +111,27 @@ function writeBacktone(seed: number): void {
           PLACE_KINDS.map((kind) => [kind, Object.fromEntries(PLACE_ROLES.map((role) => [role, places.roleLabel(role, kind)]))]),
         ),
       },
+      actors: backtoneActors(locale, seed),
       ...places.demoBundle(),
     });
   }
   writeJson("backtone/famous-places.json", createRockstarFaker({ seed }).places.famous());
+}
+
+/**
+ * Fixed sign-in identities for Backtone tests: ids end in b1..b4 and never change; names come
+ * from the seeded list of world-famous musicians. owner and tenant hold those roles at place-1.
+ */
+function backtoneActors(locale: (typeof BACKTONE_LOCALES)[number], seed: number) {
+  const roles = ["owner", "tenant", "outsider", "team"] as const;
+  const names = createRockstarFaker({ locale, seed }).engine.shuffle(worldNames);
+  return roles.map((role, index) => ({
+    id: `00000000-0000-4000-8000-0000000000b${index + 1}`,
+    role,
+    name: names[index],
+    email: `${slugify(names[index]).replace(/-/g, ".")}@backtone.example.test`,
+    ...(role === "owner" || role === "tenant" ? { placeId: "place-1" } : {}),
+  }));
 }
 
 function checkMode(): boolean {

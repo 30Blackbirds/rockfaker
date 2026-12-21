@@ -50,6 +50,7 @@ describe("places module", () => {
     const studio = f.place("studio_house", { rooms: 4 });
     expect(studio.rooms.map((r) => r.kind).slice(0, 2)).toEqual(["control_room", "live_room"]);
     expect(f.place("band").rooms).toHaveLength(1);
+    expect(studio.roomCount).toBe(studio.rooms.length);
   });
 
   it("ties bands, members and rooms together in a studio house", () => {
