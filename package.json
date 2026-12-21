@@ -36,7 +36,7 @@
     "fixtures:gen": "bun run scripts/generate-fixtures.ts",
     "fixtures:check": "bun run scripts/generate-fixtures.ts --check",
     "mock:etude": "bunx mockoon-cli start --data mockoon/etude.json --port 4010",
-    "mock:stop": "bunx mockoon-cli stop --data mockoon/etude.json",
+    "mock:stop": "pkill -f \"mockoon-cli start --data mockoon/etude.json\" || true",
     "mock:up": "bun run fixtures:gen && bun run mock:etude",
     "prepare": "husky"
   },
