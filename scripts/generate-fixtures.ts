@@ -75,7 +75,6 @@ function generate(seed: number) {
     seed,
     locale: "da",
     courseCount: COURSE_COUNT,
-    generatedAt: new Date().toISOString(),
     generator: "scripts/generate-fixtures.ts",
   });
 
@@ -142,6 +141,7 @@ function backtoneActors(locale: (typeof BACKTONE_LOCALES)[number], seed: number)
 
 function checkMode(): boolean {
   const paths = [
+    join(FIXTURES, "manifest.json"),
     join(FIXTURES, "etude/courses.seed-42.json"),
     join(FIXTURES, `education/demo.seed-${DEFAULT_SEED}.json`),
     ...BACKTONE_LOCALES.map((locale) => join(FIXTURES, `backtone/places.${locale}.seed-${DEFAULT_SEED}.json`)),
