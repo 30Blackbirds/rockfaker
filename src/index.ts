@@ -74,8 +74,22 @@ export type {
   QuizFixture,
 } from "./modules/education.js";
 
+export type { CountOption, UniqueOptions } from "./core/engine.js";
+
+/** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
+export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
+
+const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world"] as const;
+
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
+
+export interface RockstarFakerOptions {
+  locale?: LocaleCode;
+  seed?: number;
+  /** Date that relative dates are counted from. Defaults to DEFAULT_REF_DATE. */
+  refDate?: Date | string;
+}
 
 export class RockstarFaker {
   person: PersonModule;
@@ -88,8 +102,11 @@ export class RockstarFaker {
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
+  private readonly _refDate: number;
 
-  constructor(options: { locale?: LocaleCode; seed?: number } = {}) {
+  constructor(options: RockstarFakerOptions = {}) {
+    this._refDate = new Date(options.refDate ?? DEFAULT_REF_DATE).getTime();
+    if (Number.isNaN(this._refDate)) throw new Error(`Off beat: invalid refDate "${String(options.refDate)}"`);
     this._locale = locales[options.locale ?? "en"];
     this.engine = new Engine(options.seed);
     this.person = new PersonModule(this.engine, this._locale);
@@ -123,6 +140,36 @@ export class RockstarFaker {
   get locale(): string {
     return this._locale.code;
   }
+
+  /** The date that relative dates are counted from. */
+  get refDate(): Date {
+    return new Date(this._refDate);
+  }
+
+  /**
+   * Fill {{module.method}} placeholders, e.g. "{{band.name}} live at {{world.festival.name}}".
+   * Methods are called without arguments; a trailing property picks a field from an object result.
+   */
+  template(text: string): string {
+    return text.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (placeholder, path: string) => {
+      const [moduleName, methodName = "", ...properties] = path.split(".");
+      const fail = () => new Error(`Missed cue: cannot resolve ${placeholder}`);
+      const name = MODULE_NAMES.find((candidate) => candidate === moduleName);
+      if (!name) throw fail();
+      const target = this[name] as unknown as Record<string, unknown>;
+      const proto = Object.getPrototypeOf(target) as object;
+      if (methodName === "constructor" || !Object.hasOwn(proto, methodName)) throw fail();
+      const method = target[methodName];
+      if (typeof method !== "function") throw fail();
+      let value: unknown = method.call(target);
+      for (const property of properties) {
+        if (typeof value !== "object" || value === null || !Object.hasOwn(value, property)) throw fail();
+        value = (value as Record<string, unknown>)[property];
+      }
+      if (typeof value !== "string" && typeof value !== "number") throw fail();
+      return String(value);
+    });
+  }
 }
 
 /** Pre-built instances for quick usage */
@@ -130,6 +177,6 @@ export const rockstar = new RockstarFaker({ locale: "en" });
 export const rockstarDa = new RockstarFaker({ locale: "da" });
 
 /** Factory for custom config */
-export function createRockstarFaker(options?: { locale?: LocaleCode; seed?: number }) {
+export function createRockstarFaker(options?: RockstarFakerOptions) {
   return new RockstarFaker(options);
 }

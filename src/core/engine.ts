@@ -19,6 +19,27 @@ function isWeighted<T>(source: DataSource<T>): source is Weighted<T>[] {
   return source.length > 0 && typeof source[0] === "object" && "weight" in (source[0] as object);
 }
 
+/** FNV-1a, used to derive a child seed from a parent seed and a label. */
+function hashSeed(input: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+/** A fixed number of items, or an inclusive [min, max] range. */
+export type CountOption = number | readonly [min: number, max: number];
+
+export interface UniqueOptions<T> {
+  count: CountOption;
+  /** Upper bound on calls to the generator. Defaults to 20 per requested item. */
+  maxAttempts?: number;
+  /** What makes two items the same. Defaults to the JSON form of the item. */
+  key?: (item: T) => unknown;
+}
+
 export class Engine {
   private rng: () => number;
   private _seed: number;
@@ -37,6 +58,49 @@ export class Engine {
     this._seed = seed;
     this.rng = mulberry32(seed);
     return this;
+  }
+
+  /**
+   * A child engine with its own stream, derived only from this engine's seed and the label.
+   * Draws on the child never shift the parent, and vice versa, like separate tracks on a mixer.
+   */
+  fork(label: string): Engine {
+    return new Engine(hashSeed(`${this._seed}:${label}`));
+  }
+
+  /** True with the given probability (0 = never, 1 = always). Always draws once. */
+  bool(probability = 0.5): boolean {
+    return this.next() < probability;
+  }
+
+  /** Call the generator a number of times, e.g. to build a setlist. */
+  multiple<T>(generate: (index: number) => T, options: { count?: CountOption } = {}): T[] {
+    const count = this.resolveCount(options.count ?? 3);
+    return Array.from({ length: count }, (_, index) => generate(index));
+  }
+
+  /**
+   * Like multiple(), without duplicates: no band booked twice on one lineup.
+   * Throws when the generator cannot produce enough distinct items.
+   */
+  unique<T>(generate: () => T, options: UniqueOptions<T>): T[] {
+    const count = this.resolveCount(options.count);
+    const maxAttempts = options.maxAttempts ?? count * 20;
+    const keyOf = options.key ?? ((item: T) => JSON.stringify(item));
+    const seen = new Set<unknown>();
+    const results: T[] = [];
+    for (let attempt = 0; results.length < count && attempt < maxAttempts; attempt++) {
+      const item = generate();
+      const key = keyOf(item);
+      if (!seen.has(key)) {
+        seen.add(key);
+        results.push(item);
+      }
+    }
+    if (results.length < count) {
+      throw new Error(`Encore refused: only ${results.length} of ${count} unique items after ${maxAttempts} attempts`);
+    }
+    return results;
   }
 
   /** Pick a random float [0, 1) */
@@ -77,6 +141,10 @@ export class Engine {
     return [...results];
   }
 
+  private resolveCount(count: CountOption): number {
+    return typeof count === "number" ? count : this.int(count[0], count[1]);
+  }
+
   /** Fill a pattern – # = digit, ? = letter, * = either */
   pattern(template: string): string {
     let result = "";
@@ -99,7 +167,8 @@ export class Engine {
     return copy;
   }
 
-  private weightedPick<T>(items: Weighted<T>[]): T {
+  /** Pick one value where a higher weight is more likely. */
+  weightedPick<T>(items: Weighted<T>[]): T {
     const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
     let random = this.rng() * totalWeight;
     for (const item of items) {
