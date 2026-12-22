@@ -174,6 +174,21 @@ faker.time.rehearsalSlots("2026-05-04"); // that week's slots, Europe/Copenhagen
 faker.time.relative("3 weeks ago");
 ```
 
+## Handles
+
+Internet identifiers with a music twist. Every host is under `example.test`, so nothing can
+reach a real address.
+
+```ts
+faker.handle.stageHandle(); // "fuzz_wizard_1975"
+faker.handle.email({ for: "Velvet Wolves", role: "booking" }); // booking@velvet-wolves.example.test
+faker.handle.bandPage("Velvet Wolves", "tour"); // https://velvet-wolves.example.test/tour
+faker.handle.setlistUrl();
+faker.handle.ticketUrl();
+faker.handle.avatarSeed("member-1"); // same id, same string
+faker.handle.hashtag("Wacken Open Air", 2027); // #wackenopenair2027
+```
+
 ## Playground
 
 ```bash
