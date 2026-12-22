@@ -158,6 +158,22 @@ const drums = faker.engine.fork("drums"); // own stream: never shifts other outp
 `unique` throws when the generator cannot produce enough distinct items. `refDate` (option and
 property, default `2026-01-01`) is the date relative dates will be counted from.
 
+## Time
+
+Dates that mean something in a music career, counted from `refDate` and never from the clock.
+
+```ts
+const faker = createRockstarFaker({ seed: 42, refDate: "2026-01-01" });
+
+faker.time.eraOf("Grunge"); // { genre: "Grunge", from: 1988, to: 1998 }
+faker.time.releaseDate("Thrash Metal"); // a Friday inside the era
+faker.time.tourDates(8, { from: "2026-03-01" }); // never more than three nights in a row
+faker.time.setTime("doors");
+faker.time.festivalWeekend(2027, "Wacken Open Air"); // approximate: true
+faker.time.rehearsalSlots("2026-05-04"); // that week's slots, Europe/Copenhagen
+faker.time.relative("3 weeks ago");
+```
+
 ## Playground
 
 ```bash
