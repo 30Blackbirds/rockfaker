@@ -142,6 +142,22 @@ bun run fixtures:gen
 bun run fixtures:check   # CI — fails if fixtures drift
 ```
 
+## Composing data
+
+```ts
+const faker = createRockstarFaker({ locale: "en", seed: 42 });
+
+faker.template("{{band.name}} live at {{world.festival.name}}");
+faker.engine.multiple((i) => faker.industry.songTitle(), { count: [8, 12] }); // a setlist
+faker.engine.unique(() => faker.band.name(), { count: 5 }); // no double bookings
+faker.engine.bool(0.2); // did the drummer quit?
+
+const drums = faker.engine.fork("drums"); // own stream: never shifts other output
+```
+
+`unique` throws when the generator cannot produce enough distinct items. `refDate` (option and
+property, default `2026-01-01`) is the date relative dates will be counted from.
+
 ## Playground
 
 ```bash
