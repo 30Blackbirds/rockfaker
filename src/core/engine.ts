@@ -43,6 +43,7 @@ export interface UniqueOptions<T> {
 export class Engine {
   private rng: () => number;
   private _seed: number;
+  private _generation = 0;
 
   constructor(seed?: number) {
     this._seed = seed ?? Math.floor(Math.random() * 2 ** 32);
@@ -53,9 +54,15 @@ export class Engine {
     return this._seed;
   }
 
+  /** Counts reseeds, so forked streams know when to start over. */
+  get generation(): number {
+    return this._generation;
+  }
+
   /** Reset with a new seed for reproducible sequences */
   reseed(seed: number): this {
     this._seed = seed;
+    this._generation++;
     this.rng = mulberry32(seed);
     return this;
   }
