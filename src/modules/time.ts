@@ -79,6 +79,13 @@ function parseDate(value: string): number {
   return ms;
 }
 
+/** A random Friday in [first, last] (UTC midnight timestamps), or null if there is none. */
+export function fridayBetween(engine: Engine, first: number, last: number): MusicDate | null {
+  const start = first + ((5 - new Date(first).getUTCDay() + 7) % 7) * DAY;
+  if (start > last) return null;
+  return toMusicDate(start + engine.int(0, Math.floor((last - start) / (7 * DAY))) * 7 * DAY);
+}
+
 /** Calendar months, clamped so "1 month ago" from 31 March lands on the last day of February. */
 function addMonths(from: Date, months: number): Date {
   const result = new Date(from);
@@ -123,10 +130,9 @@ export class TimeModule {
     const { genre, year } = typeof album === "string" ? { genre: album, year: undefined } : album;
     const era = year === undefined ? this.eraOf(genre) : { from: year, to: year };
     const last = Math.min(Date.UTC(era.to, 11, 31), this.refDate.getTime());
-    let first = Date.UTC(era.from, 0, 1);
-    first += ((5 - new Date(first).getUTCDay() + 7) % 7) * DAY;
-    if (first > last) throw new Error(`Too early: no release Friday from ${era.from} before refDate`);
-    return toMusicDate(first + this.engine.int(0, Math.floor((last - first) / (7 * DAY))) * 7 * DAY);
+    const friday = fridayBetween(this.engine, Date.UTC(era.from, 0, 1), last);
+    if (!friday) throw new Error(`Too early: no release Friday from ${era.from} before refDate`);
+    return friday;
   }
 
   /**

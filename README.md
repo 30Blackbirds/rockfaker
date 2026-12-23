@@ -189,6 +189,20 @@ faker.handle.avatarSeed("member-1"); // same id, same string
 faker.handle.hashtag("Wacken Open Air", 2027); // #wackenopenair2027
 ```
 
+## Catalog
+
+Invented releases. Titles are built from genre-specific words, so no real album is reproduced,
+and magazines are fictional. Credits use real studios from `world` for invented sessions.
+
+```ts
+faker.catalog.album({ genre: "Thrash Metal" }); // title, label, format, tracks, durationMin
+faker.catalog.discography("Velvet Wolves", { albums: 4 }); // oldest first, indie, major, indie
+faker.catalog.tracklist({ genre: "Progressive Rock", count: 9 }); // opener, ballad, epic, closer
+faker.catalog.credits();
+faker.catalog.format(); // LP, 7", cassette, CD or WAV
+faker.catalog.reviewBlurb({ title: "Iron Sermon", artist: "Velvet Wolves" });
+```
+
 ## Playground
 
 ```bash

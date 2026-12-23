@@ -14,8 +14,8 @@ const LOCALES = ["da", "en"] as const;
 const CALLS_PER_METHOD = 5;
 
 type Faker = ReturnType<typeof createRockstarFaker>;
-type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle";
-const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle"];
+type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle" | "catalog";
+const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog"];
 
 /** Arguments for methods that have required parameters. Methods not listed are called with none. */
 const ARGS: Record<string, (i: number) => unknown[]> = {
