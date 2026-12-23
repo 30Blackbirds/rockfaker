@@ -233,6 +233,19 @@ faker.festival.lineup("Copenhell", { days: 4 }); // headliner to opener per day
 faker.soundcheck.log("Velvet Wolves"); // channel by channel
 ```
 
+## MCP server
+
+Lets an AI assistant ask for seeded rock data without writing code. Two tools: `list_methods`
+and `generate` (method, args, count, seed, locale, refDate). No extra dependencies; it runs over
+stdio. From a clone:
+
+```bash
+bun install && bun run build
+claude mcp add rockfaker -- node "$PWD/dist/mcp/cli.js"
+```
+
+Other MCP clients use the same command: `node /path/to/rockfaker/dist/mcp/cli.js`.
+
 ## Playground
 
 ```bash
