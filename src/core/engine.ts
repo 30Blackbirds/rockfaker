@@ -20,7 +20,7 @@ function isWeighted<T>(source: DataSource<T>): source is Weighted<T>[] {
 }
 
 /** FNV-1a, used to derive a child seed from a parent seed and a label. */
-function hashSeed(input: string): number {
+export function hashSeed(input: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < input.length; i++) {
     hash ^= input.charCodeAt(i);

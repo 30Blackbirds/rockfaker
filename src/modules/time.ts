@@ -1,4 +1,5 @@
 import type { Engine } from "../core/engine.js";
+import { forkStream } from "../core/fork-stream.js";
 import { genreEras } from "../locales/eras.js";
 
 export type Weekday = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
@@ -93,20 +94,17 @@ function addMonths(from: Date, months: number): Date {
  * clock, and draws from its own stream so it cannot shift other modules' seeded output.
  */
 export class TimeModule {
-  private stream?: Engine;
-  private generation = -1;
+  private stream: () => Engine;
 
   constructor(
-    private parent: Engine,
+    parent: Engine,
     private refDate: Date,
-  ) {}
+  ) {
+    this.stream = forkStream(parent, "time");
+  }
 
   private get engine(): Engine {
-    if (!this.stream || this.generation !== this.parent.generation) {
-      this.stream = this.parent.fork("time");
-      this.generation = this.parent.generation;
-    }
-    return this.stream;
+    return this.stream();
   }
 
   /** The active period of a genre, e.g. grunge 1988-1998. */
