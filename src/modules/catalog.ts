@@ -83,6 +83,12 @@ function familyOf(genre: string): TitleFamily {
   return "rock";
 }
 
+/** An invented title built from the genre's kind of words, drawn from the given engine. */
+export function inventTitle(engine: Engine, locale: RockstarLocale, genre: string): string {
+  const { first, second } = catalogWords[locale.code === "da" ? "da" : "en"].titles[familyOf(genre)];
+  return `${engine.pick(first)} ${engine.pick(second)}`;
+}
+
 function pickReleaseDate(engine: Engine, refDate: Date, genre: string, year?: number): MusicDate {
   const era = genreEras[genre.toLowerCase()];
   const from = year ?? era?.[0] ?? 1965;
@@ -118,8 +124,7 @@ export class CatalogModule {
 
   /** An invented title built from the genre's kind of words. */
   title(genre: string = this.engine.pickFrom(this.locale().band.genre)): string {
-    const { first, second } = this.words.titles[familyOf(genre)];
-    return `${this.engine.pick(first)} ${this.engine.pick(second)}`;
+    return inventTitle(this.engine, this.locale(), genre);
   }
 
   format(): ReleaseFormat {

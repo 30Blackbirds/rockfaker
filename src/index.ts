@@ -11,6 +11,9 @@ import { TimeModule } from "./modules/time.js";
 import { HandleModule } from "./modules/handle.js";
 import { CatalogModule } from "./modules/catalog.js";
 import { GearModule } from "./modules/gear.js";
+import { GigModule, SoundcheckModule } from "./modules/gig.js";
+import { TourModule } from "./modules/tour.js";
+import { FestivalModule } from "./modules/festival.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
@@ -104,6 +107,10 @@ export type {
   Tuning,
 } from "./modules/gear.js";
 export type { PedalSlot } from "./locales/gear.js";
+export type { Leg } from "./locales/gig.js";
+export type { Currency, Setlist, SetlistSong, Show, SongRole, SoundcheckLine, SoundcheckLog } from "./modules/gig.js";
+export type { CrewMember, TourBudget, TourDay, TourOptions, TourRun, TravelMode } from "./modules/tour.js";
+export type { FestivalBilling, FestivalLineup, LineupSlot } from "./modules/festival.js";
 export type {
   FestivalName,
   FestivalWeekend,
@@ -117,7 +124,7 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear"] as const;
+const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck"] as const;
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
@@ -141,6 +148,10 @@ export class RockstarFaker {
   readonly handle: HandleModule;
   readonly catalog: CatalogModule;
   readonly gear: GearModule;
+  readonly gig: GigModule;
+  readonly tour: TourModule;
+  readonly festival: FestivalModule;
+  readonly soundcheck: SoundcheckModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -162,6 +173,10 @@ export class RockstarFaker {
     this.handle = new HandleModule(this.engine, () => this._locale);
     this.catalog = new CatalogModule(this.engine, () => this._locale, this.refDate);
     this.gear = new GearModule(this.engine, () => this._locale, this.refDate);
+    this.gig = new GigModule(this.engine, () => this._locale, this.refDate);
+    this.tour = new TourModule(this.engine, () => this._locale, this.refDate);
+    this.festival = new FestivalModule(this.engine, () => this._locale);
+    this.soundcheck = new SoundcheckModule(this.engine, () => this._locale);
   }
 
   /** Switch locale on the fly */

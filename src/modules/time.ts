@@ -40,7 +40,7 @@ export interface RehearsalSlot extends MusicDate {
 const DAY = 86_400_000;
 const WEEKDAYS: Weekday[] = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
-const SET_TIMES: Record<SetKind, string[]> = {
+export const SET_TIMES: Record<SetKind, string[]> = {
   doors: ["18:00", "19:00", "19:30"],
   support: ["20:00", "20:15", "20:30"],
   headliner: ["21:00", "21:30", "22:00"],
@@ -73,7 +73,7 @@ function toMusicDate(ms: number): MusicDate {
   return { date: date.toISOString().slice(0, 10), year: date.getUTCFullYear(), weekday: WEEKDAYS[date.getUTCDay()]! };
 }
 
-function parseDate(value: string): number {
+export function parseDate(value: string): number {
   const ms = Date.parse(`${value}T00:00:00.000Z`);
   if (Number.isNaN(ms) || toMusicDate(ms).date !== value) throw new Error(`Off beat: "${value}" is not a date`);
   return ms;
