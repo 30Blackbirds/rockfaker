@@ -203,6 +203,21 @@ faker.catalog.format(); // LP, 7", cassette, CD or WAV
 faker.catalog.reviewBlurb({ title: "Iron Sermon", artist: "Velvet Wolves" });
 ```
 
+## Gear
+
+Rehearsal-room and stage equipment. Makers and model names are invented, so no record claims to
+be a real product. Riders are fictional.
+
+```ts
+faker.gear.guitar({ genre: "Doom Metal" }); // maker, model, type, year, tuning
+faker.gear.tuning("Thrash Metal"); // name and notes, weighted by genre
+faker.gear.pedalboard(5); // tuner first, then in signal order
+faker.gear.rehearsalRoomKit({ size: "medium" }); // PA channels, backline, drum kit
+faker.gear.rider("Velvet Wolves");
+faker.gear.faultReport(); // item, issue, severity, text
+faker.gear.bass(); // also amp(), drumKit(), synth() and pedal()
+```
+
 ## Playground
 
 ```bash
