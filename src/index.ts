@@ -10,6 +10,7 @@ import { WorldModule } from "./modules/world.js";
 import { TimeModule } from "./modules/time.js";
 import { HandleModule } from "./modules/handle.js";
 import { CatalogModule } from "./modules/catalog.js";
+import { GearModule } from "./modules/gear.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
@@ -90,6 +91,20 @@ export type {
   TrackRole,
 } from "./modules/catalog.js";
 export type {
+  FaultReport,
+  GearAmp,
+  GearDrumKit,
+  GearInstrument,
+  GearItem,
+  GearPedal,
+  GearSynth,
+  RehearsalRoomKit,
+  Rider,
+  RoomSize,
+  Tuning,
+} from "./modules/gear.js";
+export type { PedalSlot } from "./locales/gear.js";
+export type {
   FestivalName,
   FestivalWeekend,
   GenreEra,
@@ -102,7 +117,7 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog"] as const;
+const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear"] as const;
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
@@ -125,6 +140,7 @@ export class RockstarFaker {
   readonly time: TimeModule;
   readonly handle: HandleModule;
   readonly catalog: CatalogModule;
+  readonly gear: GearModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -145,6 +161,7 @@ export class RockstarFaker {
     this.time = new TimeModule(this.engine, this.refDate);
     this.handle = new HandleModule(this.engine, () => this._locale);
     this.catalog = new CatalogModule(this.engine, () => this._locale, this.refDate);
+    this.gear = new GearModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */
