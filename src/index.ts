@@ -9,6 +9,7 @@ import { PlacesModule } from "./modules/places.js";
 import { WorldModule } from "./modules/world.js";
 import { TimeModule } from "./modules/time.js";
 import { HandleModule } from "./modules/handle.js";
+import { CatalogModule } from "./modules/catalog.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
@@ -79,6 +80,16 @@ export type {
 export type { CountOption, UniqueOptions } from "./core/engine.js";
 export type { BandPage, MailRole } from "./modules/handle.js";
 export type {
+  AlbumCredits,
+  AlbumOptions,
+  CatalogAlbum,
+  CatalogTrack,
+  FormatKind,
+  ReleaseFormat,
+  ReviewBlurb,
+  TrackRole,
+} from "./modules/catalog.js";
+export type {
   FestivalName,
   FestivalWeekend,
   GenreEra,
@@ -91,7 +102,7 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle"] as const;
+const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog"] as const;
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
@@ -113,6 +124,7 @@ export class RockstarFaker {
   world: WorldModule;
   readonly time: TimeModule;
   readonly handle: HandleModule;
+  readonly catalog: CatalogModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -132,6 +144,7 @@ export class RockstarFaker {
     this.world = new WorldModule(this.engine);
     this.time = new TimeModule(this.engine, this.refDate);
     this.handle = new HandleModule(this.engine, () => this._locale);
+    this.catalog = new CatalogModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */
