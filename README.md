@@ -218,6 +218,21 @@ faker.gear.faultReport(); // item, issue, severity, text
 faker.gear.bass(); // also amp(), drumKit(), synth() and pedal()
 ```
 
+## Gigs and tours
+
+Acts, venues and song titles are invented; city names are real. Ticket prices and budgets are
+made-up numbers. Every festival lineup is fictional, also when the festival and artists are real.
+
+```ts
+faker.gig.show({ city: "Copenhagen" }); // venue, doors, set time, curfew, price, support
+faker.gig.setlist("Velvet Wolves", { length: 14 }); // opener, singles, one cover at most, encore
+faker.tour.run({ legs: ["EU", "UK"], showsPerLeg: 6 }); // routed days with off days and ferries
+faker.tour.crew();
+faker.tour.budget(); // or pass a run
+faker.festival.lineup("Copenhell", { days: 4 }); // headliner to opener per day
+faker.soundcheck.log("Velvet Wolves"); // channel by channel
+```
+
 ## Playground
 
 ```bash
