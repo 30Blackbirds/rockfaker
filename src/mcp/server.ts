@@ -3,6 +3,7 @@
  * ask for seeded rock data without writing code. Hand-written to keep the package free of runtime
  * dependencies. Speaks the `initialize` handshake revisions of the protocol.
  */
+import { HIDDEN_METHODS } from "../core/hidden-methods.js";
 import { createRockstarFaker, DEFAULT_REF_DATE, MODULE_NAMES } from "../index.js";
 
 export const SERVER_VERSION = "1.1.0";
@@ -10,20 +11,6 @@ export const SERVER_VERSION = "1.1.0";
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_COUNT = 100;
 const MAX_NUMBER = 10_000;
-
-/** TypeScript-private methods, which are still visible on the prototype at runtime. */
-export const HIDDEN_METHODS = new Set([
-  "education.need",
-  "gear.item",
-  "industry.genre",
-  "intranet.housePeople",
-  "intranet.fill",
-  "places.buildPlace",
-  "places.freshBandName",
-  "places.famousFor",
-  "places.tenancy",
-  "places.fill",
-]);
 
 type Json = Record<string, unknown>;
 

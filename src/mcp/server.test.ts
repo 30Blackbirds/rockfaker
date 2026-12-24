@@ -2,7 +2,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
 import pkg from "../../package.json";
 import { createRockstarFaker } from "../index.js";
-import { handleLine, HIDDEN_METHODS, listMethods, SERVER_VERSION } from "./server.js";
+import { HIDDEN_METHODS } from "../core/hidden-methods.js";
+import { handleLine, listMethods, SERVER_VERSION } from "./server.js";
 
 const rpc = (method: string, params?: unknown, id: number | undefined = 1) =>
   handleLine(JSON.stringify({ jsonrpc: "2.0", id, method, params }));
@@ -70,6 +71,14 @@ describe("mcp server", () => {
       }
     }
     expect([...HIDDEN_METHODS].sort()).toEqual([...found].sort());
+  });
+
+  test("template cannot reach private methods", () => {
+    const faker = createRockstarFaker({ seed: 42 });
+    for (const path of HIDDEN_METHODS) {
+      expect(() => faker.template(`{{${path}}}`)).toThrow("Missed cue");
+    }
+    expect(() => faker.template("{{gear.item.model}}")).toThrow("Missed cue");
   });
 
   test("the cli answers over stdio", async () => {
