@@ -124,7 +124,7 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck"] as const;
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;

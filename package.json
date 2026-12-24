@@ -21,6 +21,9 @@
     "./fixtures/*": "./fixtures/*",
     "./mockoon/*": "./mockoon/*"
   },
+  "bin": {
+    "rockfaker-mcp": "dist/mcp/cli.js"
+  },
   "files": [
     "dist",
     "fixtures",
@@ -33,6 +36,7 @@
     "prepublishOnly": "bun run build",
     "test": "bun test",
     "playground": "bun run playground.ts",
+    "mcp": "bun run src/mcp/cli.ts",
     "fixtures:gen": "bun run scripts/generate-fixtures.ts",
     "fixtures:check": "bun run scripts/generate-fixtures.ts --check",
     "mock:etude": "bunx mockoon-cli start --data mockoon/etude.json --port 4010",
