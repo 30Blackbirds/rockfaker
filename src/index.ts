@@ -1,3 +1,4 @@
+import { HIDDEN_METHODS } from "./core/hidden-methods.js";
 import { Engine } from "./core/engine.js";
 import type { RockstarLocale } from "./core/types.js";
 import { PersonModule } from "./modules/person.js";
@@ -219,7 +220,7 @@ export class RockstarFaker {
       if (!name) throw fail();
       const target = this[name] as unknown as Record<string, unknown>;
       const proto = Object.getPrototypeOf(target) as object;
-      if (methodName === "constructor" || !Object.hasOwn(proto, methodName)) throw fail();
+      if (methodName === "constructor" || !Object.hasOwn(proto, methodName) || HIDDEN_METHODS.has(`${name}.${methodName}`)) throw fail();
       const method = target[methodName];
       if (typeof method !== "function") throw fail();
       let value: unknown = method.call(target);
