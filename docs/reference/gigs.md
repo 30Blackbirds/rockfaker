@@ -1,6 +1,6 @@
 # Gigs and tours
 
-City names are real; acts, venues and prices are invented. Every festival lineup is fictional, also when the festival and artists are real.
+Bands, venues, songs and cities are real. Dates, prices, pairings and every festival lineup are made up.
 
 ## gig
 

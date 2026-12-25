@@ -1,9 +1,9 @@
+import { pickSong } from "../core/artists.js";
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { FERRIES, gigWords, ROUTES, type CrewRole, type Leg, type RouteCity } from "../locales/gig.js";
-import { inventTitle } from "./catalog.js";
-import { currencyOf, inventVenue, type Currency } from "./gig.js";
+import { currencyOf, pickVenue, type Currency } from "./gig.js";
 import { IndustryModule } from "./industry.js";
 import { PersonModule } from "./person.js";
 import { parseDate } from "./time.js";
@@ -120,7 +120,7 @@ export class TourModule {
         const travel = previous
           ? { from: previous.place.city, mode: travelMode(previous.place, place, previous.leg, leg) }
           : null;
-        const venue = inventVenue(engine, locale);
+        const venue = pickVenue(engine, locale, place.city);
         push({ type: "show", leg, ...place, ...venue, currency: currencyOf(place.country), travel });
         previous = { place, leg };
         inARow++;
@@ -128,7 +128,7 @@ export class TourModule {
     }
 
     return {
-      name: `${inventTitle(engine, locale, engine.pickFrom(locale.band.genre))} Tour`,
+      name: `${pickSong(engine, locale)} Tour`,
       band,
       legs: [...legs],
       days,

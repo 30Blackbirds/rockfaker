@@ -77,3 +77,29 @@ input:focus-visible {
   outline: 2px solid var(--rf-gold);
   outline-offset: 2px;
 }
+
+/* API overview: one card per module. */
+.api-grid {
+  columns: 220px;
+  column-gap: 16px;
+}
+.api-card {
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.vp-doc .api-card h3 {
+  margin: 0 0 8px;
+}
+.vp-doc .api-card a {
+  text-decoration: none;
+}
+.vp-doc .api-card > a {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--vp-c-text-2);
+}

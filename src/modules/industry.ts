@@ -1,5 +1,8 @@
+import { findArtist, pickArtist, pickSong } from "../core/artists.js";
 import type { Engine } from "../core/engine.js";
 import type { IndustryLocale, RockstarLocale } from "../core/types.js";
+import { recordLabels } from "../locales/music-world.js";
+import { realVenues } from "../locales/venues.js";
 import { PersonModule } from "./person.js";
 
 const NOTES = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
@@ -61,7 +64,7 @@ export interface TourFixture {
 
 /**
  * Music-industry vocabulary and whole, coherent objects (band, album, venue, tour).
- * Names of bands, labels and venues are invented from evocative words, not real acts.
+ * Bands, albums, songs, labels and venues are real.
  */
 export class IndustryModule {
   private person: PersonModule;
@@ -114,58 +117,52 @@ export class IndustryModule {
     return this.engine.pick(this.data.glossary);
   }
 
-  /** Invented band name, e.g. "The Velvet Wolves". */
+  /** A real band. */
   bandName(): string {
-    const { words, article } = this.data;
-    const first = this.engine.pick(words);
-    const roll = this.engine.next();
-    if (roll < 0.35) return `${article} ${first}`;
-    return `${first} ${this.engine.pick(words.filter((w) => w !== first))}`;
+    return pickArtist(this.engine, this.locale).name;
   }
 
+  /** A real song title. */
   songTitle(): string {
-    const { words } = this.data;
-    const first = this.engine.pick(words);
-    return this.engine.next() < 0.4 ? first : `${first} ${this.engine.pick(words.filter((w) => w !== first))}`;
+    return pickSong(this.engine, this.locale);
   }
 
+  /** A real record label. */
   labelName(): string {
-    return `${this.engine.pick(this.data.words)} ${this.engine.pick(this.data.labelSuffixes)}`;
+    return this.engine.pick(recordLabels).name;
   }
 
-  /** A band with 3-5 members, each with an instrument. */
+  /** A real band with three to five of its members. */
   band(): BandProfile {
-    const memberCount = this.engine.int(3, 5);
-    const instruments = this.engine.shuffle(this.data.instruments);
+    let artist = pickArtist(this.engine, this.locale);
+    while (artist.members.length < 3) artist = pickArtist(this.engine, this.locale);
     return {
-      name: this.bandName(),
-      genre: this.genre(),
-      formedYear: this.engine.int(1965, 2024),
-      origin: this.engine.pick(this.data.cities),
-      members: Array.from({ length: memberCount }, (_, i) => ({
-        name: this.person.fullName(),
-        stageName: this.person.stageName(),
-        instrument: instruments[i % instruments.length],
-      })),
+      name: artist.name,
+      genre: artist.genre,
+      formedYear: artist.formed,
+      origin: { ...artist.origin },
+      members: artist.members.map((member) => ({ name: member.name, stageName: member.name, instrument: member.instrument })),
     };
   }
 
-  /** An album with a tracklist; pass an artist name to attach it to a specific act. */
-  album(artist: string = this.bandName()): AlbumRecord {
-    const year = this.engine.int(1970, 2026);
-    const trackCount = this.engine.int(8, 12);
-    const titles = new Set<string>();
-    while (titles.size < trackCount) titles.add(this.songTitle());
+  /**
+   * A real album with its tracklist; tempo, key and ISRC are made up. Without a known artist the
+   * album is picked at random and keeps the name you pass.
+   */
+  album(artist?: string): AlbumRecord {
+    const known = (artist === undefined ? undefined : findArtist(artist)) ?? pickArtist(this.engine, this.locale);
+    const release = this.engine.pick(known.albums);
+    const year = Number(release.released.slice(0, 4));
     return {
-      title: this.songTitle(),
-      artist,
+      title: release.title,
+      artist: artist ?? known.name,
       year,
-      label: this.labelName(),
-      genre: this.genre(),
-      tracks: [...titles].map((title, index) => ({
+      label: release.label ?? this.labelName(),
+      genre: known.genre,
+      tracks: release.tracks.map(([title, seconds], index) => ({
         number: index + 1,
         title,
-        durationSec: this.engine.int(150, 330),
+        durationSec: seconds || this.engine.int(150, 330),
         bpm: this.bpm(),
         key: this.key(),
         timeSignature: this.engine.next() < 0.8 ? "4/4" : this.timeSignature(),
@@ -174,15 +171,10 @@ export class IndustryModule {
     };
   }
 
-  venue(): VenueFixture {
-    const kind = this.engine.pick(this.data.venueKinds);
-    const place = this.engine.pick(this.data.cities);
-    return {
-      name: `${this.engine.pick(this.data.words)} ${kind.kind}`,
-      city: place.city,
-      country: place.country,
-      capacity: Math.round(this.engine.int(kind.min, kind.max) / 10) * 10,
-    };
+  /** A real venue; capacity is approximate. */
+  venue(city?: string): VenueFixture {
+    const nearby = realVenues.filter((venue) => venue.city === city);
+    return { ...this.engine.pick(nearby.length ? nearby : realVenues) };
   }
 
   /** A tour with dated shows; dates start at `startDate` (default fixed, never the clock). */

@@ -1,3 +1,4 @@
+import { pickArtist } from "../core/artists.js";
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
@@ -5,8 +6,7 @@ import { genreEras } from "../locales/eras.js";
 import { fanWords, TASTE_ERAS, type MerchKind, type ReviewKind } from "../locales/fans.js";
 import { ROUTES, type RouteCity } from "../locales/gig.js";
 import { ARTIST_GENRES, type ArtistGenre } from "../locales/music-world.js";
-import { inventTitle } from "./catalog.js";
-import { currencyOf, inventVenue, type Currency } from "./gig.js";
+import { currencyOf, pickVenue, type Currency } from "./gig.js";
 import { inventHandle } from "./handle.js";
 import { IndustryModule } from "./industry.js";
 import { PersonModule } from "./person.js";
@@ -74,6 +74,11 @@ const MERCH = Object.keys(PRICES) as MerchKind[];
 
 const words = (locale: RockstarLocale) => fanWords[locale.code as LocaleCode];
 
+function firstVenue(engine: Engine, locale: RockstarLocale): { venue: string; city: string } {
+  const city = engine.pick(CITIES).city;
+  return { venue: pickVenue(engine, locale, city).venue, city };
+}
+
 /** The people in front of the stage. Everyone is invented and drawn from the module's own stream. */
 export class FansModule {
   private stream: () => Engine;
@@ -103,8 +108,7 @@ export class FansModule {
       email: `${handle.replace(/_/g, ".")}@example.test`,
       firstGig: {
         band: new IndustryModule(engine, locale).bandName(),
-        venue: inventVenue(engine, locale).venue,
-        city: engine.pick(CITIES).city,
+        ...firstVenue(engine, locale),
         year: engine.int(1975, this.refDate.getUTCFullYear() - 1),
       },
       favouriteEra: { genre: era, from, to },
@@ -123,7 +127,7 @@ export class FansModule {
       options.target ??
       (kind === "gig"
         ? new IndustryModule(engine, locale).bandName()
-        : inventTitle(engine, locale, engine.pickFrom(locale.band.genre)));
+        : pickArtist(engine, locale).albums[0]!.title);
     return {
       author: inventHandle(engine, locale),
       kind,

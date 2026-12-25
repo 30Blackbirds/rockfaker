@@ -1,3 +1,4 @@
+import { discography } from "../discography.js";
 import type { RockstarLocale } from "../../core/types.js";
 import { worldNames } from "../world-names.js";
 import { svIndustry } from "./industry.js";
@@ -57,11 +58,7 @@ const sv: RockstarLocale = {
     suffix: ["Jr.", "III", "den Store"],
   },
   band: {
-    name: [
-      "ABBA", "Europe", "Roxette", "Kent", "The Hives", "Ghost", "Opeth", "Meshuggah",
-      "In Flames", "At the Gates", "Bathory", "Entombed", "The Cardigans", "Refused",
-      "Sabaton", "The Hellacopters", "Broder Daniel", "Candlemass",
-    ],
+    name: discography.sv.map((artist) => artist.name),
     genre: [
       "Melodisk Death Metal",
       "Stockholm Death Metal",
@@ -74,18 +71,7 @@ const sv: RockstarLocale = {
       "Visrock",
       "Malmö Electronica",
     ],
-    album: [
-      "Vintermörker",
-      "Midnattssol",
-      "Järnhjärta",
-      "Sista Valsen",
-      "Norrsken",
-      "Göteborg Brinner",
-      "Aska & Guld",
-      "Havets Barn",
-      "Åska & Blixt",
-      "Tre Ackord",
-    ],
+    album: discography.sv.flatMap((artist) => artist.albums.map((album) => album.title)),
   },
   education: {
     courseTitle: [

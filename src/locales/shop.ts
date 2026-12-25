@@ -1,36 +1,20 @@
 import type { LocaleCode } from "../core/types.js";
-import { gearModels } from "./gear.js";
+import { gearModels, otherProducts, pedalModels, type RealProduct } from "./gear.js";
 
-/** Words for an invented music store. Makers, models, streets and reviews are all made up. */
+/** A made-up music store selling real products. Stock, ratings and reviews are invented. */
 
 export type ShopCategory = "guitar" | "bass" | "drums" | "synth" | "amp" | "pedal" | "pa" | "microphone" | "accessory";
 
 export const SHOP_CATEGORIES: ShopCategory[] = ["guitar", "bass", "drums", "synth", "amp", "pedal", "pa", "microphone", "accessory"];
 
-/** Model names are musical wordplay, never a real product. */
-export const shopModels: Record<ShopCategory, string[]> = {
+export const shopModels: Record<ShopCategory, RealProduct[]> = {
   guitar: gearModels.guitar,
   bass: gearModels.bass,
   drums: gearModels.drumKit,
   synth: gearModels.synth,
   amp: [...gearModels.guitarAmp, ...gearModels.bassAmp],
-  pedal: ["Screaming Trees", "Fuzzy Logic", "Echo Chamber", "Swirlpool", "Squeeze Box", "Cathedral"],
-  pa: ["Wall of Sound", "Festival Field", "Back Row", "Loud and Clear"],
-  microphone: ["Crooner", "Shout 58", "Whisper Note", "Spoken Word"],
-  accessory: ["Endless Cable", "Gaffer King", "Heavy Pick Pack", "Stage Fright Stand", "Earplug Encore"],
-};
-
-/** Made-up price range per category, in EUR. */
-export const PRICE_RANGES: Record<ShopCategory, [number, number]> = {
-  guitar: [149, 2499],
-  bass: [169, 1999],
-  drums: [299, 3499],
-  synth: [99, 2999],
-  amp: [89, 1899],
-  pedal: [29, 399],
-  pa: [129, 1599],
-  microphone: [39, 899],
-  accessory: [5, 79],
+  pedal: Object.values(pedalModels).flat(),
+  ...otherProducts,
 };
 
 export type ReturnReason = "faulty" | "wrongItem" | "changedMind" | "damagedInTransit";

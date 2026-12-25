@@ -1,12 +1,13 @@
+import { findArtist, pickArtist, pickSong, releasedBy, songsOf } from "../core/artists.js";
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { catalogWords, type CatalogWords, type TitleFamily } from "../locales/catalog.js";
-import { allEras } from "../locales/eras.js";
-import { moreStudios } from "../locales/music-world.js";
-import { IndustryModule } from "./industry.js";
+import type { Artist, Release } from "../locales/discography.js";
+import { moreStudios, recordLabels } from "../locales/music-world.js";
+import { masteringHouses, producers } from "../locales/venues.js";
 import { PersonModule } from "./person.js";
-import { fridayBetween, type MusicDate } from "./time.js";
+import { musicDate, type MusicDate } from "./time.js";
 
 export type FormatKind = "LP" | '7"' | "cassette" | "CD" | "WAV";
 
@@ -83,25 +84,9 @@ function familyOf(genre: string): TitleFamily {
   return "rock";
 }
 
-/** An invented title built from the genre's kind of words, drawn from the given engine. */
-export function inventTitle(engine: Engine, locale: RockstarLocale, genre: string): string {
-  const { first, second } = catalogWords[locale.code as LocaleCode].titles[familyOf(genre)];
-  return `${engine.pick(first)} ${engine.pick(second)}`;
-}
-
-function pickReleaseDate(engine: Engine, refDate: Date, genre: string, year?: number): MusicDate {
-  const era = allEras[genre.toLowerCase()];
-  const from = year ?? era?.[0] ?? 1965;
-  const to = year ?? era?.[1] ?? refDate.getUTCFullYear();
-  const last = Math.min(Date.UTC(to, 11, 31), refDate.getTime());
-  const date = fridayBetween(engine, Date.UTC(from, 0, 1), last);
-  if (!date) throw new Error(`Too early: no release Friday from ${from} before refDate`);
-  return date;
-}
-
 /**
- * What a band releases: invented albums with tracklists, discographies, credits, formats and
- * review blurbs. Everything is counted from `refDate` and drawn from the module's own stream.
+ * What a band releases: real albums with tracklists and discographies, plus made-up credits,
+ * formats and review blurbs from fictional magazines. Everything is counted from `refDate` and drawn from the module's own stream.
  */
 export class CatalogModule {
   private stream: () => Engine;
@@ -122,9 +107,9 @@ export class CatalogModule {
     return catalogWords[this.locale().code as LocaleCode];
   }
 
-  /** An invented title built from the genre's kind of words. */
-  title(genre: string = this.engine.pickFrom(this.locale().band.genre)): string {
-    return inventTitle(this.engine, this.locale(), genre);
+  /** A real song title, from the genre when we have it. */
+  title(genre?: string): string {
+    return pickSong(this.engine, this.locale(), genre);
   }
 
   format(): ReleaseFormat {
@@ -139,16 +124,17 @@ export class CatalogModule {
    */
   tracklist(options: { genre?: string; count?: number } = {}): CatalogTrack[] {
     const engine = this.engine;
-    const genre = options.genre ?? engine.pickFrom(this.locale().band.genre);
+    const artist = pickArtist(engine, this.locale(), options.genre);
+    const genre = options.genre ?? artist.genre;
     const count = options.count ?? engine.int(8, 12);
-    const titles = engine.unique(() => this.title(genre), { count, maxAttempts: count * 100 });
+    const titles = engine.shuffle(songsOf(artist)).slice(0, count);
     const ballad = count >= 7 ? engine.int(5, 6) : 0;
     const epic = count >= 4 && genre.toLowerCase().includes("progressive") ? count - 1 : 0;
     return titles.map((title, index) => {
       const number = index + 1;
       let role: TrackRole = "album";
       if (number === 1) role = "opener";
-      else if (number === count) role = "closer";
+      else if (number === titles.length) role = "closer";
       else if (number === epic) role = "epic";
       else if (number === ballad) role = "ballad";
       else if (number === 2) role = "single";
@@ -158,64 +144,80 @@ export class CatalogModule {
     });
   }
 
-  /** An invented album. The release date is a Friday in `year`, or else in the genre's era. */
+  /**
+   * A real album: by \`band\` when we know it, otherwise by an artist of the genre. With \`year\`, the
+   * album closest to that year. An unknown band keeps its name and borrows another's album.
+   */
   album(options: AlbumOptions = {}): CatalogAlbum {
     const engine = this.engine;
-    const industry = new IndustryModule(engine, this.locale());
-    const genre = options.genre ?? engine.pickFrom(this.locale().band.genre);
-    const releaseDate = pickReleaseDate(engine, this.refDate, genre, options.year);
-    const format = this.format();
-    const tracks = this.tracklist({ genre, count: engine.int(...TRACK_COUNTS[format.kind]) });
+    const artist =
+      (options.band === undefined ? undefined : findArtist(options.band)) ??
+      pickArtist(engine, this.locale(), options.genre);
+    const releases = this.releases(artist);
+    const wanted = options.year;
+    const distance = (release: Release) => Math.abs(Number(release.released.slice(0, 4)) - (wanted ?? 0));
+    const release =
+      wanted === undefined ? engine.pick(releases) : [...releases].sort((a, b) => distance(a) - distance(b))[0]!;
+    return this.toAlbum(artist, release, options.band ?? artist.name);
+  }
+
+  /** The band's real albums, oldest first; an unknown band borrows another's. */
+  discography(band?: string, options: { albums?: number; genre?: string } = {}): CatalogAlbum[] {
+    const artist =
+      (band === undefined ? undefined : findArtist(band)) ?? pickArtist(this.engine, this.locale(), options.genre);
+    return this.releases(artist)
+      .slice(0, options.albums ?? 4)
+      .map((release) => this.toAlbum(artist, release, band ?? artist.name));
+  }
+
+  private releases(artist: Artist): Release[] {
+    const releases = releasedBy(artist, this.refDate);
+    if (!releases.length) throw new Error(`Too early: ${artist.name} had no album before refDate`);
+    return releases;
+  }
+
+  private toAlbum(artist: Artist, release: Release, name: string): CatalogAlbum {
+    const engine = this.engine;
+    const [year, month = "01", day = "01"] = release.released.split("-");
+    const tracks: CatalogTrack[] = release.tracks.map(([title, seconds], index) => {
+      let role: TrackRole = "album";
+      if (index === 0) role = "opener";
+      else if (index === release.tracks.length - 1) role = "closer";
+      else if (index === 1) role = "single";
+      return { number: index + 1, title, durationSec: seconds || engine.int(140, 300), role };
+    });
+    let format = this.format();
+    while (format.kind === '7"') format = this.format();
     return {
-      title: this.title(genre),
-      artist: options.band ?? industry.bandName(),
-      genre,
-      year: releaseDate.year,
-      releaseDate,
-      label: industry.labelName(),
+      title: release.title,
+      artist: name,
+      genre: artist.genre,
+      year: Number(year),
+      releaseDate: musicDate(`${year}-${month}-${day}`),
+      label: release.label ?? engine.pick(recordLabels).name,
       format,
       tracks,
       durationMin: Math.round(tracks.reduce((sum, track) => sum + track.durationSec, 0) / 60),
     };
   }
 
-  /** Albums oldest first. The label goes from indie to major and back to indie. */
-  discography(band?: string, options: { albums?: number; genre?: string } = {}): CatalogAlbum[] {
-    const engine = this.engine;
-    const industry = new IndustryModule(engine, this.locale());
-    const artist = band ?? industry.bandName();
-    const genre = options.genre ?? engine.pickFrom(this.locale().band.genre);
-    const count = options.albums ?? 4;
-    const gaps = Array.from({ length: count }, (_, i) => (i === 0 ? 0 : engine.int(1, 3)));
-    const span = gaps.reduce((sum, gap) => sum + gap, 0);
-    const era = allEras[genre.toLowerCase()];
-    const latestStart = this.refDate.getUTCFullYear() - 1 - span;
-    let year = Math.min(era ? era[0] + engine.int(0, 2) : latestStart, latestStart);
-    const [indie, major, lateIndie] = engine.unique(() => industry.labelName(), { count: 3 });
-    return gaps.map((gap, index) => {
-      year += gap;
-      const label = index === 0 ? indie! : index === count - 1 && count > 2 ? lateIndie! : major!;
-      return { ...this.album({ band: artist, genre, year }), label };
-    });
-  }
-
   credits(): AlbumCredits {
     const engine = this.engine;
     const person = new PersonModule(engine, this.locale());
-    const words = this.locale().industry?.words ?? ["Vinyl"];
     return {
-      producer: person.fullName(),
+      producer: engine.pick(producers),
       engineer: person.fullName(),
       studio: engine.pick(moreStudios).name,
-      masteringHouse: `${engine.pick(words)} Mastering`,
+      masteringHouse: engine.pick(masteringHouses),
     };
   }
 
   /** A clearly fictional blurb from a fictional magazine. */
   reviewBlurb(album: { title?: string; artist?: string } = {}): ReviewBlurb {
     const engine = this.engine;
-    const title = album.title ?? this.title();
-    const artist = album.artist ?? new IndustryModule(engine, this.locale()).bandName();
+    const picked = pickArtist(engine, this.locale());
+    const artist = album.artist ?? picked.name;
+    const title = album.title ?? engine.pick(picked.albums).title;
     return {
       publication: engine.pick(this.words.magazines),
       rating: engine.int(2, 6),

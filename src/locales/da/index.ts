@@ -1,3 +1,4 @@
+import { discography } from "../discography.js";
 import type { RockstarLocale } from "../../core/types.js";
 import { worldNames } from "../world-names.js";
 import { daIndustry } from "./industry.js";
@@ -54,24 +55,7 @@ const da: RockstarLocale = {
     suffix: ["Jr.", "III", "the Great"],
   },
   band: {
-    name: [
-      "Metallica (DK Edition)",
-      "Aqua",
-      "D-A-D",
-      "Gasolin'",
-      "Kashmir",
-      "Volbeat",
-      "Alphabeat",
-      "Nephew",
-      "Mew",
-      "The Raveonettes",
-      "Iceage",
-      "Trentemøller",
-      "Nephew",
-      "Sort Sol",
-      "TV-2",
-      "Lukas Graham",
-    ],
+    name: discography.da.map((artist) => artist.name),
     genre: [
       "Viking Metal",
       "Dansk Rock",
@@ -83,18 +67,7 @@ const da: RockstarLocale = {
       "Copenhagen Electronica",
       "Skandinavisk Indie",
     ],
-    album: [
-      "Mælk & Honning",
-      "Vinterblod",
-      "Midnatssol",
-      "Den Sidste Vals",
-      "Stålhjerte",
-      "Nordlys",
-      "København Kalder",
-      "Aske & Guld",
-      "Havets Søn",
-      "Torden & Lyn",
-    ],
+    album: discography.da.flatMap((artist) => artist.albums.map((album) => album.title)),
   },
   education: {
     courseTitle: [

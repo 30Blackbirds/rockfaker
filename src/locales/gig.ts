@@ -1,5 +1,5 @@
 import type { LocaleCode } from "../core/types.js";
-/** Touring words and routes. City names are real; venues and acts built on them are invented. */
+/** Touring words and routes. */
 
 export interface RouteCity {
   city: string;

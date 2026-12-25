@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { PRICE_RANGES, SHOP_CATEGORIES, shopModels } from "../locales/shop.js";
+import { SHOP_CATEGORIES, shopModels } from "../locales/shop.js";
 import { createRockstarFaker } from "../index.js";
 
 const faker = (seed = 42, locale: "da" | "en" | "sv" = "en") => createRockstarFaker({ seed, locale, refDate: "2026-01-01" });
@@ -13,7 +13,7 @@ describe("shop", () => {
       if (product.listPrice !== null) expect(product.price).toBeLessThan(product.listPrice);
       expect(product.rating === null).toBe(product.reviewCount === 0);
       expect(Number.isInteger(product.price)).toBe(true);
-      expect(shopModels[product.category].some((model) => product.name.endsWith(model))).toBe(true);
+      expect(shopModels[product.category].map((p) => `${p.brand} ${p.model}`)).toContain(product.name);
     }
   });
 
@@ -23,7 +23,7 @@ describe("shop", () => {
       const krone = faker(3, "da").shop.product({ category });
       expect(euro.category).toBe(category);
       expect([euro.currency, krone.currency, faker(3, "sv").shop.product().currency]).toEqual(["EUR", "DKK", "SEK"]);
-      expect(euro.price).toBeLessThanOrEqual(PRICE_RANGES[category][1]);
+      expect(euro.price).toBeLessThanOrEqual(Math.max(...shopModels[category].map((p) => p.price)) * 1.08);
       expect(krone.price).toBeGreaterThan(euro.price);
     }
     expect(() => faker().shop.product({ category: "triangle" as "pa" })).toThrow("unknown category");

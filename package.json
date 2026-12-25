@@ -1,7 +1,7 @@
 {
   "name": "rockfaker",
-  "version": "1.1.0",
-  "description": "Seeded fake data for development and tests — faker library, JSON fixtures, and Mockoon HTTP stubs",
+  "version": "2.0.0",
+  "description": "Seeded fake data for development and tests — faker library, JSON fixtures, and Mockoon HTTP stubs. Part of 30Blackbirds.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -48,8 +48,9 @@
     "mock:smoke": "bash scripts/mock-smoke.sh",
     "mock:up": "bun run fixtures:gen && bun run mock:etude",
     "prepare": "husky",
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:api": "bun run scripts/generate-api-docs.ts",
+    "docs:dev": "bun run docs:api && vitepress dev docs",
+    "docs:build": "bun run docs:api && vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
   "keywords": [
@@ -65,6 +66,7 @@
     "seeded"
   ],
   "author": "Allan",
+  "homepage": "https://rockfaker.dev",
   "license": "MIT",
   "repository": {
     "type": "git",

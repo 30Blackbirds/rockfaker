@@ -3,8 +3,7 @@ import { forkStream } from "../core/fork-stream.js";
 import { slugify } from "../core/text.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { fanWords } from "../locales/fans.js";
-import { gearMakers } from "../locales/gear.js";
-import { PRICE_RANGES, SHOP_CATEGORIES, shopModels, shopWords, type ReturnReason, type ShopCategory } from "../locales/shop.js";
+import { SHOP_CATEGORIES, shopModels, shopWords, type ReturnReason, type ShopCategory } from "../locales/shop.js";
 import { PersonModule } from "./person.js";
 
 export type { ReturnReason, ShopCategory };
@@ -83,7 +82,7 @@ const FREE_FROM = 100;
 const SHIPPING = 6;
 
 /**
- * An invented music store: products, stock, reviews, orders and returns. Prices follow the
+ * A made-up music store with real products: products, stock, reviews, orders and returns. Prices follow the
  * locale's currency and the module draws from its own stream.
  */
 export class ShopModule {
@@ -111,10 +110,9 @@ export class ShopModule {
     if (!SHOP_CATEGORIES.includes(category)) throw new Error(`Off beat: unknown category "${category}"`);
     const words = shopWords[this.code];
     const currency = CURRENCY[this.code];
-    const brand = engine.pick(gearMakers);
-    const name = `${brand} ${engine.pick(shopModels[category])}`;
-    const [min, max] = PRICE_RANGES[category];
-    const listed = Math.round(engine.int(min, max) * FACTOR[currency]);
+    const real = engine.pick(shopModels[category]);
+    const name = `${real.brand} ${real.model}`;
+    const listed = Math.round((real.price * engine.int(92, 108) * FACTOR[currency]) / 100);
     const onSale = engine.bool(0.2);
     const status = engine.weightedPick<StockStatus>([
       { value: "in_stock", weight: 7 },
@@ -127,7 +125,7 @@ export class ShopModule {
     const label = words.categories[category];
     return {
       sku: `${slugify(name).slice(0, 24).replace(/-+$/, "")}-${engine.pattern("####")}`,
-      brand,
+      brand: real.brand,
       name,
       category,
       categoryLabel: label,

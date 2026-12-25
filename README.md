@@ -1,5 +1,7 @@
 # rockfaker
 
+Part of [30Blackbirds](https://github.com/30Blackbirds).
+
 Seeded fake data for development and tests. Three layers in one repo:
 
 | Layer | Path | Use |
@@ -193,8 +195,8 @@ faker.handle.hashtag("Wacken Open Air", 2027); // #wackenopenair2027
 
 ## Catalog
 
-Invented releases. Titles are built from genre-specific words, so no real album is reproduced,
-and magazines are fictional. Credits use real studios from `world` for invented sessions.
+Real albums with their tracklists and labels, from MusicBrainz. Credits, formats and review blurbs
+are made up, and magazines are fictional.
 
 ```ts
 faker.catalog.album({ genre: "Thrash Metal" }); // title, label, format, tracks, durationMin
@@ -207,8 +209,8 @@ faker.catalog.reviewBlurb({ title: "Iron Sermon", artist: "Velvet Wolves" });
 
 ## Gear
 
-Rehearsal-room and stage equipment. Makers and model names are invented, so no record claims to
-be a real product. Riders are fictional.
+Rehearsal-room and stage equipment from real makers, with real model names. Years, faults and riders
+are made up.
 
 ```ts
 faker.gear.guitar({ genre: "Doom Metal" }); // maker, model, type, year, tuning
@@ -222,8 +224,8 @@ faker.gear.bass(); // also amp(), drumKit(), synth() and pedal()
 
 ## Gigs and tours
 
-Acts, venues and song titles are invented; city names are real. Ticket prices and budgets are
-made-up numbers. Every festival lineup is fictional, also when the festival and artists are real.
+Bands, venues, songs and cities are real. Which band plays where, ticket prices and budgets are
+made up, and so is every festival lineup.
 
 ```ts
 faker.gig.show({ city: "Copenhagen" }); // venue, doors, set time, curfew, price, support
@@ -237,7 +239,7 @@ faker.soundcheck.log("Velvet Wolves"); // channel by channel
 
 ## Fans and community
 
-Invented people around the music: no real person, address or account. E-mail is always
+The people in front of the stage are invented: no real account or address. E-mail is always
 `@example.test`, street names are wordplay and prices are made up.
 
 ```ts
@@ -250,8 +252,8 @@ faker.community.message("tour"); // group chat: "tour", "label" or "fans"
 
 ## Music shop
 
-An invented store for webshop demos: products, stock, reviews, orders and returns. Makers, models
-and prices are made up. Prices are in DKK for `da`, SEK for `sv` and EUR for `en`.
+A made-up store selling real products: products, stock, reviews, orders and returns. Prices are
+rough, and stock, ratings and reviews are invented. Prices are in DKK for `da`, SEK for `sv` and EUR for `en`.
 
 ```ts
 faker.shop.product({ category: "pedal" }); // sku, price, sale price, stock, rating, delivery
@@ -260,6 +262,12 @@ faker.shop.review();
 faker.shop.order(); // lines, shipping and total that add up
 faker.shop.returnRequest();
 ```
+
+## Data sources
+
+Artists, members, albums, tracks and labels come from [MusicBrainz](https://musicbrainz.org) (CC0);
+rebuild them with `bun run scripts/generate-discography.ts`. rockfaker is not affiliated with any
+artist, maker or venue, and names and trademarks belong to their owners.
 
 ## MCP server
 
@@ -322,7 +330,7 @@ Quizzes are general music questions and are not matched to a lesson's topic.
 ## Music industry objects (`da` and `en`)
 
 Whole, coherent objects instead of loose strings. Names of bands, labels and venues are
-invented from evocative words, not real acts.
+real, from MusicBrainz.
 
 ```ts
 const { industry } = createRockstarFaker({ locale: "en", seed: 42 });

@@ -20,7 +20,7 @@ export interface LineupSlot {
 
 export interface FestivalLineup {
   festival: string;
-  /** True when the festival itself is invented, and then so are the acts. */
+  /** True when the festival itself is invented. */
   invented: boolean;
   /** Always true: no lineup here was ever announced by anyone. */
   fictional: true;
@@ -57,7 +57,7 @@ export class FestivalModule {
 
   /**
    * A fictional lineup. A festival known to `world` gets real artists, mostly from its genre; any
-   * other name is treated as invented and gets invented acts.
+   * other name is treated as an invented festival, booked with bands from the locale.
    */
   lineup(festival?: string, options: { days?: number } = {}): FestivalLineup {
     const engine = this.stream();

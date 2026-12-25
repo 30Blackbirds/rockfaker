@@ -22,7 +22,7 @@ features:
   - title: Whole objects, not loose strings
     details: Bands with members, albums with tracklists, tours with off days, places with rooms.
   - title: Safe to publish
-    details: E-mail and web addresses are under example.test. Invented people and companies stay invented.
+    details: E-mail and web addresses are under example.test. Bands, records, gear and venues are real; customers are not.
   - title: Fixtures and HTTP mocks
     details: Committed JSON and Mockoon environments serve the same data without writing code.
   - title: Ask your assistant

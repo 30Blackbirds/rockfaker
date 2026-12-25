@@ -1,3 +1,5 @@
+import { createRockstarFaker } from "../index.js";
+import { findArtist } from "../core/artists.js";
 import { describe, expect, test } from "bun:test";
 import { createRockstarFaker } from "../index.js";
 
@@ -9,13 +11,13 @@ describe("catalog module", () => {
       const { catalog } = faker(42, locale);
       for (let i = 0; i < 200; i++) {
         const album = catalog.album();
-        expect(album.releaseDate.weekday).toBe("friday");
+        expect(findArtist(album.artist)!.albums.map((a) => a.title)).toContain(album.title);
         expect(album.releaseDate.date <= "2026-01-01").toBe(true);
         expect(album.tracks.map((t) => t.number)).toEqual(album.tracks.map((_, n) => n + 1));
         expect(new Set(album.tracks.map((t) => t.title)).size).toBe(album.tracks.length);
         expect(album.durationMin).toBeGreaterThan(0);
         if (album.format.kind === "CD" || album.format.kind === "WAV") expect(album.format.variant).toBeNull();
-        if (album.format.kind === '7"') expect(album.tracks).toHaveLength(2);
+        expect(album.format.kind).not.toBe('7"');
       }
     }
   });
@@ -29,18 +31,14 @@ describe("catalog module", () => {
     expect([tracks[4]!.role, tracks[5]!.role]).toContain("ballad");
   });
 
-  test("discography rises in time and changes labels", () => {
-    for (const genre of ["Grunge", "Hygge Pop"]) {
-      const albums = faker().catalog.discography("Velvet Wolves", { albums: 5, genre });
-      const years = albums.map((a) => a.year);
-      expect(years).toEqual([...years].sort((a, b) => a - b));
-      expect(new Set(years).size).toBe(5);
-      expect(years[4]!).toBeLessThan(2026);
-      expect(albums[0]!.label).not.toBe(albums[1]!.label);
-      expect(albums[1]!.label).toBe(albums[3]!.label);
-      expect(albums[4]!.label).not.toBe(albums[3]!.label);
-      expect(albums.every((a) => a.artist === "Velvet Wolves")).toBe(true);
-    }
+  test("discography is the band's real albums, oldest first", () => {
+    const albums = faker().catalog.discography("Nirvana", { albums: 3 });
+    expect(albums.map((a) => a.title)).toEqual(["Bleach", "Nevermind", "In Utero"]);
+    expect(albums[1]!.year).toBe(1991);
+    expect(albums[1]!.tracks[0]!.title).toBe("Smells Like Teen Spirit");
+    const borrowed = faker().catalog.discography("Velvet Wolves", { genre: "Grunge" });
+    expect(borrowed.every((a) => a.artist === "Velvet Wolves")).toBe(true);
+    expect(() => createRockstarFaker({ refDate: "1960-01-01" }).catalog.album()).toThrow("Too early");
   });
 
   test("blurbs name the album and artist and come from fictional magazines", () => {
