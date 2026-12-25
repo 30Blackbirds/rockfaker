@@ -8,13 +8,15 @@ Seeded fake data for development and tests. Three layers in one repo:
 | **Fixtures** | `fixtures/` | Committed JSON — import directly or serve via Mockoon |
 | **HTTP mocks** | `mockoon/` | Mockoon environments for auth, Studio CDN, Etude bootstrap, etc. |
 
+Documentation and playground: <https://rockfaker.dev>.
+
 Zero runtime dependencies in the published library. `@mockoon/cli` is dev-only.
 
 ## Install
 
 ```bash
 bun install
-# or: npm install rockfaker
+# not on npm yet: use a clone
 ```
 
 ## Quick start (library)
