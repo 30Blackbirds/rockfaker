@@ -1,6 +1,6 @@
 {
   "name": "rockfaker",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Seeded fake data for development and tests — faker library, JSON fixtures, and Mockoon HTTP stubs. Part of 30Blackbirds.",
   "type": "module",
   "main": "dist/index.js",
