@@ -4,6 +4,8 @@ HTTP stubs for services that are not running locally yet. Response bodies
 are **committed JSON fixtures** under `../fixtures/` — regenerate with
 `bun run fixtures:gen` after changing rockfaker locale data or generators.
 
+Using the npm package instead of a clone? Follow [Set up Mockoon](https://rockfaker.dev/guide/mockoon).
+
 ## Quick start
 
 ```bash
