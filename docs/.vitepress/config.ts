@@ -6,7 +6,7 @@ export default defineConfig({
   title: "rockfaker",
   description: "Seeded fake data for development and tests, with a musical identity.",
   cleanUrls: true,
-  // Light first, as in Resotone; dark is one click away.
+  // Light first; dark is one click away.
   appearance: { initialValue: "light" },
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: "/pick.svg" }],

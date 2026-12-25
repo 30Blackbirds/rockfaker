@@ -42,27 +42,27 @@
       "id": "00000000-0000-4000-8000-0000000000b1",
       "role": "owner",
       "name": "Tom Petty",
-      "email": "tom.petty@backtone.example.test",
+      "email": "tom.petty@places.example.test",
       "placeId": "place-1"
     },
     {
       "id": "00000000-0000-4000-8000-0000000000b2",
       "role": "tenant",
       "name": "Stevie Wonder",
-      "email": "stevie.wonder@backtone.example.test",
+      "email": "stevie.wonder@places.example.test",
       "placeId": "place-1"
     },
     {
       "id": "00000000-0000-4000-8000-0000000000b3",
       "role": "outsider",
       "name": "Trent Reznor",
-      "email": "trent.reznor@backtone.example.test"
+      "email": "trent.reznor@places.example.test"
     },
     {
       "id": "00000000-0000-4000-8000-0000000000b4",
       "role": "team",
       "name": "Chuck Berry",
-      "email": "chuck.berry@backtone.example.test"
+      "email": "chuck.berry@places.example.test"
     }
   ],
   "places": [

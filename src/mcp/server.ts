@@ -7,7 +7,7 @@ import type { LocaleCode } from "../core/types.js";
 import { HIDDEN_METHODS } from "../core/hidden-methods.js";
 import { createRockstarFaker, DEFAULT_REF_DATE, MODULE_NAMES } from "../index.js";
 
-export const SERVER_VERSION = "2.0.1";
+export const SERVER_VERSION = "3.0.0";
 
 const LOCALE_CODES: readonly LocaleCode[] = ["da", "en", "sv"];
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];

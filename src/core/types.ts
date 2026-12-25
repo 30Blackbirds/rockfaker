@@ -64,7 +64,7 @@ export interface QuizTemplate {
   distractors: string[];
 }
 
-/** Kinds of place in Backtone (matches PlaceKind in backtone's places.proto, lower snake case). */
+/** Kinds of place, in lower snake case. */
 export type PlaceKind = "studio_house" | "rehearsal_association" | "band";
 
 /** Roles a person can hold at a place. */
@@ -98,7 +98,7 @@ export interface PlacesLocale {
   areas: { area: string; city: string; country: string }[];
 }
 
-/** Who a house room or an official notice is for (Backtone US-016, US-020, US-021). */
+/** Who a house room or an official notice is for. */
 export type HouseAudience = "house" | "tenants" | "studios";
 
 /**
