@@ -17,9 +17,10 @@ Zero runtime dependencies in the published library. `@mockoon/cli` is dev-only.
 ## Install
 
 ```bash
-bun install
-# not on npm yet: use a clone
+npm install --save-dev rockfaker   # or: bun add -d rockfaker
 ```
+
+To work on rockfaker itself, clone the repository and run `bun install`.
 
 ## Quick start (library)
 

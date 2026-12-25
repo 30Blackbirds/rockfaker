@@ -5,20 +5,12 @@ same data. It has a theme: rock, metal, blues, jazz and their neighbours.
 
 ## Install
 
-rockfaker is not on npm yet, so use it from a clone. You need [Bun](https://bun.sh).
-
 ```bash
-git clone https://github.com/30Blackbirds/rockfaker.git
-cd rockfaker
-bun install
-bun run build
+npm install --save-dev rockfaker
 ```
 
-Then add it to your project from that folder:
-
-```bash
-bun add ../rockfaker
-```
+Or `bun add -d rockfaker`. The package is on [npm](https://www.npmjs.com/package/rockfaker) and has no
+runtime dependencies.
 
 ## First notes
 
