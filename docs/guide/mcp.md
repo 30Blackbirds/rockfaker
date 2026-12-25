@@ -2,14 +2,13 @@
 
 An AI assistant can ask for seeded data through the
 [Model Context Protocol](https://modelcontextprotocol.io). The server runs on your machine over
-stdio and adds no dependencies. From a clone:
+stdio and adds no dependencies. It comes with the npm package:
 
 ```bash
-bun install && bun run build
-claude mcp add rockfaker -- node "$PWD/dist/mcp/cli.js"
+claude mcp add rockfaker -- npx -y -p rockfaker rockfaker-mcp
 ```
 
-Other MCP clients start it with the same command, `node /path/to/rockfaker/dist/mcp/cli.js`.
+Other MCP clients start it with the same command, `npx -y -p rockfaker rockfaker-mcp`.
 
 | Tool | What it does |
 | --- | --- |

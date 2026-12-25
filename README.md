@@ -274,14 +274,13 @@ artist, maker or venue, and names and trademarks belong to their owners.
 
 Lets an AI assistant ask for seeded rock data without writing code. Two tools: `list_methods`
 and `generate` (method, args, count, seed, locale, refDate). No extra dependencies; it runs over
-stdio. From a clone:
+stdio and comes with the npm package:
 
 ```bash
-bun install && bun run build
-claude mcp add rockfaker -- node "$PWD/dist/mcp/cli.js"
+claude mcp add rockfaker -- npx -y -p rockfaker rockfaker-mcp
 ```
 
-Other MCP clients use the same command: `node /path/to/rockfaker/dist/mcp/cli.js`.
+Other MCP clients use the same command: `npx -y -p rockfaker rockfaker-mcp`.
 
 ## Playground
 
