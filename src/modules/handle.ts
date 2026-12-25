@@ -23,6 +23,18 @@ function label(text: string): string {
   return slugify(text).slice(0, 40).replace(/-+$/, "") || "b-side";
 }
 
+/** A handle built from gear and wordplay, drawn from the given engine. */
+export function inventHandle(engine: Engine, locale: RockstarLocale): string {
+  const roll = engine.next();
+  if (roll < 0.4) return `${engine.pick(GEAR)}_${engine.pick(HANDLE_ROLES)}_${engine.int(1965, 1999)}`;
+  if (roll < 0.7) {
+    const name = slugify(engine.pickFrom(locale.person.firstName)).replace(/-/g, "_");
+    return `shreddy_${name || "lemmy"}`;
+  }
+  if (roll < 0.85) return `${engine.pick(GEAR)}_${engine.pick(HANDLE_ROLES)}`;
+  return engine.pick(HANDLE_PUNS);
+}
+
 /**
  * Internet identifiers with a music twist. Hosts are always under `example.test`, handles are
  * built from gear and wordplay, and the module draws from its own stream.
@@ -43,15 +55,7 @@ export class HandleModule {
 
   /** A fan or player handle such as "fuzz_wizard_1975" or "shreddy_lars". */
   stageHandle(): string {
-    const engine = this.engine;
-    const roll = engine.next();
-    if (roll < 0.4) return `${engine.pick(GEAR)}_${engine.pick(HANDLE_ROLES)}_${engine.int(1965, 1999)}`;
-    if (roll < 0.7) {
-      const name = slugify(engine.pickFrom(this.locale().person.firstName)).replace(/-/g, "_");
-      return `shreddy_${name || "lemmy"}`;
-    }
-    if (roll < 0.85) return `${engine.pick(GEAR)}_${engine.pick(HANDLE_ROLES)}`;
-    return engine.pick(HANDLE_PUNS);
+    return inventHandle(this.engine, this.locale());
   }
 
   /** e.g. "booking@velvet-wolves.example.test". `for` is a band or stage name. */

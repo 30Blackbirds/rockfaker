@@ -15,6 +15,8 @@ import { GearModule } from "./modules/gear.js";
 import { GigModule, SoundcheckModule } from "./modules/gig.js";
 import { TourModule } from "./modules/tour.js";
 import { FestivalModule } from "./modules/festival.js";
+import { FansModule } from "./modules/fans.js";
+import { CommunityModule } from "./modules/community.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 
@@ -125,7 +127,10 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community"] as const;
+
+export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
+export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
 
 const locales = { en, da } as const;
 type LocaleCode = keyof typeof locales;
@@ -153,6 +158,8 @@ export class RockstarFaker {
   readonly tour: TourModule;
   readonly festival: FestivalModule;
   readonly soundcheck: SoundcheckModule;
+  readonly fans: FansModule;
+  readonly community: CommunityModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -178,6 +185,8 @@ export class RockstarFaker {
     this.tour = new TourModule(this.engine, () => this._locale, this.refDate);
     this.festival = new FestivalModule(this.engine, () => this._locale);
     this.soundcheck = new SoundcheckModule(this.engine, () => this._locale);
+    this.fans = new FansModule(this.engine, () => this._locale, this.refDate);
+    this.community = new CommunityModule(this.engine, () => this._locale);
   }
 
   /** Switch locale on the fly */
