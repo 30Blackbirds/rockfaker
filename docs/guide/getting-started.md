@@ -42,6 +42,7 @@ faker.gig.show({ city: "Copenhagen" });
 | [person, band](/reference/people) | Names, stage names, genres, setlists |
 | [industry, catalog](/reference/catalog) | Labels, venues, albums, tracklists, credits |
 | [gear](/reference/gear) | Instruments, pedalboards, riders, fault reports |
+| [shop](/reference/shop) | Products, stock, reviews, orders, returns |
 | [gig, tour, festival, soundcheck](/reference/gigs) | Shows, routed tours, budgets, lineups |
 | [fans, community](/reference/fans) | Profiles, reviews, merch orders, forum threads |
 | [time, handle](/reference/time) | Music-history dates, e-mail, links, handles |

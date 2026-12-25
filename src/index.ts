@@ -17,6 +17,7 @@ import { TourModule } from "./modules/tour.js";
 import { FestivalModule } from "./modules/festival.js";
 import { FansModule } from "./modules/fans.js";
 import { CommunityModule } from "./modules/community.js";
+import { ShopModule } from "./modules/shop.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
 import sv from "./locales/sv/index.js";
@@ -129,10 +130,24 @@ export type {
 /** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
 export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
 
-export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop"] as const;
 
 export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
 export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
+
+export type {
+  OrderLine,
+  OrderStatus,
+  Product,
+  ProductReview,
+  ReturnReason,
+  ReturnRequest,
+  ShopCategory,
+  ShopCurrency,
+  ShopOrder,
+  StockStatus,
+} from "./modules/shop.js";
+export { SHOP_CATEGORIES } from "./locales/shop.js";
 
 const locales: Record<LocaleCode, RockstarLocale> = { en, da, sv };
 
@@ -161,6 +176,7 @@ export class RockstarFaker {
   readonly soundcheck: SoundcheckModule;
   readonly fans: FansModule;
   readonly community: CommunityModule;
+  readonly shop: ShopModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -188,6 +204,7 @@ export class RockstarFaker {
     this.soundcheck = new SoundcheckModule(this.engine, () => this._locale);
     this.fans = new FansModule(this.engine, () => this._locale, this.refDate);
     this.community = new CommunityModule(this.engine, () => this._locale);
+    this.shop = new ShopModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */

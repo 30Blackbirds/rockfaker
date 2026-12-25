@@ -10,4 +10,5 @@ export const HIDDEN_METHODS = new Set([
   "places.famousFor",
   "places.tenancy",
   "places.fill",
+  "shop.daysAgo",
 ]);

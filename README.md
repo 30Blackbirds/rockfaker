@@ -248,6 +248,19 @@ faker.community.thread(); // forum thread with category and replies
 faker.community.message("tour"); // group chat: "tour", "label" or "fans"
 ```
 
+## Music shop
+
+An invented store for webshop demos: products, stock, reviews, orders and returns. Makers, models
+and prices are made up. Prices are in DKK for `da`, SEK for `sv` and EUR for `en`.
+
+```ts
+faker.shop.product({ category: "pedal" }); // sku, price, sale price, stock, rating, delivery
+faker.shop.products(12); // unique SKUs
+faker.shop.review();
+faker.shop.order(); // lines, shipping and total that add up
+faker.shop.returnRequest();
+```
+
 ## MCP server
 
 Lets an AI assistant ask for seeded rock data without writing code. Two tools: `list_methods`
