@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import {
   gearMakers,
   gearModels,
@@ -144,7 +144,7 @@ export class GearModule {
   }
 
   private get words(): GearWords {
-    return gearWords[this.locale().code === "da" ? "da" : "en"];
+    return gearWords[this.locale().code as LocaleCode];
   }
 
   private item(models: string[], types: string[], from: number): GearItem {

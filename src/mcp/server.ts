@@ -3,11 +3,13 @@
  * ask for seeded rock data without writing code. Hand-written to keep the package free of runtime
  * dependencies. Speaks the `initialize` handshake revisions of the protocol.
  */
+import type { LocaleCode } from "../core/types.js";
 import { HIDDEN_METHODS } from "../core/hidden-methods.js";
 import { createRockstarFaker, DEFAULT_REF_DATE, MODULE_NAMES } from "../index.js";
 
 export const SERVER_VERSION = "1.1.0";
 
+const LOCALE_CODES: readonly LocaleCode[] = ["da", "en", "sv"];
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_COUNT = 100;
 const MAX_NUMBER = 10_000;
@@ -58,7 +60,7 @@ const TOOLS = [
         args: { type: "array", description: 'Positional arguments, e.g. [{"city": "Copenhagen"}].' },
         count: { type: "integer", minimum: 1, maximum: MAX_COUNT, description: "Return an array of this many." },
         seed: { type: "integer", description: "Default 42." },
-        locale: { type: "string", enum: ["da", "en"], description: "Default en." },
+        locale: { type: "string", enum: [...LOCALE_CODES], description: "Default en." },
         refDate: { type: "string", description: `Date that relative dates count from. Default ${DEFAULT_REF_DATE}.` },
       },
       required: ["method"],
@@ -81,13 +83,14 @@ function generate(input: Json): unknown {
     throw new Error(`Missed cue: unknown method "${String(method)}", see list_methods`);
   }
   if (!Array.isArray(args)) throw new Error("Off beat: args must be an array");
-  if (locale !== "da" && locale !== "en") throw new Error('Off beat: locale must be "da" or "en"');
+  const code = LOCALE_CODES.find((candidate) => candidate === locale);
+  if (!code) throw new Error(`Off beat: locale must be one of ${LOCALE_CODES.join(", ")}`);
   if (!Number.isInteger(seed)) throw new Error("Off beat: seed must be an integer");
   if (count !== undefined && !(Number.isInteger(count) && (count as number) >= 1 && (count as number) <= MAX_COUNT)) {
     throw new Error(`Off beat: count must be an integer from 1 to ${MAX_COUNT}`);
   }
   checkSize(args);
-  const faker = createRockstarFaker({ seed: seed as number, locale, refDate: refDate as string | undefined });
+  const faker = createRockstarFaker({ seed: seed as number, locale: code, refDate: refDate as string | undefined });
   const target = faker[moduleName as (typeof MODULE_NAMES)[number]] as unknown as Record<
     string,
     (...values: unknown[]) => unknown

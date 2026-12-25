@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import { genreEras } from "../locales/eras.js";
+import { allEras, genreEras } from "../locales/eras.js";
 
 export type Weekday = "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
 
@@ -117,8 +117,8 @@ export class TimeModule {
   /** The active period of a genre, e.g. grunge 1988-1998. */
   eraOf(genre: string = this.engine.pick(Object.keys(genreEras))): GenreEra {
     const key = genre.toLowerCase();
-    if (!Object.hasOwn(genreEras, key)) throw new Error(`Off beat: no era for genre "${genre}"`);
-    const [from, to] = genreEras[key]!;
+    if (!Object.hasOwn(allEras, key)) throw new Error(`Off beat: no era for genre "${genre}"`);
+    const [from, to] = allEras[key]!;
     return { genre, from, to };
   }
 

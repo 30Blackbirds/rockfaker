@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { gigWords, ROUTES, type RouteCity } from "../locales/gig.js";
 import { inventTitle } from "./catalog.js";
 import { IndustryModule } from "./industry.js";
@@ -157,7 +157,7 @@ export class SoundcheckModule {
     const locale = this.locale();
     const name = band ?? new IndustryModule(engine, locale).bandName();
     let minutes = engine.pick([15, 16, 17]) * 60;
-    const lines = gigWords[locale.code === "da" ? "da" : "en"].soundcheck.map(({ source, notes }, index) => {
+    const lines = gigWords[locale.code as LocaleCode].soundcheck.map(({ source, notes }, index) => {
       minutes += engine.int(4, 9);
       const time = `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
       return { time, channel: index + 1, source, note: engine.pick(notes) };

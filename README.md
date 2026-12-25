@@ -125,7 +125,7 @@ Addresses were checked against public listings; closed venues carry `closed: tru
 
 ## Locales
 
-`en` and `da` — switch with `createRockstarFaker({ locale: 'da' })` or `faker.setLocale('da')`.
+`en`, `da` and `sv` — switch with `createRockstarFaker({ locale: 'da' })` or `faker.setLocale('da')`.
 
 ## Seeded output
 

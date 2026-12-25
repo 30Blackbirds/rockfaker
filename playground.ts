@@ -3,7 +3,7 @@ import * as readline from "node:readline";
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
-let locale: "en" | "da" = "en";
+let locale: "en" | "da" | "sv" = "en";
 let seed: number | undefined;
 let faker = createRockstarFaker({ locale, seed });
 
@@ -22,6 +22,7 @@ const commands: Record<string, () => void> = {
   bio:       () => console.log(`  → ${faker.band.bio()}`),
   setlist:   () => faker.band.setlist(6).forEach((s, i) => console.log(`  ${i + 1}. ${s}`)),
   da:        () => { locale = "da"; rebuild(); console.log("  → Skiftet til dansk"); },
+  sv:        () => { locale = "sv"; rebuild(); console.log("  → Bytte till svenska"); },
   en:        () => { locale = "en"; rebuild(); console.log("  → Switched to English"); },
   "10":      () => { for (let i = 0; i < 10; i++) console.log(`  ${faker.person.fullName()}`); },
   card:      () => {
@@ -59,7 +60,7 @@ console.log(`
   ║  setlist – generate setlist     ║
   ║  card   – rockstar card         ║
   ║  10     – 10 random names       ║
-  ║  da/en  – switch locale         ║
+  ║  da/en/sv – switch locale       ║
   ║  q      – quit                  ║
   ╚══════════════════════════════════╝
 `);

@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { FERRIES, gigWords, ROUTES, type CrewRole, type Leg, type RouteCity } from "../locales/gig.js";
 import { inventTitle } from "./catalog.js";
 import { currencyOf, inventVenue, type Currency } from "./gig.js";
@@ -141,7 +141,7 @@ export class TourModule {
     const engine = this.engine;
     const locale = this.locale();
     const person = new PersonModule(engine, locale);
-    const roles = gigWords[locale.code === "da" ? "da" : "en"].crew;
+    const roles = gigWords[locale.code as LocaleCode].crew;
     const names = engine.unique(() => person.fullName(), { count: 5, maxAttempts: 500 });
     return (Object.keys(roles) as CrewRole[]).map((key, index) => ({ role: roles[key], name: names[index]! }));
   }

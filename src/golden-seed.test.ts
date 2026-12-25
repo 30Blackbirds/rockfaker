@@ -10,7 +10,7 @@ import { createRockstarFaker } from "./index.js";
  */
 
 const SEEDS = [1, 42, 1337, 31337] as const;
-const LOCALES = ["da", "en"] as const;
+const LOCALES = ["da", "en", "sv"] as const;
 const CALLS_PER_METHOD = 5;
 
 type Faker = ReturnType<typeof createRockstarFaker>;

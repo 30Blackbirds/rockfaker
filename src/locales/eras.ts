@@ -24,3 +24,23 @@ export const genreEras: Record<string, readonly [from: number, to: number]> = {
   "smørrebrød soul": [1980, 1995],
   "viking metal": [1988, 2010],
 };
+
+/**
+ * Eras for the Swedish locale's genres. Kept apart so that `time.eraOf()` without a genre still
+ * draws from the list above and seeded output does not move.
+ */
+export const swedishEras: Record<string, readonly [from: number, to: number]> = {
+  "dansbandsrock": [1970, 2000],
+  "malmö electronica": [1998, 2015],
+  "melodisk death metal": [1993, 2010],
+  "skandipop": [1995, 2015],
+  "sleaze metal": [2004, 2016],
+  "stockholm death metal": [1989, 1997],
+  "svensk indie": [1995, 2012],
+  "svensk progg": [1968, 1980],
+  "trallpunk": [1990, 2005],
+  "visrock": [1964, 1985],
+};
+
+/** Every known era, for looking a genre up by name. */
+export const allEras = { ...genreEras, ...swedishEras };

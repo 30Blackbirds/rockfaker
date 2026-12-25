@@ -1,3 +1,4 @@
+import type { LocaleCode } from "../core/types.js";
 /** Rehearsal-room and sound-engineer words. Makers and model names are invented. */
 
 export type PedalSlot = "tuner" | "wah" | "compressor" | "drive" | "modulation" | "delay" | "reverb";
@@ -50,7 +51,7 @@ export interface GearWords {
   faults: { item: string; issues: string[] }[];
 }
 
-export const gearWords: Record<"da" | "en", GearWords> = {
+export const gearWords: Record<LocaleCode, GearWords> = {
   en: {
     guitarTypes: ["single-coil solidbody", "humbucker solidbody", "semi-hollow", "offset with P-90s"],
     bassTypes: ["4-string precision-style", "4-string jazz-style", "5-string active", "short-scale"],
@@ -115,6 +116,39 @@ export const gearWords: Record<"da" | "en", GearWords> = {
       { item: "PA-mixer", issues: ["knas i indgang 3", "kanal 5 er stum", "fantomstrømmen kan ikke slukkes"] },
       { item: "trommesæt", issues: ["flækket crashbækken", "stortrommepedalen piber i 7/8", "flænge i lilletrommeskindet"] },
       { item: "sangmikrofon", issues: ["hyler ved 2 kHz", "falder ud i omkvædet"] },
+    ],
+  },
+  sv: {
+    guitarTypes: ["solid med single coils", "solid med humbuckers", "halvakustisk", "offset med P-90"],
+    bassTypes: ["4-strängad precision-stil", "4-strängad jazz-stil", "5-strängad aktiv", "kortskala"],
+    guitarAmpTypes: ["rörcombo", "rörstack med halvlåda", "transistorcombo", "modellerande combo"],
+    bassAmpTypes: ["bascombo", "basstack med 4x10", "bastopp med 1x15"],
+    synthTypes: ["analog monosynt", "polyfonisk synt", "digital arbetsstation", "modulärrigg"],
+    drumShells: ["lönn", "björk", "mahogny", "akryl"],
+    riderItems: [
+      "8 svarta handdukar utan logga",
+      "24 flaskor stilla vatten",
+      "2 set gitarrsträngar, 10-46",
+      "1 set bassträngar, 45-105",
+      "Ett par trumstockar fler än trummisen tror",
+      "Gaffatejp, svart, två rullar",
+      "Varmt kaffe före soundcheck",
+    ],
+    riderJokes: [
+      "Mer koskälla, en (1) enhet",
+      "Inga bruna M&M's i logen",
+      "En stol som aldrig har hört Wonderwall",
+      "En telekabel som faktiskt fungerar",
+      "Volymrattar som går till elva",
+    ],
+    riderNote: "Påhittad rider. Ingen trummis har blivit lovad något.",
+    extras: ["2 bomstativ", "4 telekablar", "Notställ med förra veckans låtlista", "Låda med öronproppar"],
+    faults: [
+      { item: "elbas", issues: ["rasslar på 4:e strängen", "glappt jack", "död H-sträng"] },
+      { item: "gitarrförstärkare", issues: ["sprakar när reverbet dras upp", "luktar varm Spinal Tap", "går bara till tio"] },
+      { item: "PA-mixer", issues: ["knaster på ingång 3", "kanal 5 är stum", "fantommatningen går inte att stänga av"] },
+      { item: "trumset", issues: ["sprucken crashcymbal", "baskaggepedalen gnisslar i 7/8", "revan i virvelskinnet"] },
+      { item: "sångmikrofon", issues: ["rundgång vid 2 kHz", "försvinner i refrängen"] },
     ],
   },
 };

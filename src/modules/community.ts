@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { fanWords, type ChatRoomKind } from "../locales/fans.js";
 import { inventHandle } from "./handle.js";
 
@@ -42,7 +42,7 @@ export class CommunityModule {
   thread(): ForumThread {
     const engine = this.engine;
     const locale = this.locale();
-    const { category, titles } = engine.pick(fanWords[locale.code === "da" ? "da" : "en"].threads);
+    const { category, titles } = engine.pick(fanWords[locale.code as LocaleCode].threads);
     return {
       title: engine.pick(titles),
       category,
@@ -62,7 +62,7 @@ export class CommunityModule {
     return {
       room: kind,
       author: inventHandle(engine, locale),
-      text: engine.pick(fanWords[locale.code === "da" ? "da" : "en"].chat[kind]),
+      text: engine.pick(fanWords[locale.code as LocaleCode].chat[kind]),
       minutesAgo: engine.int(1, 1440),
     };
   }

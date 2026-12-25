@@ -1,8 +1,8 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { catalogWords, type CatalogWords, type TitleFamily } from "../locales/catalog.js";
-import { genreEras } from "../locales/eras.js";
+import { allEras } from "../locales/eras.js";
 import { moreStudios } from "../locales/music-world.js";
 import { IndustryModule } from "./industry.js";
 import { PersonModule } from "./person.js";
@@ -85,12 +85,12 @@ function familyOf(genre: string): TitleFamily {
 
 /** An invented title built from the genre's kind of words, drawn from the given engine. */
 export function inventTitle(engine: Engine, locale: RockstarLocale, genre: string): string {
-  const { first, second } = catalogWords[locale.code === "da" ? "da" : "en"].titles[familyOf(genre)];
+  const { first, second } = catalogWords[locale.code as LocaleCode].titles[familyOf(genre)];
   return `${engine.pick(first)} ${engine.pick(second)}`;
 }
 
 function pickReleaseDate(engine: Engine, refDate: Date, genre: string, year?: number): MusicDate {
-  const era = genreEras[genre.toLowerCase()];
+  const era = allEras[genre.toLowerCase()];
   const from = year ?? era?.[0] ?? 1965;
   const to = year ?? era?.[1] ?? refDate.getUTCFullYear();
   const last = Math.min(Date.UTC(to, 11, 31), refDate.getTime());
@@ -119,7 +119,7 @@ export class CatalogModule {
   }
 
   private get words(): CatalogWords {
-    return catalogWords[this.locale().code === "da" ? "da" : "en"];
+    return catalogWords[this.locale().code as LocaleCode];
   }
 
   /** An invented title built from the genre's kind of words. */
@@ -188,7 +188,7 @@ export class CatalogModule {
     const count = options.albums ?? 4;
     const gaps = Array.from({ length: count }, (_, i) => (i === 0 ? 0 : engine.int(1, 3)));
     const span = gaps.reduce((sum, gap) => sum + gap, 0);
-    const era = genreEras[genre.toLowerCase()];
+    const era = allEras[genre.toLowerCase()];
     const latestStart = this.refDate.getUTCFullYear() - 1 - span;
     let year = Math.min(era ? era[0] + engine.int(0, 2) : latestStart, latestStart);
     const [indie, major, lateIndie] = engine.unique(() => industry.labelName(), { count: 3 });

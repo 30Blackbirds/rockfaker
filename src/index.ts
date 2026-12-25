@@ -1,6 +1,6 @@
 import { HIDDEN_METHODS } from "./core/hidden-methods.js";
 import { Engine } from "./core/engine.js";
-import type { RockstarLocale } from "./core/types.js";
+import type { LocaleCode, RockstarLocale } from "./core/types.js";
 import { PersonModule } from "./modules/person.js";
 import { BandModule } from "./modules/band.js";
 import { EducationModule } from "./modules/education.js";
@@ -19,8 +19,10 @@ import { FansModule } from "./modules/fans.js";
 import { CommunityModule } from "./modules/community.js";
 import en from "./locales/en/index.js";
 import da from "./locales/da/index.js";
+import sv from "./locales/sv/index.js";
 
 export type {
+  LocaleCode,
   RockstarLocale,
   Weighted,
   DataSource,
@@ -132,8 +134,7 @@ export const MODULE_NAMES = ["person", "band", "education", "industry", "places"
 export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
 export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
 
-const locales = { en, da } as const;
-type LocaleCode = keyof typeof locales;
+const locales: Record<LocaleCode, RockstarLocale> = { en, da, sv };
 
 export interface RockstarFakerOptions {
   locale?: LocaleCode;

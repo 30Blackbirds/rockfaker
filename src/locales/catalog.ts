@@ -1,3 +1,4 @@
+import type { LocaleCode } from "../core/types.js";
 /**
  * Vocabulary for invented releases. Titles are built from these words, so no real album or
  * song is reproduced. Magazines are fictional.
@@ -12,7 +13,7 @@ export interface CatalogWords {
   blurbs: string[];
 }
 
-export const catalogWords: Record<"da" | "en", CatalogWords> = {
+export const catalogWords: Record<LocaleCode, CatalogWords> = {
   en: {
     titles: {
       metal: {
@@ -73,6 +74,37 @@ export const catalogWords: Record<"da" | "en", CatalogWords> = {
       "{album} lyder som en lydprøve, der ved et uheld blev et mesterværk.",
       "Spil {album} højt, og undskyld bagefter til naboerne på vegne af {artist}.",
       "På {album} lader {artist} endelig trommeslageren tale ud.",
+    ],
+  },
+  sv: {
+    titles: {
+      metal: {
+        first: ["Svart", "Järn", "Svavel", "Grav", "Varg", "Ragnarök"],
+        second: ["Galge", "Städ", "Domedag", "Yxa", "Mässa", "Lie"],
+      },
+      punk: {
+        first: ["Rutten", "Högljudd", "Billig", "Ingen", "Källar", "Spott"],
+        second: ["Ungar", "Kravall", "Trappuppgång", "Framtid", "Fanzine", "Rundgång"],
+      },
+      jazz: {
+        first: ["Blå", "Sen", "Lydisk", "Hamn", "Södra", "Modal"],
+        second: ["Serenad", "Växling", "Kvart", "Nocturne", "Vändning", "Set"],
+      },
+      nocturne: {
+        first: ["Glas", "Grå", "Ihålig", "Betong", "Neon", "Tyst"],
+        second: ["Avstånd", "Timmar", "Stillhet", "Rum", "Signaler", "Regn"],
+      },
+      rock: {
+        first: ["Elektrisk", "Midnatts", "Åsk", "Dammig", "Sammets", "Rastlös"],
+        second: ["Motorväg", "Väckelse", "Jukebox", "Backline", "Extranummer", "Förstärkare"],
+      },
+    },
+    magazines: ["Rundgång Weekly", "Riffbladet", "Koskällan", "Replokalens Vänner"],
+    blurbs: [
+      "{artist} vrider alla rattar till elva på {album}.",
+      "{album} låter som en soundcheck som råkade bli ett mästerverk.",
+      "Spela {album} högt och be sedan grannarna om ursäkt på {artist}s vägnar.",
+      "På {album} låter {artist} äntligen trummisen prata till punkt.",
     ],
   },
 };
