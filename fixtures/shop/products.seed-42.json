@@ -1,0 +1,182 @@
+[
+  {
+    "sku": "vox-ac30-8726",
+    "brand": "Vox",
+    "name": "Vox AC30",
+    "category": "amp",
+    "categoryLabel": "Amplifier",
+    "description": "Vox AC30 is the amplifier for people who turn it up to eleven.",
+    "price": 907,
+    "listPrice": 1067,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 68
+    },
+    "rating": 2.5,
+    "reviewCount": 626,
+    "deliveryDays": 4
+  },
+  {
+    "sku": "yamaha-dbr12-4348",
+    "brand": "Yamaha",
+    "name": "Yamaha DBR12",
+    "category": "pa",
+    "categoryLabel": "PA speaker",
+    "description": "Yamaha DBR12, a pa speaker built for the second encore.",
+    "price": 416,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "few_left",
+      "quantity": 3
+    },
+    "rating": 4.5,
+    "reviewCount": 888,
+    "deliveryDays": 4
+  },
+  {
+    "sku": "boss-rv-6-0118",
+    "brand": "Boss",
+    "name": "Boss RV-6",
+    "category": "pedal",
+    "categoryLabel": "Effects pedal",
+    "description": "Boss RV-6 is the effects pedal for people who turn it up to eleven.",
+    "price": 141,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 13
+    },
+    "rating": 3.5,
+    "reviewCount": 185,
+    "deliveryDays": 3
+  },
+  {
+    "sku": "fender-65-twin-reverb-9471",
+    "brand": "Fender",
+    "name": "Fender '65 Twin Reverb",
+    "category": "amp",
+    "categoryLabel": "Amplifier",
+    "description": "Fender '65 Twin Reverb is the amplifier for people who turn it up to eleven.",
+    "price": 1459,
+    "listPrice": 1717,
+    "currency": "EUR",
+    "stock": {
+      "status": "few_left",
+      "quantity": 2
+    },
+    "rating": 2.5,
+    "reviewCount": 542,
+    "deliveryDays": 4
+  },
+  {
+    "sku": "pearl-masters-maple-9516",
+    "brand": "Pearl",
+    "name": "Pearl Masters Maple",
+    "category": "drums",
+    "categoryLabel": "Drum kit",
+    "description": "Pearl Masters Maple, a drum kit built for the second encore.",
+    "price": 2055,
+    "listPrice": 2418,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 15
+    },
+    "rating": 4,
+    "reviewCount": 565,
+    "deliveryDays": 2
+  },
+  {
+    "sku": "vic-firth-american-class-5941",
+    "brand": "Vic Firth",
+    "name": "Vic Firth American Classic 5A",
+    "category": "accessory",
+    "categoryLabel": "Accessory",
+    "description": "Vic Firth American Classic 5A: a accessory that survives the van, the load-in and the drummer.",
+    "price": 13,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 66
+    },
+    "rating": 5,
+    "reviewCount": 108,
+    "deliveryDays": 3
+  },
+  {
+    "sku": "ibanez-rg550-3338",
+    "brand": "Ibanez",
+    "name": "Ibanez RG550",
+    "category": "guitar",
+    "categoryLabel": "Electric guitar",
+    "description": "Ibanez RG550, a electric guitar built for the second encore.",
+    "price": 1177,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 61
+    },
+    "rating": 4.5,
+    "reviewCount": 444,
+    "deliveryDays": 1
+  },
+  {
+    "sku": "vic-firth-american-class-5581",
+    "brand": "Vic Firth",
+    "name": "Vic Firth American Classic 5A",
+    "category": "accessory",
+    "categoryLabel": "Accessory",
+    "description": "A accessory with more sustain than a prog solo. Meet Vic Firth American Classic 5A.",
+    "price": 12,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 29
+    },
+    "rating": 2.5,
+    "reviewCount": 445,
+    "deliveryDays": 3
+  },
+  {
+    "sku": "mxr-dyna-comp-8618",
+    "brand": "MXR",
+    "name": "MXR Dyna Comp",
+    "category": "pedal",
+    "categoryLabel": "Effects pedal",
+    "description": "MXR Dyna Comp: a effects pedal that survives the van, the load-in and the drummer.",
+    "price": 92,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 39
+    },
+    "rating": 3,
+    "reviewCount": 15,
+    "deliveryDays": 3
+  },
+  {
+    "sku": "d-addario-exl110-4603",
+    "brand": "D'Addario",
+    "name": "D'Addario EXL110",
+    "category": "accessory",
+    "categoryLabel": "Accessory",
+    "description": "D'Addario EXL110 is the accessory for people who turn it up to eleven.",
+    "price": 7,
+    "listPrice": null,
+    "currency": "EUR",
+    "stock": {
+      "status": "in_stock",
+      "quantity": 12
+    },
+    "rating": 3.5,
+    "reviewCount": 86,
+    "deliveryDays": 2
+  }
+]

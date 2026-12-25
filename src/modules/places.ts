@@ -31,7 +31,7 @@ export interface PlaceFixture {
   area: string;
   city: string;
   country: string;
-  /** Same as `rooms.length`; Backtone's Place carries it as room_count. */
+  /** Same as `rooms.length`; handy as a room_count column. */
   roomCount: number;
   /** Set when the name is a real, famous place; `knownFor` says why. */
   famous?: { knownFor: string };
@@ -82,7 +82,7 @@ const STUDIO_ROOMS: RoomKind[] = ["live_room", "vocal_booth", "mixing_suite", "d
 const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /**
- * Places for Backtone: studio houses, rehearsal-room associations and bands that share a room,
+ * Places: studio houses, rehearsal-room associations and bands that share a room,
  * with rooms, tenant bands and the people who hold roles there. Famous real names come from a
  * shared list; invented names are built from the locale's music words.
  */
@@ -316,7 +316,7 @@ export class PlacesModule {
   }
 
   /**
-   * Demo set for Backtone: a famous studio house, an invented studio house, a rehearsal-room
+   * Demo set: a famous studio house, an invented studio house, a rehearsal-room
    * association and a band. Ids are `place-1` … and slugs are unique.
    */
   demoBundle(options: { places?: { kind: PlaceKind; famous?: boolean }[] } = {}): { places: PlaceBundle[] } {

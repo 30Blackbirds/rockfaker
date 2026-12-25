@@ -81,7 +81,7 @@ const NOTICE_DAYS = 91;
 const LEASE_STATES: readonly LeaseState[] = ["active", "notice", "starting"];
 
 /**
- * The daily life of a Backtone place: shared rooms, leases of studios, messages in the kitchen,
+ * The daily life of a place: shared rooms, leases of studios, messages in the kitchen,
  * official notices, versioned house rules and the contact details. It builds on a place bundle,
  * so every id it uses (rooms, people, bands) is one the place fixture already has.
  */

@@ -6,7 +6,7 @@ import { createRockstarFaker } from "./index.js";
  * Golden-seed guard: the output of every public method for a fixed seed must not drift.
  * A failing hash names the module.method whose draw order or data changed. If the change is
  * intentional (new data, new draw order), update the snapshot and treat it as a breaking
- * change for consumers that pin seed output (Etude, Backtone, Mockoon fixtures).
+ * change for consumers that pin seed output (tests, demos, Mockoon fixtures).
  */
 
 const SEEDS = [1, 42, 1337, 31337] as const;

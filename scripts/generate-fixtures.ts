@@ -15,10 +15,8 @@ const FIXTURES = join(ROOT, "fixtures");
 const DEFAULT_SEED = 42;
 const COURSE_COUNT = 10;
 
-const EXPLAINERS_TENANT_ID = "00000000-0000-4000-8000-000000000001";
-const EXPLAINERS_BRAND_KEY = "pk_live_explainers";
-const MOCK_PORT = 4010;
-const BACKTONE_LOCALES = ["da", "en"] as const;
+const LIST_COUNT = 10;
+const PLACE_LOCALES = ["da", "en"] as const;
 
 function writeJson(relativePath: string, value: unknown): void {
   const absolutePath = join(FIXTURES, relativePath);
@@ -30,47 +28,6 @@ function generate(seed: number) {
   const faker = createRockstarFaker({ locale: "da", seed });
   const courses = faker.education.courses(COURSE_COUNT);
 
-  const tokens = {
-    colors: {
-      primary: "#0059b3",
-      primary_light: "#3381cc",
-      primary_dark: "#003a7a",
-      on_primary: "#ffffff",
-      background: "#ffffff",
-      text: "#212529",
-    },
-    fonts: {
-      display: "IBM Plex Sans",
-      body: "IBM Plex Sans",
-    },
-    assets: {
-      logo_url: "https://cdn.example.com/tenants/explainers/logo-light.svg",
-      logo_dark_url: "https://cdn.example.com/tenants/explainers/logo-dark.svg",
-      favicon_url: "https://cdn.example.com/tenants/explainers/favicon.ico",
-      og_image_url: "https://cdn.example.com/tenants/explainers/og.png",
-    },
-    version: 1,
-    published_at: "2026-06-01T12:00:00.000Z",
-  };
-
-  const tenantBootstrap = {
-    tenant: {
-      id: EXPLAINERS_TENANT_ID,
-      slug: "explainers",
-      status: "active",
-      primaryDomain: "explainers.dk",
-      orgId: EXPLAINERS_TENANT_ID,
-      brandTokensRef: EXPLAINERS_BRAND_KEY,
-    },
-    brandTokensUrl: `http://localhost:${MOCK_PORT}/k/${EXPLAINERS_BRAND_KEY}/tokens.json`,
-    courses,
-    _meta: {
-      seed,
-      locale: "da",
-      generator: "rockfaker/scripts/generate-fixtures.ts",
-    },
-  };
-
   writeJson("manifest.json", {
     seed,
     locale: "da",
@@ -78,9 +35,7 @@ function generate(seed: number) {
     generator: "scripts/generate-fixtures.ts",
   });
 
-  writeJson("etude/tokens.explainers.json", tokens);
-  writeJson("etude/courses.seed-42.json", courses);
-  writeJson("etude/tenant-bootstrap.json", tenantBootstrap);
+  writeJson(`education/courses.seed-${seed}.json`, courses);
 
   // Separate faker instance so the existing fixtures above stay byte-identical.
   const demoFaker = createRockstarFaker({ locale: "da", seed });
@@ -89,20 +44,23 @@ function generate(seed: number) {
     ...demoFaker.education.demoBundle(),
   });
 
-  writeBacktone(seed);
+  writePlaces(seed);
 
-  return { courses, tokens, tenantBootstrap };
+  // English lists for the HTTP mock; one faker per file keeps them independent.
+  const gigs = createRockstarFaker({ locale: "en", seed }).gig;
+  writeJson(`gigs/gigs.seed-${seed}.json`, Array.from({ length: LIST_COUNT }, () => gigs.show()));
+  writeJson(`shop/products.seed-${seed}.json`, createRockstarFaker({ locale: "en", seed }).shop.products(LIST_COUNT));
 }
 
 /**
- * Backtone places (studio houses, rehearsal-room associations, bands) per locale, plus the list
- * of real famous places. The Go backend reads these files; it cannot import TypeScript.
+ * Places (studio houses, rehearsal-room associations, bands) per locale, plus the list of real
+ * famous places, as JSON for backends that cannot import TypeScript.
  */
-function writeBacktone(seed: number): void {
-  for (const locale of BACKTONE_LOCALES) {
+function writePlaces(seed: number): void {
+  for (const locale of PLACE_LOCALES) {
     // One faker per file so each file depends only on its own seed and locale.
     const { places } = createRockstarFaker({ locale, seed });
-    writeJson(`backtone/places.${locale}.seed-${seed}.json`, {
+    writeJson(`places/places.${locale}.seed-${seed}.json`, {
       _meta: { seed, locale, generator: "rockfaker/scripts/generate-fixtures.ts" },
       labels: {
         kinds: Object.fromEntries(PLACE_KINDS.map((kind) => [kind, places.kindLabel(kind)])),
@@ -110,31 +68,31 @@ function writeBacktone(seed: number): void {
           PLACE_KINDS.map((kind) => [kind, Object.fromEntries(PLACE_ROLES.map((role) => [role, places.roleLabel(role, kind)]))]),
         ),
       },
-      actors: backtoneActors(locale, seed),
+      actors: placeActors(locale, seed),
       ...places.demoBundle(),
     });
     // Built on the same demo places, so ids match; its own faker keeps the places file unchanged.
     const { intranet } = createRockstarFaker({ locale, seed });
-    writeJson(`backtone/intranet.${locale}.seed-${seed}.json`, {
+    writeJson(`places/intranet.${locale}.seed-${seed}.json`, {
       _meta: { seed, locale, generator: "rockfaker/scripts/generate-fixtures.ts", dayOffsets: "relative to the test's today" },
       ...intranet.demoBundle(createRockstarFaker({ locale, seed }).places.demoBundle().places),
     });
   }
-  writeJson("backtone/famous-places.json", createRockstarFaker({ seed }).places.famous());
+  writeJson("places/famous-places.json", createRockstarFaker({ seed }).places.famous());
 }
 
 /**
- * Fixed sign-in identities for Backtone tests: ids end in b1..b4 and never change; names come
+ * Fixed sign-in identities for tests: ids end in b1..b4 and never change; names come
  * from the seeded list of world-famous musicians. owner and tenant hold those roles at place-1.
  */
-function backtoneActors(locale: (typeof BACKTONE_LOCALES)[number], seed: number) {
+function placeActors(locale: (typeof PLACE_LOCALES)[number], seed: number) {
   const roles = ["owner", "tenant", "outsider", "team"] as const;
   const names = createRockstarFaker({ locale, seed }).engine.shuffle(worldNames);
   return roles.map((role, index) => ({
     id: `00000000-0000-4000-8000-0000000000b${index + 1}`,
     role,
     name: names[index],
-    email: `${slugify(names[index]).replace(/-/g, ".")}@backtone.example.test`,
+    email: `${slugify(names[index]).replace(/-/g, ".")}@places.example.test`,
     ...(role === "owner" || role === "tenant" ? { placeId: "place-1" } : {}),
   }));
 }
@@ -142,11 +100,13 @@ function backtoneActors(locale: (typeof BACKTONE_LOCALES)[number], seed: number)
 function checkMode(): boolean {
   const paths = [
     join(FIXTURES, "manifest.json"),
-    join(FIXTURES, "etude/courses.seed-42.json"),
+    join(FIXTURES, `education/courses.seed-${DEFAULT_SEED}.json`),
     join(FIXTURES, `education/demo.seed-${DEFAULT_SEED}.json`),
-    ...BACKTONE_LOCALES.map((locale) => join(FIXTURES, `backtone/places.${locale}.seed-${DEFAULT_SEED}.json`)),
-    ...BACKTONE_LOCALES.map((locale) => join(FIXTURES, `backtone/intranet.${locale}.seed-${DEFAULT_SEED}.json`)),
-    join(FIXTURES, "backtone/famous-places.json"),
+    ...PLACE_LOCALES.map((locale) => join(FIXTURES, `places/places.${locale}.seed-${DEFAULT_SEED}.json`)),
+    ...PLACE_LOCALES.map((locale) => join(FIXTURES, `places/intranet.${locale}.seed-${DEFAULT_SEED}.json`)),
+    join(FIXTURES, "places/famous-places.json"),
+    join(FIXTURES, `gigs/gigs.seed-${DEFAULT_SEED}.json`),
+    join(FIXTURES, `shop/products.seed-${DEFAULT_SEED}.json`),
   ];
   const expected = paths.map((path) => readFileSync(path, "utf8"));
   generate(DEFAULT_SEED);

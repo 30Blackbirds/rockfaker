@@ -1,0 +1,207 @@
+{
+  "uuid": "7b0e5a52-6f0a-4a0e-9d55-2c6a3f1b4a10",
+  "lastMigration": 32,
+  "name": "rockfaker demo API",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 4010,
+  "hostname": "0.0.0.0",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000001",
+      "type": "http",
+      "documentation": "Demo courses",
+      "method": "get",
+      "endpoint": "courses",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000001",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Demo courses",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/education/courses.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000002",
+      "type": "http",
+      "documentation": "Studios, rehearsal rooms and bands",
+      "method": "get",
+      "endpoint": "places",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000002",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Studios, rehearsal rooms and bands",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/places/places.en.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000003",
+      "type": "http",
+      "documentation": "Shows",
+      "method": "get",
+      "endpoint": "gigs",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000003",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Shows",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/gigs/gigs.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    },
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000004",
+      "type": "http",
+      "documentation": "Music shop products",
+      "method": "get",
+      "endpoint": "products",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000004",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Music shop products",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/shop/products.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000001"
+    },
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000002"
+    },
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000003"
+    },
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000004"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type,Authorization"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

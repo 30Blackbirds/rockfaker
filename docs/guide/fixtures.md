@@ -6,15 +6,15 @@ The repository has committed JSON under `fixtures/`, generated from seed 42, and
 ## Import a fixture
 
 ```ts
-import courses from "rockfaker/fixtures/etude/courses.seed-42.json";
+import courses from "rockfaker/fixtures/education/courses.seed-42.json";
 ```
 
 | Folder | Contents |
 | --- | --- |
-| `fixtures/education/` | Organisations, members, courses, lessons, quizzes, attempts |
-| `fixtures/backtone/` | Places, rooms, people, leases, messages and notices |
-| `fixtures/etude/` | Demo courses, tenant bootstrap, tokens |
-| `fixtures/auth/` | A stub key set |
+| `fixtures/education/` | Courses, and organisations with members, lessons, quizzes, attempts |
+| `fixtures/places/` | Places, rooms, people, leases, messages and notices |
+| `fixtures/gigs/` | Shows |
+| `fixtures/shop/` | Music shop products |
 
 ## Serve them over HTTP
 

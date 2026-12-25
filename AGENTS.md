@@ -9,9 +9,10 @@ test-data repo: seeded faker library, committed JSON fixtures, and Mockoon HTTP 
 | --- | --- | --- |
 | Library | `src/` | Zero-dep runtime faker — import in tests and generators |
 | Fixtures | `fixtures/` | Committed JSON — single source for Mockoon + direct imports |
-| HTTP mocks | `mockoon/` | Mockoon environments serving `fixtures/` (auth, Studio CDN, Etude, etc.) |
+| HTTP mocks | `mockoon/` | Mockoon demo API serving `fixtures/` |
 
-Consumers: **Etude**, **expo-starter**, local Tilt stacks, CI integration tests.
+This is a public repository: keep product, customer and company-internal names out of code, data
+and docs.
 
 ## Non-negotiable: musical references in all data
 
@@ -32,12 +33,12 @@ Musical reference means at least one of:
 - New **modules** under `src/modules/`
 - **Fixture generators** in `scripts/generate-fixtures.ts`
 - **Mockoon inline bodies** (notification ids, error messages, stub labels)
-- **Education / Etude demo data** — academic labels are fine only if they also include a
+- **Education demo data** — academic labels are fine only if they also include a
   musical nod (song quote, album pun, artist name in instructor field, etc.)
 
 ### Does not apply to
 
-- Pure infrastructure keys (`tenant_id`, `pk_live_*`, JWKS stub `kid`, HTTP status codes)
+- Pure infrastructure keys (`tenant_id`, HTTP status codes)
 - Structural JSON shape fields (`id`, `slug`, `version`, ISO timestamps)
 
 When adding non-music domain modules (e.g. finance, CRM), **still** embed musical flavor
@@ -51,8 +52,8 @@ bun test
 bun run build
 bun run fixtures:gen      # regenerate fixtures/ from seed 42
 bun run fixtures:check    # CI — fail if fixtures drift
-bun run mock:etude        # Mockoon on http://localhost:4010
-bun run mock:up           # fixtures:gen + mock:etude
+bun run mock              # Mockoon on http://localhost:4010
+bun run mock:up           # fixtures:gen + mock
 bun run mock:stop
 bun run playground        # interactive REPL
 ```
@@ -79,10 +80,9 @@ bun run playground        # interactive REPL
 
 | File | Port | Scope |
 | --- | --- | --- |
-| `mockoon/etude.json` | 4010 | Etude deps: Studio tokens, bootstrap, JWKS, notifications, permissions |
+| `mockoon/demo-api.json` | 4010 | `/courses`, `/places`, `/gigs`, `/products` |
 
-Add new environments as `mockoon/<consumer>.json` — do not overload etude.json with
-unrelated product mocks unless shared across dev stacks.
+Keep routes generic and FILE-backed. Product-specific mocks belong in the product's own repository.
 
 ## Before opening a PR
 
@@ -90,10 +90,9 @@ unrelated product mocks unless shared across dev stacks.
 - [ ] `bun test` green
 - [ ] `bun run fixtures:check` green if locales/generator touched
 - [ ] `mockoon/README.md` updated if routes changed
-- [ ] No secrets or real API keys in fixtures (use `pk_live_*` / stub JWKS only)
+- [ ] No secrets or real API keys in fixtures (public repository)
 
 ## Related docs
 
 - Human overview: `README.md`
 - Mock endpoints: `mockoon/README.md`
-- Etude product context: `../docs/product-briefs/etude/` (sibling repo path, private docs)

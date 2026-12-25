@@ -1,0 +1,168 @@
+[
+  {
+    "band": "AC/DC",
+    "venue": "Le Bataclan",
+    "city": "Paris",
+    "country": "France",
+    "date": "2026-04-04",
+    "doors": "19:00",
+    "setTime": "21:00",
+    "curfew": "23:30",
+    "capacity": 1500,
+    "ticketPrice": 20,
+    "currency": "EUR",
+    "support": [
+      "Nine Inch Nails",
+      "Soundgarden"
+    ]
+  },
+  {
+    "band": "Motörhead",
+    "venue": "O2 Institute",
+    "city": "Birmingham",
+    "country": "United Kingdom",
+    "date": "2026-09-10",
+    "doors": "19:00",
+    "setTime": "21:00",
+    "curfew": "23:00",
+    "capacity": 1500,
+    "ticketPrice": 30,
+    "currency": "GBP",
+    "support": [
+      "Blondie",
+      "AC/DC"
+    ]
+  },
+  {
+    "band": "Foo Fighters",
+    "venue": "Vega",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "date": "2026-05-04",
+    "doors": "19:00",
+    "setTime": "21:30",
+    "curfew": "23:00",
+    "capacity": 1500,
+    "ticketPrice": 208,
+    "currency": "DKK",
+    "support": [
+      "The Runaways",
+      "Red Hot Chili Peppers"
+    ]
+  },
+  {
+    "band": "Soundgarden",
+    "venue": "Concorde 2",
+    "city": "Brighton",
+    "country": "United Kingdom",
+    "date": "2026-07-30",
+    "doors": "18:00",
+    "setTime": "21:30",
+    "curfew": "23:00",
+    "capacity": 600,
+    "ticketPrice": 20,
+    "currency": "GBP",
+    "support": [
+      "Motörhead"
+    ]
+  },
+  {
+    "band": "Queen",
+    "venue": "Le Transbordeur",
+    "city": "Lyon",
+    "country": "France",
+    "date": "2026-03-30",
+    "doors": "19:30",
+    "setTime": "21:00",
+    "curfew": "23:00",
+    "capacity": 1800,
+    "ticketPrice": 25,
+    "currency": "EUR",
+    "support": [
+      "Soundgarden"
+    ]
+  },
+  {
+    "band": "Nine Inch Nails",
+    "venue": "Arena Wien",
+    "city": "Vienna",
+    "country": "Austria",
+    "date": "2026-02-18",
+    "doors": "18:00",
+    "setTime": "22:00",
+    "curfew": "23:00",
+    "capacity": 1000,
+    "ticketPrice": 29,
+    "currency": "EUR",
+    "support": [
+      "Foo Fighters"
+    ]
+  },
+  {
+    "band": "Nine Inch Nails",
+    "venue": "Newcastle City Hall",
+    "city": "Newcastle",
+    "country": "United Kingdom",
+    "date": "2026-06-23",
+    "doors": "18:00",
+    "setTime": "21:00",
+    "curfew": "23:30",
+    "capacity": 2100,
+    "ticketPrice": 44,
+    "currency": "GBP",
+    "support": [
+      "The Runaways"
+    ]
+  },
+  {
+    "band": "Queen",
+    "venue": "Newcastle City Hall",
+    "city": "Newcastle",
+    "country": "United Kingdom",
+    "date": "2026-02-21",
+    "doors": "19:30",
+    "setTime": "21:00",
+    "curfew": "23:00",
+    "capacity": 2100,
+    "ticketPrice": 45,
+    "currency": "GBP",
+    "support": [
+      "The Rolling Stones",
+      "Rage Against the Machine"
+    ]
+  },
+  {
+    "band": "Guns N' Roses",
+    "venue": "Alcatraz",
+    "city": "Milan",
+    "country": "Italy",
+    "date": "2026-09-30",
+    "doors": "18:00",
+    "setTime": "21:30",
+    "curfew": "23:00",
+    "capacity": 3000,
+    "ticketPrice": 42,
+    "currency": "EUR",
+    "support": [
+      "Blondie",
+      "Soundgarden"
+    ]
+  },
+  {
+    "band": "Blondie",
+    "venue": "Band on the Wall",
+    "city": "Manchester",
+    "country": "United Kingdom",
+    "date": "2026-11-19",
+    "doors": "18:00",
+    "setTime": "21:30",
+    "curfew": "23:00",
+    "capacity": 500,
+    "ticketPrice": 21,
+    "currency": "GBP",
+    "support": [
+      "Black Sabbath",
+      "Soundgarden"
+    ]
+  }
+]

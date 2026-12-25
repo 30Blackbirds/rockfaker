@@ -10,3 +10,16 @@ is different**, so update snapshots and any test that expects a particular value
   that band's songs.
 - `gear.amp({ watts })` returns the real amp closest to that power and reports its wattage.
 - `industry.album()` and `catalog.album()` return real albums with their tracklists.
+
+## Upgrading to 3.0
+
+The library and its methods are unchanged. Fixtures and the mock are now generic:
+
+| 2.x | 3.0 |
+| --- | --- |
+| `fixtures/backtone/` | `fixtures/places/` |
+| `fixtures/etude/courses.seed-42.json` | `fixtures/education/courses.seed-42.json` |
+| Tenant bootstrap, theme tokens and key set fixtures | Removed |
+| `mockoon/etude.json` | `mockoon/demo-api.json` with `/courses`, `/places`, `/gigs`, `/products` |
+
+The test identities in the places fixtures now use `@places.example.test`.
