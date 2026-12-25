@@ -29,6 +29,14 @@ features:
     details: A small MCP server lets an AI assistant generate data with a seed you choose.
 ---
 
+## Install
+
+```bash
+npm install --save-dev rockfaker
+```
+
+Or `bun add -d rockfaker`.
+
 ## One call to hear it
 
 This runs the library in your browser. Change the seed or the language.
