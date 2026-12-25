@@ -18,6 +18,8 @@ import courses from "rockfaker/fixtures/etude/courses.seed-42.json";
 
 ## Serve them over HTTP
 
+Using the npm package? See [Set up Mockoon](/guide/mockoon). From a clone:
+
 ```bash
 bun run mock:up   # regenerate fixtures, then start on http://localhost:4010
 bun run mock:stop

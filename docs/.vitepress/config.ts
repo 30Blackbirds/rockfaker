@@ -33,6 +33,7 @@ export default defineConfig({
           { text: "Seeds and composing", link: "/guide/concepts" },
           { text: "Unique values", link: "/guide/unique" },
           { text: "Fixtures and HTTP mocks", link: "/guide/fixtures" },
+          { text: "Set up Mockoon", link: "/guide/mockoon" },
           { text: "MCP server", link: "/guide/mcp" },
           { text: "Upgrading to 2.0", link: "/guide/upgrading" },
         ],
