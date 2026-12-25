@@ -233,6 +233,19 @@ faker.festival.lineup("Copenhell", { days: 4 }); // headliner to opener per day
 faker.soundcheck.log("Velvet Wolves"); // channel by channel
 ```
 
+## Fans and community
+
+Invented people around the music: no real person, address or account. E-mail is always
+`@example.test`, street names are wordplay and prices are made up.
+
+```ts
+faker.fans.profile(); // handle, first gig, favourite era and taste across six genres
+faker.fans.review({ target: "Velvet Wolves", kind: "gig" }); // fan voice, rated 1 to 6
+faker.fans.merchOrder("Velvet Wolves"); // sizes, colourways, total and a shipping address
+faker.community.thread(); // forum thread with category and replies
+faker.community.message("tour"); // group chat: "tour", "label" or "fans"
+```
+
 ## MCP server
 
 Lets an AI assistant ask for seeded rock data without writing code. Two tools: `list_methods`
