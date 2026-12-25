@@ -1,3 +1,4 @@
+import type { LocaleCode } from "../core/types.js";
 /** Touring words and routes. City names are real; venues and acts built on them are invented. */
 
 export interface RouteCity {
@@ -46,7 +47,7 @@ export interface GigWords {
   soundcheck: { source: string; notes: string[] }[];
 }
 
-export const gigWords: Record<"da" | "en", GigWords> = {
+export const gigWords: Record<LocaleCode, GigWords> = {
   en: {
     crew: {
       tourManager: "Tour manager",
@@ -79,6 +80,23 @@ export const gigWords: Record<"da" | "en", GigWords> = {
       { source: "Guitar", notes: ["skru ned, ja, så meget", "for skarp i toppen, dæmpet ved 6 kHz"] },
       { source: "Sang", notes: ["hyl ved 2 kHz fjernet", "sangeren vil have mere rumklang end en domkirke"] },
       { source: "Monitorer", notes: ["trommeslageren vil kun høre koklokke", "monitor 2 brummer i drop D"] },
+    ],
+  },
+  sv: {
+    crew: {
+      tourManager: "Turnéledare",
+      frontOfHouse: "PA-tekniker",
+      monitors: "Monitortekniker",
+      drumTech: "Trumtekniker",
+      merch: "Merchförsäljare",
+    },
+    soundcheck: [
+      { source: "Baskagge", notes: ["mer klick, mindre Bonham", "bullrar vid 80 Hz, drog ner lite"] },
+      { source: "Virvel", notes: ["skallrar med när basen spelar", "stämd, låter 1987 på ett bra sätt"] },
+      { source: "Bas", notes: ["DI:n är bra, förstärkaren är Lemmy-stark", "botten äter upp rummet"] },
+      { source: "Gitarr", notes: ["skruva ner, ja, så mycket", "vass i toppen, dämpad vid 6 kHz"] },
+      { source: "Sång", notes: ["rundgång vid 2 kHz bortfiltrerad", "sångaren vill ha mer reverb än en domkyrka"] },
+      { source: "Monitorer", notes: ["trummisen vill bara höra koskälla", "monitor 2 brummar i drop D"] },
     ],
   },
 };

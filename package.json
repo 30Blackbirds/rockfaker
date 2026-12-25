@@ -14,6 +14,10 @@
       "types": "./dist/locales/da/index.d.ts",
       "import": "./dist/locales/da/index.js"
     },
+    "./locales/sv": {
+      "types": "./dist/locales/sv/index.d.ts",
+      "import": "./dist/locales/sv/index.js"
+    },
     "./locales/en": {
       "types": "./dist/locales/en/index.d.ts",
       "import": "./dist/locales/en/index.js"
@@ -43,7 +47,10 @@
     "mock:stop": "pkill -f \"mockoon-cli start --data mockoon/etude.json\" || true",
     "mock:smoke": "bash scripts/mock-smoke.sh",
     "mock:up": "bun run fixtures:gen && bun run mock:etude",
-    "prepare": "husky"
+    "prepare": "husky",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "keywords": [
     "faker",
@@ -68,10 +75,13 @@
   },
   "sideEffects": false,
   "devDependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@mockoon/cli": "^9.12.0",
     "@types/bun": "^1.4.5",
     "husky": "^9.1.7",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitepress": "1.6.4"
   },
   "overrides": {
     "@hono/node-server": "^2.1.6",
@@ -87,6 +97,7 @@
     "@faker-js/faker": "^10.5.0",
     "minimatch": "^11.0.10",
     "cross-spawn": "^7.1.1",
-    "semver": "^7.8.6"
+    "semver": "^7.8.6",
+    "vite": "^6.4.6"
   }
 }

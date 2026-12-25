@@ -1,0 +1,56 @@
+# Getting started
+
+rockfaker makes fake data for development and tests. It is **seeded**: the same seed gives the
+same data. It has a theme: rock, metal, blues, jazz and their neighbours.
+
+## Install
+
+rockfaker is not on npm yet, so use it from a clone. You need [Bun](https://bun.sh).
+
+```bash
+git clone https://github.com/30Blackbirds/rockfaker.git
+cd rockfaker
+bun install
+bun run build
+```
+
+Then add it to your project from that folder:
+
+```bash
+bun add ../rockfaker
+```
+
+## First notes
+
+```ts
+import { createRockstarFaker } from "rockfaker";
+
+const faker = createRockstarFaker({ locale: "en", seed: 42 });
+
+faker.person.fullName();
+faker.band.genre();
+faker.catalog.album();
+faker.gig.show({ city: "Copenhagen" });
+```
+
+<Try method="catalog.album" />
+
+## What is in the box
+
+| Module | What you get |
+| --- | --- |
+| [person, band](/reference/people) | Names, stage names, genres, setlists |
+| [industry, catalog](/reference/catalog) | Labels, venues, albums, tracklists, credits |
+| [gear](/reference/gear) | Instruments, pedalboards, riders, fault reports |
+| [shop](/reference/shop) | Products, stock, reviews, orders, returns |
+| [gig, tour, festival, soundcheck](/reference/gigs) | Shows, routed tours, budgets, lineups |
+| [fans, community](/reference/fans) | Profiles, reviews, merch orders, forum threads |
+| [time, handle](/reference/time) | Music-history dates, e-mail, links, handles |
+| [places, intranet](/reference/places) | Studios, rehearsal rooms, leases, notices |
+| [education](/reference/education) | Courses, lessons, quizzes, attempts |
+| [world](/reference/world) | Real musicians, labels, studios, festivals |
+
+## Real or invented
+
+`world` holds **real** public facts: musicians, labels, studios, festivals and addresses. Some
+places modules also offer famous real studios and rehearsal rooms. Everything else is invented.

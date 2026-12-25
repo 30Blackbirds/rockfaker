@@ -1,6 +1,6 @@
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
-import type { RockstarLocale } from "../core/types.js";
+import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { genreEras } from "../locales/eras.js";
 import { fanWords, TASTE_ERAS, type MerchKind, type ReviewKind } from "../locales/fans.js";
 import { ROUTES, type RouteCity } from "../locales/gig.js";
@@ -72,7 +72,7 @@ const WORN: MerchKind[] = ["t-shirt", "hoodie", "longsleeve"];
 const PRICES: Record<MerchKind, number> = { "t-shirt": 25, hoodie: 50, longsleeve: 32, tote: 15, vinyl: 30 };
 const MERCH = Object.keys(PRICES) as MerchKind[];
 
-const words = (locale: RockstarLocale) => fanWords[locale.code === "da" ? "da" : "en"];
+const words = (locale: RockstarLocale) => fanWords[locale.code as LocaleCode];
 
 /** The people in front of the stage. Everyone is invented and drawn from the module's own stream. */
 export class FansModule {

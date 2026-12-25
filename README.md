@@ -8,13 +8,15 @@ Seeded fake data for development and tests. Three layers in one repo:
 | **Fixtures** | `fixtures/` | Committed JSON — import directly or serve via Mockoon |
 | **HTTP mocks** | `mockoon/` | Mockoon environments for auth, Studio CDN, Etude bootstrap, etc. |
 
+Documentation and playground: <https://rockfaker.dev>.
+
 Zero runtime dependencies in the published library. `@mockoon/cli` is dev-only.
 
 ## Install
 
 ```bash
 bun install
-# or: npm install rockfaker
+# not on npm yet: use a clone
 ```
 
 ## Quick start (library)
@@ -125,7 +127,7 @@ Addresses were checked against public listings; closed venues carry `closed: tru
 
 ## Locales
 
-`en` and `da` — switch with `createRockstarFaker({ locale: 'da' })` or `faker.setLocale('da')`.
+`en`, `da` and `sv` — switch with `createRockstarFaker({ locale: 'da' })` or `faker.setLocale('da')`.
 
 ## Seeded output
 
@@ -244,6 +246,19 @@ faker.fans.review({ target: "Velvet Wolves", kind: "gig" }); // fan voice, rated
 faker.fans.merchOrder("Velvet Wolves"); // sizes, colourways, total and a shipping address
 faker.community.thread(); // forum thread with category and replies
 faker.community.message("tour"); // group chat: "tour", "label" or "fans"
+```
+
+## Music shop
+
+An invented store for webshop demos: products, stock, reviews, orders and returns. Makers, models
+and prices are made up. Prices are in DKK for `da`, SEK for `sv` and EUR for `en`.
+
+```ts
+faker.shop.product({ category: "pedal" }); // sku, price, sale price, stock, rating, delivery
+faker.shop.products(12); // unique SKUs
+faker.shop.review();
+faker.shop.order(); // lines, shipping and total that add up
+faker.shop.returnRequest();
 ```
 
 ## MCP server

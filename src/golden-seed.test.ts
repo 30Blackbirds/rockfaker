@@ -10,12 +10,12 @@ import { createRockstarFaker } from "./index.js";
  */
 
 const SEEDS = [1, 42, 1337, 31337] as const;
-const LOCALES = ["da", "en"] as const;
+const LOCALES = ["da", "en", "sv"] as const;
 const CALLS_PER_METHOD = 5;
 
 type Faker = ReturnType<typeof createRockstarFaker>;
-type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle" | "catalog" | "gear" | "gig" | "tour" | "festival" | "soundcheck" | "fans" | "community";
-const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community"];
+type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle" | "catalog" | "gear" | "gig" | "tour" | "festival" | "soundcheck" | "fans" | "community" | "shop";
+const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop"];
 
 /** Arguments for methods that have required parameters. Methods not listed are called with none. */
 const ARGS: Record<string, (i: number) => unknown[]> = {

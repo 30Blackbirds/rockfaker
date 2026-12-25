@@ -23,6 +23,9 @@ export interface IndustryLocale {
   glossary: { term: string; definition: string }[];
 }
 
+/** Built-in locales. Per-module word tables are keyed by this, so a new locale cannot be half done. */
+export type LocaleCode = "da" | "en" | "sv";
+
 /** Locale data shape */
 export interface RockstarLocale {
   code: string;
