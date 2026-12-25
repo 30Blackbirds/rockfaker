@@ -2,13 +2,13 @@ import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import {
-  gearMakers,
   gearModels,
   gearWords,
   PEDAL_ORDER,
   pedalModels,
   type GearWords,
   type PedalSlot,
+  type RealProduct,
 } from "../locales/gear.js";
 import { IndustryModule } from "./industry.js";
 
@@ -19,7 +19,7 @@ export interface Tuning {
 }
 
 export interface GearItem {
-  /** An invented maker. */
+  /** The real maker. */
   brandFamily: string;
   model: string;
   /** A category such as "semi-hollow" or "tube combo". */
@@ -125,8 +125,8 @@ const ROOMS: Record<RoomSize, { pa: number; guitarAmps: number; watts: number; p
 };
 
 /**
- * What stands in a rehearsal room or on a stage. Makers and models are invented, so no record
- * claims to be a real product. Drawn from the module's own stream.
+ * What stands in a rehearsal room or on a stage. Makers and models are real products; years,
+ * faults and riders are made up. Drawn from the module's own stream.
  */
 export class GearModule {
   private stream: () => Engine;
@@ -147,14 +147,19 @@ export class GearModule {
     return gearWords[this.locale().code as LocaleCode];
   }
 
-  private item(models: string[], types: string[], from: number): GearItem {
-    const engine = this.engine;
+  private year(since: number): number {
     const last = this.refDate.getUTCFullYear();
+    return this.engine.int(Math.min(since, last), last);
+  }
+
+  private item(products: RealProduct[], types: string[]): GearItem & { product: RealProduct } {
+    const product = this.engine.pick(products);
     return {
-      brandFamily: engine.pick(gearMakers),
-      model: engine.pick(models),
-      type: engine.pick(types),
-      year: engine.int(Math.min(from, last), last),
+      brandFamily: product.brand,
+      model: product.model,
+      type: types[product.type ?? 0]!,
+      year: this.year(product.since),
+      product,
     };
   }
 
@@ -165,47 +170,44 @@ export class GearModule {
   }
 
   guitar(options: { genre?: string } = {}): GearInstrument {
-    const item = this.item(gearModels.guitar, this.words.guitarTypes, 1958);
+    const { product: _, ...item } = this.item(gearModels.guitar, this.words.guitarTypes);
     return { ...item, tuning: this.tuning(options.genre) };
   }
 
   /** A bass; `tuning` names the tuning of the band's guitars. */
   bass(options: { genre?: string } = {}): GearInstrument {
-    const item = this.item(gearModels.bass, this.words.bassTypes, 1960);
+    const { product: _, ...item } = this.item(gearModels.bass, this.words.bassTypes);
     return { ...item, tuning: this.tuning(options.genre) };
   }
 
   drumKit(options: { pieces?: number } = {}): GearDrumKit {
     const engine = this.engine;
-    const item = this.item(gearModels.drumKit, this.words.drumShells, 1965);
+    const { product: _, ...item } = this.item(gearModels.drumKit, this.words.drumShells);
     const pieces = options.pieces ?? engine.pick([4, 5, 5, 7]);
     return { ...item, pieces, cymbals: pieces - 2 + engine.int(0, 2) };
   }
 
+  /** With `watts`, the real amp closest to that power. */
   amp(options: { for?: "guitar" | "bass"; watts?: number } = {}): GearAmp {
     const bass = options.for === "bass";
-    const item = this.item(
-      bass ? gearModels.bassAmp : gearModels.guitarAmp,
-      bass ? this.words.bassAmpTypes : this.words.guitarAmpTypes,
-      1962,
-    );
-    return { ...item, watts: options.watts ?? this.engine.pick(bass ? [100, 200, 300, 500] : [15, 30, 50, 100]) };
+    let models = bass ? gearModels.bassAmp : gearModels.guitarAmp;
+    if (options.watts !== undefined) {
+      const distance = (p: RealProduct) => Math.abs(p.watts! - options.watts!);
+      const best = Math.min(...models.map(distance));
+      models = models.filter((p) => distance(p) === best);
+    }
+    const { product, ...item } = this.item(models, bass ? this.words.bassAmpTypes : this.words.guitarAmpTypes);
+    return { ...item, watts: product.watts! };
   }
 
   synth(): GearSynth {
-    const item = this.item(gearModels.synth, this.words.synthTypes, 1970);
-    return { ...item, keys: this.engine.pick([25, 37, 49, 61, 76, 88]) };
+    const { product, ...item } = this.item(gearModels.synth, this.words.synthTypes);
+    return { ...item, keys: product.keys! };
   }
 
   pedal(slot: PedalSlot = this.engine.pick(PEDAL_ORDER)): GearPedal {
-    const engine = this.engine;
-    const last = this.refDate.getUTCFullYear();
-    return {
-      slot,
-      brandFamily: engine.pick(gearMakers),
-      model: engine.pick(pedalModels[slot]),
-      year: engine.int(Math.min(1975, last), last),
-    };
+    const product = this.engine.pick(pedalModels[slot]);
+    return { slot, brandFamily: product.brand, model: product.model, year: this.year(product.since) };
   }
 
   /** An ordered chain of 1 to 7 pedals: the tuner first, then a drive, then the rest in signal order. */

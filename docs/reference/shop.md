@@ -1,6 +1,7 @@
 # Music shop
 
-An invented store for webshop demos. Makers, models, prices and customers are made up, e-mail is
+A made-up store selling real products, for webshop demos. Prices are rough, stock, reviews and
+customers are invented, e-mail is
 under `example.test`, and prices are in DKK for `da`, SEK for `sv` and EUR for `en`.
 
 ## Products

@@ -1,6 +1,6 @@
+import { findArtist } from "../core/artists.js";
 import { describe, expect, test } from "bun:test";
 import { ROUTES } from "../locales/gig.js";
-import { artistsByGenre } from "../locales/music-world.js";
 import { createRockstarFaker } from "../index.js";
 
 const faker = (seed = 42, locale: "da" | "en" = "en") => createRockstarFaker({ seed, locale, refDate: "2026-01-01" });
@@ -64,7 +64,7 @@ describe("gig, tour, festival and soundcheck", () => {
     expect(new Set(crew.map((c) => c.name)).size).toBe(5);
   });
 
-  test("lineups are fictional, without repeats, with invented acts for invented festivals", () => {
+  test("lineups are fictional, without repeats, with real acts", () => {
     const { festival } = faker();
     const real = festival.lineup("Copenhell", { days: 8 });
     const artists = real.days.flatMap((d) => d.slots.map((s) => s.artist));
@@ -73,8 +73,7 @@ describe("gig, tour, festival and soundcheck", () => {
     expect(new Set(artists).size).toBe(32);
     const invented = festival.lineup("Ragnarock Meadows");
     expect(invented.invented).toBe(true);
-    const known = new Set(Object.values(artistsByGenre).flat());
-    for (const slot of invented.days.flatMap((d) => d.slots)) expect(known.has(slot.artist)).toBe(false);
+    for (const slot of invented.days.flatMap((d) => d.slots)) expect(findArtist(slot.artist)).toBeDefined();
   });
 
   test("soundcheck times increase", () => {

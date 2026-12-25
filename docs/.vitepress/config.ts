@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import modules from "./api-sidebar.json";
 
 export default defineConfig({
   lang: "en",
@@ -17,21 +18,28 @@ export default defineConfig({
     search: { provider: "local" },
     nav: [
       { text: "Guide", link: "/guide/getting-started" },
+      { text: "API", link: "/api/" },
       { text: "Reference", link: "/reference/people" },
       { text: "Playground", link: "/playground" },
     ],
     sidebar: [
       {
         text: "Guide",
+        collapsed: false,
         items: [
           { text: "Getting started", link: "/guide/getting-started" },
-          { text: "Seeds, locales and composing", link: "/guide/concepts" },
+          { text: "Usage", link: "/guide/usage" },
+          { text: "Localization", link: "/guide/localization" },
+          { text: "Seeds and composing", link: "/guide/concepts" },
+          { text: "Unique values", link: "/guide/unique" },
           { text: "Fixtures and HTTP mocks", link: "/guide/fixtures" },
           { text: "MCP server", link: "/guide/mcp" },
+          { text: "Upgrading to 2.0", link: "/guide/upgrading" },
         ],
       },
       {
-        text: "Reference",
+        text: "Topics",
+        collapsed: false,
         items: [
           { text: "People and bands", link: "/reference/people" },
           { text: "Catalog and industry", link: "/reference/catalog" },
@@ -42,12 +50,34 @@ export default defineConfig({
           { text: "Time and handles", link: "/reference/time" },
           { text: "Places and intranet", link: "/reference/places" },
           { text: "Education", link: "/reference/education" },
-          { text: "World (real names)", link: "/reference/world" },
+          { text: "World", link: "/reference/world" },
         ],
       },
-      { text: "Playground", link: "/playground" },
+      {
+        text: "API",
+        collapsed: false,
+        items: [
+          { text: "Overview", link: "/api/" },
+          { text: "Faker", link: "/api/faker" },
+          { text: "Engine", link: "/api/engine" },
+          { text: "Modules", collapsed: false, items: modules },
+        ],
+      },
+      {
+        text: "Project",
+        collapsed: false,
+        items: [
+          { text: "Playground", link: "/playground" },
+          { text: "Contributing", link: "/about/contributing" },
+          { text: "Data sources", link: "/about/data" },
+        ],
+      },
     ],
+    outline: { level: [2, 3] },
     socialLinks: [{ icon: "github", link: "https://github.com/30Blackbirds/rockfaker" }],
-    footer: { message: "MIT licensed. Turn it up to eleven.", copyright: "30Blackbirds" },
+    footer: {
+      message: "MIT licensed. Turn it up to eleven.",
+      copyright: 'Part of <a href="https://github.com/30Blackbirds">30Blackbirds</a>',
+    },
   },
 });

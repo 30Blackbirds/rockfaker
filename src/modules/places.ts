@@ -2,7 +2,7 @@ import type { Engine } from "../core/engine.js";
 import type { PlaceKind, PlaceRole, PlacesLocale, RockstarLocale, RoomKind } from "../core/types.js";
 import { slugify, uniqueIn } from "../core/text.js";
 import { famousAssociations, famousRehearsalRooms, famousStudios, type FamousPlace } from "../locales/famous-places.js";
-import { IndustryModule } from "./industry.js";
+import { PersonModule } from "./person.js";
 
 export type { FamousPlace } from "../locales/famous-places.js";
 
@@ -87,13 +87,13 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
  * shared list; invented names are built from the locale's music words.
  */
 export class PlacesModule {
-  private industry: IndustryModule;
+  private person: PersonModule;
 
   constructor(
     private engine: Engine,
     private locale: RockstarLocale,
   ) {
-    this.industry = new IndustryModule(engine, locale);
+    this.person = new PersonModule(engine, locale);
   }
 
   private get data(): PlacesLocale {
@@ -148,7 +148,7 @@ export class PlacesModule {
   /** Invented name for a kind of place, e.g. "Lydhuset Nordlys" or "Neon Rehearsal Rooms". */
   placeName(kind: PlaceKind = this.kind(), area = this.engine.pick(this.data.areas).area, band?: string): string {
     const pattern = this.engine.pick(this.data.placeNames[kind]);
-    return this.fill(pattern, { area, band: () => band ?? this.industry.bandName() });
+    return this.fill(pattern, { area, band: () => band ?? this.inventedBandName() });
   }
 
   /** One room; `index` (0-based) drives "Studio B" and "Room 2" style names. */
@@ -183,7 +183,39 @@ export class PlacesModule {
 
   /** A place with rooms, no people. */
   place(kind: PlaceKind = this.kind(), options: PlaceOptions = {}): PlaceFixture {
-    return this.buildPlace(kind, options, this.industry.bandName());
+    return this.buildPlace(kind, options, this.inventedBandName());
+  }
+
+  /**
+   * Tenant bands are invented on purpose: they pay rent, fall behind and argue, which no real band
+   * should be seen doing.
+   */
+  private inventedBandName(): string {
+    const { words, article } = this.locale.industry!;
+    const first = this.engine.pick(words);
+    const roll = this.engine.next();
+    if (roll < 0.35) return `${article} ${first}`;
+    return `${first} ${this.engine.pick(words.filter((w) => w !== first))}`;
+  }
+
+  private inventedBand() {
+    const data = this.locale.industry!;
+    const memberCount = this.engine.int(3, 5);
+    const instruments = this.engine.shuffle(data.instruments);
+    const name = this.inventedBandName();
+    const genre = this.engine.pickFrom(this.locale.band.genre);
+    // Drawn and discarded, so seeded demo data stays the same.
+    this.engine.int(1965, 2024);
+    this.engine.pick(data.cities);
+    return {
+      name,
+      genre,
+      members: Array.from({ length: memberCount }, (_, i) => ({
+        name: this.person.fullName(),
+        stageName: this.person.stageName(),
+        instrument: instruments[i % instruments.length]!,
+      })),
+    };
   }
 
   /** `bandName` is used by the "{band}" pattern, so a band place and its band share one name. */
@@ -215,7 +247,7 @@ export class PlacesModule {
    * member bands) and bands sharing rooms. Band: one band in one room, one member is administrator.
    */
   placeBundle(kind: PlaceKind = this.kind(), options: PlaceOptions = {}): PlaceBundle {
-    const bandName = this.industry.bandName();
+    const bandName = this.inventedBandName();
     const place = this.buildPlace(kind, options, bandName);
     const people: PlacePersonFixture[] = [];
     const bands: PlaceBandFixture[] = [];
@@ -237,7 +269,7 @@ export class PlacesModule {
       people.push(person);
       return person;
     };
-    const legend = () => (legends.length > 0 ? legends[legendIndex++ % legends.length] : this.industry.band().members[0].name);
+    const legend = () => (legends.length > 0 ? legends[legendIndex++ % legends.length] : this.inventedBand().members[0].name);
 
     if (kind === "studio_house") {
       addPerson(legend(), ["owner"], []);
@@ -253,7 +285,7 @@ export class PlacesModule {
       if (room.tenancy === "vacant") continue;
       const bandCount = room.tenancy === "time_share" ? this.engine.int(2, 3) : 1;
       for (let b = 0; b < bandCount; b++) {
-        const profile = this.industry.band();
+        const profile = this.inventedBand();
         profile.name = this.freshBandName(profile.name, bandNames);
         const bandId = `${place.id}-band-${bands.length + 1}`;
         const role: PlaceRole = room.tenancy === "time_share" ? "time_share" : "tenant";
@@ -311,7 +343,7 @@ export class PlacesModule {
   /** Re-rolls a band name a few times so one place has no two bands of the same name. */
   private freshBandName(name: string, used: Set<string>): string {
     let candidate = name;
-    for (let i = 0; i < 10 && used.has(candidate); i++) candidate = this.industry.bandName();
+    for (let i = 0; i < 10 && used.has(candidate); i++) candidate = this.inventedBandName();
     return uniqueIn(used, candidate, " ");
   }
 
@@ -336,7 +368,7 @@ export class PlacesModule {
         case "area":
           return ctx.area ?? this.engine.pick(this.data.areas).area;
         case "band":
-          return ctx.band ? ctx.band() : this.industry.bandName();
+          return ctx.band ? ctx.band() : this.inventedBandName();
         case "letter":
           return LETTERS[index % LETTERS.length];
         case "n":

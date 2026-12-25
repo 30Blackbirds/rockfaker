@@ -1,37 +1,161 @@
 import type { LocaleCode } from "../core/types.js";
-/** Rehearsal-room and sound-engineer words. Makers and model names are invented. */
+/** Rehearsal-room and sound-engineer words, and the real products they describe. */
 
 export type PedalSlot = "tuner" | "wah" | "compressor" | "drive" | "modulation" | "delay" | "reverb";
 
-/** Invented makers. Model names are musical wordplay, never a real product. */
-export const gearMakers = [
-  "Cowbell & Sons",
-  "Lemmywerk",
-  "Halvtone",
-  "Feedback Foundry",
-  "Ragnarock Audio",
-  "Brown Note Labs",
-  "Elvebred Instruments",
-  "Ninth Fret Union",
-];
+export interface RealProduct {
+  brand: string;
+  model: string;
+  /** A rough street price in EUR for test data, not a quote. */
+  price: number;
+  /** About when the model came out. */
+  since: number;
+  /** Index into the matching type words in `gearWords`. */
+  type?: number;
+  watts?: number;
+  keys?: number;
+}
 
-export const gearModels = {
-  guitar: ["Riffmaster", "Paranoid Custom", "Stairway Junior", "Black Sunday", "Eruption Deluxe"],
-  bass: ["Lowrider", "Ace of Bass", "Thunder Thumb", "Sub Rosa", "Kilmister Special"],
-  drumKit: ["Bonzo Shell", "Moby Kit", "Ringo Road", "Paradiddle", "Toad"],
-  guitarAmp: ["Elevenator", "Wall of Jim", "Smoke on the Watt", "Clean Slate", "Crunchgate"],
-  bassAmp: ["Rumble Seat", "Bootsy Box", "Sub Zero", "Walking Line", "Jaco Stack"],
-  synth: ["Autobahn", "Oxygene Mini", "Blue Monday", "Trans-Europe", "Chariots"],
+type GearKind = "guitar" | "bass" | "drumKit" | "guitarAmp" | "bassAmp" | "synth";
+
+/** Real makers and models. */
+export const gearModels: Record<GearKind, RealProduct[]> = {
+  guitar: [
+    { brand: "Fender", model: "Stratocaster", price: 1900, since: 1954, type: 0 },
+    { brand: "Fender", model: "Telecaster", price: 1800, since: 1951, type: 0 },
+    { brand: "Gibson", model: "Les Paul Standard", price: 2700, since: 1958, type: 1 },
+    { brand: "Gibson", model: "SG Standard", price: 1800, since: 1961, type: 1 },
+    { brand: "Gibson", model: "Explorer", price: 2100, since: 1958, type: 1 },
+    { brand: "PRS", model: "Custom 24", price: 3900, since: 1985, type: 1 },
+    { brand: "Ibanez", model: "RG550", price: 1100, since: 1987, type: 1 },
+    { brand: "Gibson", model: "ES-335", price: 3300, since: 1958, type: 2 },
+    { brand: "Epiphone", model: "Sheraton", price: 700, since: 1959, type: 2 },
+    { brand: "Fender", model: "Jazzmaster", price: 1900, since: 1958, type: 3 },
+    { brand: "Fender", model: "Jaguar", price: 1900, since: 1962, type: 3 },
+    { brand: "Fender", model: "Mustang", price: 1100, since: 1964, type: 3 },
+  ],
+  bass: [
+    { brand: "Fender", model: "Precision Bass", price: 1800, since: 1951, type: 0 },
+    { brand: "Squier", model: "Classic Vibe '60s Precision Bass", price: 450, since: 2009, type: 0 },
+    { brand: "Fender", model: "Jazz Bass", price: 1900, since: 1960, type: 1 },
+    { brand: "Music Man", model: "StingRay 5", price: 2800, since: 1987, type: 2 },
+    { brand: "Warwick", model: "Corvette", price: 1600, since: 1992, type: 2 },
+    { brand: "Ibanez", model: "SR505", price: 700, since: 1993, type: 2 },
+    { brand: "Fender", model: "Mustang Bass", price: 1100, since: 1966, type: 3 },
+    { brand: "Höfner", model: "500/1", price: 2200, since: 1956, type: 3 },
+    { brand: "Gibson", model: "EB-0", price: 1500, since: 1959, type: 3 },
+  ],
+  drumKit: [
+    { brand: "Ludwig", model: "Classic Maple", price: 3200, since: 1970, type: 0 },
+    { brand: "DW", model: "Collector's Series", price: 4500, since: 1985, type: 0 },
+    { brand: "Pearl", model: "Masters Maple", price: 2600, since: 1993, type: 0 },
+    { brand: "Gretsch", model: "USA Custom", price: 3500, since: 1970, type: 0 },
+    { brand: "Yamaha", model: "Recording Custom", price: 2800, since: 1975, type: 1 },
+    { brand: "Yamaha", model: "Stage Custom Birch", price: 700, since: 1995, type: 1 },
+    { brand: "Gretsch", model: "Catalina Club", price: 800, since: 2004, type: 2 },
+    { brand: "Ludwig", model: "Vistalite", price: 2400, since: 1972, type: 3 },
+  ],
+  guitarAmp: [
+    { brand: "Fender", model: "'65 Twin Reverb", price: 1700, since: 1965, type: 0, watts: 85 },
+    { brand: "Vox", model: "AC30", price: 1100, since: 1959, type: 0, watts: 30 },
+    { brand: "Fender", model: "Blues Junior", price: 650, since: 1995, type: 0, watts: 15 },
+    { brand: "Marshall", model: "JCM800 2203", price: 2300, since: 1981, type: 1, watts: 100 },
+    { brand: "Marshall", model: "1959 Super Lead", price: 2400, since: 1965, type: 1, watts: 100 },
+    { brand: "Orange", model: "Rockerverb 50", price: 1800, since: 2004, type: 1, watts: 50 },
+    { brand: "Mesa/Boogie", model: "Dual Rectifier", price: 2800, since: 1992, type: 1, watts: 100 },
+    { brand: "Roland", model: "JC-120", price: 1200, since: 1975, type: 2, watts: 120 },
+    { brand: "Boss", model: "Katana-50", price: 250, since: 2016, type: 3, watts: 50 },
+    { brand: "Boss", model: "Katana-100", price: 370, since: 2016, type: 3, watts: 100 },
+    { brand: "Line 6", model: "Spider V 30", price: 220, since: 2017, type: 3, watts: 30 },
+  ],
+  bassAmp: [
+    { brand: "Fender", model: "Rumble 100", price: 320, since: 2003, type: 0, watts: 100 },
+    { brand: "Markbass", model: "CMD 102P", price: 900, since: 2005, type: 0, watts: 300 },
+    { brand: "Ampeg", model: "SVT-CL", price: 1900, since: 1994, type: 1, watts: 300 },
+    { brand: "Hartke", model: "HA3500", price: 350, since: 1996, type: 1, watts: 350 },
+    { brand: "Gallien-Krueger", model: "800RB", price: 800, since: 1983, type: 2, watts: 300 },
+    { brand: "Aguilar", model: "Tone Hammer 500", price: 850, since: 2012, type: 2, watts: 500 },
+    { brand: "Orange", model: "Terror Bass", price: 750, since: 2011, type: 2, watts: 500 },
+  ],
+  synth: [
+    { brand: "Moog", model: "Minimoog Model D", price: 4500, since: 1970, type: 0, keys: 44 },
+    { brand: "Korg", model: "MS-20 mini", price: 450, since: 2013, type: 0, keys: 37 },
+    { brand: "Roland", model: "SH-101", price: 1500, since: 1982, type: 0, keys: 32 },
+    { brand: "Sequential", model: "Prophet-5", price: 3500, since: 1978, type: 1, keys: 61 },
+    { brand: "Roland", model: "Juno-106", price: 1800, since: 1984, type: 1, keys: 61 },
+    { brand: "Yamaha", model: "DX7", price: 600, since: 1983, type: 1, keys: 61 },
+    { brand: "Korg", model: "Minilogue", price: 480, since: 2016, type: 1, keys: 37 },
+    { brand: "Korg", model: "M1", price: 500, since: 1988, type: 2, keys: 61 },
+    { brand: "Yamaha", model: "MODX8+", price: 1500, since: 2022, type: 2, keys: 88 },
+    { brand: "Roland", model: "Fantom-8", price: 3500, since: 2019, type: 2, keys: 88 },
+    { brand: "ARP", model: "2600", price: 3900, since: 1971, type: 3, keys: 49 },
+    { brand: "Moog", model: "Grandmother", price: 950, since: 2018, type: 3, keys: 32 },
+  ],
 };
 
-export const pedalModels: Record<PedalSlot, string[]> = {
-  tuner: ["Sabbath Pitch", "Perfect Pitch", "Middle C"],
-  wah: ["Voodoo Mouth", "Cry Me a River", "Waka Jawaka"],
-  compressor: ["Squeeze Box", "Pressure Drop", "Under Pressure"],
-  drive: ["Screaming Trees", "Fuzzy Logic", "Dirty Deeds"],
-  modulation: ["Come as You Are Chorus", "Jet Flanger", "Swirlpool"],
-  delay: ["Echo Chamber", "Run Like Hell", "Again and Again"],
-  reverb: ["Cathedral", "Sea of Love", "Empty Arena"],
+export const pedalModels: Record<PedalSlot, RealProduct[]> = {
+  tuner: [
+    { brand: "Boss", model: "TU-3", price: 100, since: 2009 },
+    { brand: "TC Electronic", model: "PolyTune 3", price: 100, since: 2017 },
+    { brand: "Korg", model: "Pitchblack", price: 80, since: 2008 },
+  ],
+  wah: [
+    { brand: "Dunlop", model: "Cry Baby GCB95", price: 100, since: 1982 },
+    { brand: "Vox", model: "V847", price: 100, since: 1994 },
+    { brand: "Morley", model: "Bad Horsie", price: 150, since: 1997 },
+  ],
+  compressor: [
+    { brand: "MXR", model: "Dyna Comp", price: 100, since: 1976 },
+    { brand: "Boss", model: "CS-3", price: 110, since: 1986 },
+    { brand: "Keeley", model: "Compressor Plus", price: 150, since: 2015 },
+  ],
+  drive: [
+    { brand: "Ibanez", model: "TS9 Tube Screamer", price: 120, since: 1982 },
+    { brand: "Boss", model: "DS-1", price: 60, since: 1978 },
+    { brand: "Electro-Harmonix", model: "Big Muff Pi", price: 100, since: 1975 },
+  ],
+  modulation: [
+    { brand: "Boss", model: "CE-2W", price: 200, since: 2016 },
+    { brand: "Electro-Harmonix", model: "Small Clone", price: 100, since: 1983 },
+    { brand: "MXR", model: "Phase 90", price: 100, since: 1975 },
+  ],
+  delay: [
+    { brand: "Boss", model: "DD-3", price: 140, since: 1986 },
+    { brand: "Electro-Harmonix", model: "Memory Man", price: 220, since: 1978 },
+    { brand: "Strymon", model: "TimeLine", price: 480, since: 2011 },
+  ],
+  reverb: [
+    { brand: "Electro-Harmonix", model: "Holy Grail", price: 140, since: 2002 },
+    { brand: "Boss", model: "RV-6", price: 150, since: 2015 },
+    { brand: "Strymon", model: "BigSky", price: 500, since: 2013 },
+  ],
+};
+
+export const otherProducts: Record<"pa" | "microphone" | "accessory", RealProduct[]> = {
+  pa: [
+    { brand: "QSC", model: "K12.2", price: 900, since: 2018 },
+    { brand: "JBL", model: "EON715", price: 450, since: 2020 },
+    { brand: "Yamaha", model: "DBR12", price: 400, since: 2014 },
+    { brand: "RCF", model: "ART 912-A", price: 550, since: 2020 },
+    { brand: "Electro-Voice", model: "ZLX-12P", price: 380, since: 2013 },
+  ],
+  microphone: [
+    { brand: "Shure", model: "SM58", price: 110, since: 1966 },
+    { brand: "Shure", model: "SM57", price: 110, since: 1965 },
+    { brand: "Shure", model: "Beta 58A", price: 170, since: 1996 },
+    { brand: "Sennheiser", model: "e 835", price: 90, since: 1999 },
+    { brand: "Sennheiser", model: "MD 421", price: 380, since: 1960 },
+    { brand: "AKG", model: "C414", price: 900, since: 1971 },
+    { brand: "Neumann", model: "KMS 105", price: 650, since: 1998 },
+  ],
+  accessory: [
+    { brand: "Ernie Ball", model: "Regular Slinky", price: 7, since: 1962 },
+    { brand: "D'Addario", model: "EXL110", price: 7, since: 1974 },
+    { brand: "Dunlop", model: "Tortex picks (12-pack)", price: 8, since: 1981 },
+    { brand: "Hercules", model: "GS414B guitar stand", price: 35, since: 2005 },
+    { brand: "Vic Firth", model: "American Classic 5A", price: 13, since: 1970 },
+    { brand: "Shure", model: "SE215 earphones", price: 110, since: 2011 },
+  ],
 };
 
 /** Signal-chain order, guitar first and amp last. */
@@ -53,7 +177,7 @@ export interface GearWords {
 
 export const gearWords: Record<LocaleCode, GearWords> = {
   en: {
-    guitarTypes: ["single-coil solidbody", "humbucker solidbody", "semi-hollow", "offset with P-90s"],
+    guitarTypes: ["single-coil solidbody", "humbucker solidbody", "semi-hollow", "offset solidbody"],
     bassTypes: ["4-string precision-style", "4-string jazz-style", "5-string active", "short-scale"],
     guitarAmpTypes: ["tube combo", "tube half stack", "solid-state combo", "modelling combo"],
     bassAmpTypes: ["bass combo", "bass stack with 4x10", "bass head with 1x15"],
@@ -86,7 +210,7 @@ export const gearWords: Record<LocaleCode, GearWords> = {
     ],
   },
   da: {
-    guitarTypes: ["massiv med single-coils", "massiv med humbuckere", "semiakustisk", "offset med P-90"],
+    guitarTypes: ["massiv med single-coils", "massiv med humbuckere", "semiakustisk", "offset solidbody"],
     bassTypes: ["4-strenget precision-stil", "4-strenget jazz-stil", "5-strenget aktiv", "kortskala"],
     guitarAmpTypes: ["rørcombo", "rør-halfstack", "transistorcombo", "modeling-combo"],
     bassAmpTypes: ["bascombo", "bas-stack med 4x10", "bastop med 1x15"],
@@ -119,7 +243,7 @@ export const gearWords: Record<LocaleCode, GearWords> = {
     ],
   },
   sv: {
-    guitarTypes: ["solid med single coils", "solid med humbuckers", "halvakustisk", "offset med P-90"],
+    guitarTypes: ["solid med single coils", "solid med humbuckers", "halvakustisk", "offset solidbody"],
     bassTypes: ["4-strängad precision-stil", "4-strängad jazz-stil", "5-strängad aktiv", "kortskala"],
     guitarAmpTypes: ["rörcombo", "rörstack med halvlåda", "transistorcombo", "modellerande combo"],
     bassAmpTypes: ["bascombo", "basstack med 4x10", "bastopp med 1x15"],

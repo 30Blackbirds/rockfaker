@@ -1,8 +1,8 @@
+import { findArtist, pickArtist, songsOf } from "../core/artists.js";
 import type { Engine } from "../core/engine.js";
 import { forkStream } from "../core/fork-stream.js";
 import type { LocaleCode, RockstarLocale } from "../core/types.js";
 import { gigWords, ROUTES, type RouteCity } from "../locales/gig.js";
-import { inventTitle } from "./catalog.js";
 import { IndustryModule } from "./industry.js";
 import { SET_TIMES } from "./time.js";
 
@@ -30,7 +30,7 @@ export interface SetlistSong {
   number: number;
   title: string;
   role: SongRole;
-  /** The invented act that "wrote" a cover, otherwise null. */
+  /** The real artist who recorded a covered song, otherwise null. */
   originalBy: string | null;
 }
 
@@ -48,13 +48,13 @@ export function currencyOf(country: string): Currency {
   return country === "United States" ? "USD" : "EUR";
 }
 
-/** An invented venue name and its capacity. */
-export function inventVenue(engine: Engine, locale: RockstarLocale): { venue: string; capacity: number } {
-  const venue = new IndustryModule(engine, locale).venue();
+/** A real venue (in `city` when we know one there) and its capacity. */
+export function pickVenue(engine: Engine, locale: RockstarLocale, city?: string): { venue: string; capacity: number } {
+  const venue = new IndustryModule(engine, locale).venue(city);
   return { venue: venue.name, capacity: venue.capacity };
 }
 
-/** One show and its setlist. Acts, venues and song titles are invented. */
+/** One show and its setlist. Bands, venues and songs are real; dates, prices and pairings are made up. */
 export class GigModule {
   private stream: () => Engine;
 
@@ -77,12 +77,18 @@ export class GigModule {
     const place = options.city
       ? (CITIES.find((c) => c.city === options.city) ?? { city: options.city, country: "" })
       : engine.pick(CITIES);
-    const venue = inventVenue(engine, this.locale());
+    const venue = pickVenue(engine, this.locale(), place.city);
     const step = venue.capacity < 500 ? 10 : venue.capacity < 2000 ? 20 : 40;
     const price = step + engine.int(0, 10);
     const currency = currencyOf(place.country);
+    const band = options.band ?? industry.bandName();
+    const others = () => {
+      let name = industry.bandName();
+      while (name === band) name = industry.bandName();
+      return name;
+    };
     return {
-      band: options.band ?? industry.bandName(),
+      band,
       venue: options.venue ?? venue.venue,
       city: place.city,
       country: place.country,
@@ -93,24 +99,26 @@ export class GigModule {
       capacity: venue.capacity,
       ticketPrice: currency === "DKK" ? price * 8 : price,
       currency,
-      support: engine.unique(() => industry.bandName(), { count: engine.int(1, 2), maxAttempts: 100 }),
+      support: engine.unique(others, { count: engine.int(1, 2), maxAttempts: 100 }),
     };
   }
 
   /**
-   * A setlist: an opener, singles spread out, at most one cover (never first or in the encore)
-   * and a two-song encore. All titles are invented.
+   * A setlist from the band's own songs: an opener, singles spread out, at most one cover (never
+   * first or in the encore) and a two-song encore. An unknown band gets another band's songs.
    */
   setlist(band?: string, options: { length?: number; genre?: string } = {}): Setlist {
     const engine = this.engine;
     const locale = this.locale();
-    const industry = new IndustryModule(engine, locale);
-    const name = band ?? industry.bandName();
-    const genre = options.genre ?? engine.pickFrom(locale.band.genre);
+    const own = band === undefined ? undefined : findArtist(band);
     const length = Math.max(1, Math.min(30, Math.floor(options.length ?? 12)));
-    const titles = engine.unique(() => inventTitle(engine, locale, genre), { count: length, maxAttempts: length * 100 });
-    const encoreFrom = length >= 6 ? length - 1 : length + 1;
-    const singles = new Set([2, Math.ceil(length / 2), encoreFrom - 1]);
+    let source = own ?? pickArtist(engine, locale, options.genre);
+    // A borrowed back catalogue has to be long enough; the band's own may run out.
+    for (let i = 0; !own && i < 50 && songsOf(source).length < length; i++) source = pickArtist(engine, locale);
+    const name = band ?? source.name;
+    const titles = engine.shuffle(songsOf(source)).slice(0, length);
+    const encoreFrom = titles.length >= 6 ? titles.length - 1 : titles.length + 1;
+    const singles = new Set([2, Math.ceil(titles.length / 2), encoreFrom - 1]);
     const free = titles.map((_, i) => i + 1).filter((n) => n > 1 && n < encoreFrom && !singles.has(n));
     const cover = free.length > 0 && engine.bool(0.6) ? engine.pick(free) : 0;
     const songs = titles.map((title, index) => {
@@ -120,7 +128,11 @@ export class GigModule {
       else if (number >= encoreFrom) role = "encore";
       else if (number === cover) role = "cover";
       else if (singles.has(number)) role = "single";
-      return { number, title, role, originalBy: role === "cover" ? industry.bandName() : null };
+      if (role !== "cover") return { number, title, role, originalBy: null };
+      let other = pickArtist(engine, locale);
+      while (other.name === name) other = pickArtist(engine, locale);
+      const borrowed = songsOf(other).filter((song) => !titles.includes(song));
+      return { number, title: engine.pick(borrowed), role, originalBy: other.name };
     });
     return { band: name, songs };
   }

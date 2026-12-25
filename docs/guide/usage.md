@@ -1,0 +1,27 @@
+# Usage
+
+Create a faker with a seed, then ask its modules for data.
+
+```ts
+import { createRockstarFaker } from "rockfaker";
+
+const faker = createRockstarFaker({ seed: 42, locale: "en", refDate: "2026-01-01" });
+
+faker.band.name();        // a real band
+faker.band.setlist(4);    // four of one band's songs
+faker.gear.guitar();      // a real guitar
+faker.shop.order();       // an order whose totals add up
+```
+
+The same seed, locale and `refDate` always give the same data, so it can be used in snapshot tests.
+
+## In a test
+
+```ts
+const faker = createRockstarFaker({ seed: 1 });
+const users = faker.engine.multiple(() => faker.person.fullName(), { count: 10 });
+```
+
+## Without installing anything
+
+Use the [playground](/playground), or connect an AI assistant through the [MCP server](/guide/mcp).

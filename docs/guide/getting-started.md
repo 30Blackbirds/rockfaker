@@ -52,5 +52,5 @@ faker.gig.show({ city: "Copenhagen" });
 
 ## Real or invented
 
-`world` holds **real** public facts: musicians, labels, studios, festivals and addresses. Some
-places modules also offer famous real studios and rehearsal rooms. Everything else is invented.
+Bands, members, albums, songs, labels, gear and venues are real. Customers, orders, reviews, prices,
+tenants and everything that happens to them are invented. See [data sources](/about/data).

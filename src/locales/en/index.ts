@@ -1,3 +1,4 @@
+import { discography } from "../discography.js";
 import type { RockstarLocale } from "../../core/types.js";
 import { worldNames } from "../world-names.js";
 import { enIndustry } from "./industry.js";
@@ -64,24 +65,7 @@ const en: RockstarLocale = {
     suffix: ["Jr.", "III", "the Destroyer", "von Shred"],
   },
   band: {
-    name: [
-      "Led Zeppelin",
-      "Guns N' Roses",
-      "Nirvana",
-      "AC/DC",
-      "Black Sabbath",
-      "Motörhead",
-      "The Rolling Stones",
-      "Queen",
-      "Foo Fighters",
-      "Red Hot Chili Peppers",
-      "Blondie",
-      "The Runaways",
-      "Nine Inch Nails",
-      "Rage Against the Machine",
-      "Soundgarden",
-      "Pearl Jam",
-    ],
+    name: discography.en.map((artist) => artist.name),
     genre: [
       "Hard Rock",
       "Thrash Metal",
@@ -96,18 +80,7 @@ const en: RockstarLocale = {
       "Progressive Rock",
       "Blues Rock",
     ],
-    album: [
-      "Blood & Thunder",
-      "Electric Funeral",
-      "Neon Wasteland",
-      "Highway to Nowhere",
-      "Skull & Roses",
-      "Midnight Venom",
-      "Chrome Hearts",
-      "Rust & Redemption",
-      "Velvet Chainsaw",
-      "The Devil's Jukebox",
-    ],
+    album: discography.en.flatMap((artist) => artist.albums.map((album) => album.title)),
   },
   education: {
     courseTitle: [

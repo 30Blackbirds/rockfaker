@@ -1,12 +1,18 @@
 /** TypeScript-private methods, which are still visible on the prototype at runtime. */
 export const HIDDEN_METHODS = new Set([
+  "band.artist",
+  "catalog.releases",
+  "catalog.toAlbum",
   "education.need",
+  "gear.year",
   "gear.item",
   "industry.genre",
   "intranet.housePeople",
   "intranet.fill",
   "places.buildPlace",
   "places.freshBandName",
+  "places.inventedBand",
+  "places.inventedBandName",
   "places.famousFor",
   "places.tenancy",
   "places.fill",

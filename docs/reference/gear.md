@@ -1,6 +1,6 @@
 # Gear
 
-Rehearsal-room and sound-engineer data. Makers and model names are invented.
+Rehearsal-room and sound-engineer data with real makers and models.
 
 ## Instruments and pedals
 

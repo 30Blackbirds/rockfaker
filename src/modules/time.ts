@@ -73,6 +73,10 @@ function toMusicDate(ms: number): MusicDate {
   return { date: date.toISOString().slice(0, 10), year: date.getUTCFullYear(), weekday: WEEKDAYS[date.getUTCDay()]! };
 }
 
+export function musicDate(value: string): MusicDate {
+  return toMusicDate(parseDate(value));
+}
+
 export function parseDate(value: string): number {
   const ms = Date.parse(`${value}T00:00:00.000Z`);
   if (Number.isNaN(ms) || toMusicDate(ms).date !== value) throw new Error(`Off beat: "${value}" is not a date`);

@@ -29,7 +29,7 @@ describe("industry module", () => {
       expect(t.number).toBe(i + 1);
       expect(t.isrc).toMatch(/^US-[A-Z]{3}-\d{2}-\d{5}$/);
       expect(t.bpm).toBeGreaterThanOrEqual(60);
-      expect(t.durationSec).toBeGreaterThanOrEqual(150);
+      expect(t.durationSec).toBeGreaterThan(0);
     });
   });
 

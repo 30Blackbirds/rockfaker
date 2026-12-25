@@ -1,6 +1,6 @@
 # Catalog and industry
 
-What bands release and who releases it. All acts, labels and venues here are invented.
+What bands release and who releases it: real albums, tracklists and labels. Credits and reviews are made up.
 
 ## catalog
 

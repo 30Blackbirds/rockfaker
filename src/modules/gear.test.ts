@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { PEDAL_ORDER } from "../locales/gear.js";
+import { gearModels, PEDAL_ORDER } from "../locales/gear.js";
 import { createRockstarFaker } from "../index.js";
 
 const faker = (seed = 42, locale: "da" | "en" = "en") => createRockstarFaker({ seed, locale, refDate: "2026-01-01" });
@@ -70,5 +70,18 @@ describe("gear module", () => {
 
   test("works in templates", () => {
     expect(faker().template("{{gear.guitar.model}} / {{gear.faultReport.text}}")).toMatch(/.+ \/ .+: .+/);
+  });
+});
+
+describe("real products", () => {
+  test("maker, model, type and year belong together", () => {
+    const { gear } = createRockstarFaker({ seed: 5, refDate: "2026-01-01" });
+    for (let i = 0; i < 100; i++) {
+      const guitar = gear.guitar();
+      const real = gearModels.guitar.find((p) => p.brand === guitar.brandFamily && p.model === guitar.model);
+      expect(real).toBeDefined();
+      expect(guitar.year).toBeGreaterThanOrEqual(real!.since);
+      expect([30, 50, 100]).toContain(gear.amp({ watts: [30, 50, 100][i % 3]! }).watts);
+    }
   });
 });

@@ -1,3 +1,4 @@
+import { discography } from "./locales/discography.js";
 import { describe, it, expect } from "bun:test";
 import { rockstar, rockstarDa, createRockstarFaker } from "./index.js";
 
@@ -96,5 +97,16 @@ describe("rockfaker", () => {
       expect(shuffled).toHaveLength(arr.length);
       expect(shuffled.sort()).toEqual(arr.sort());
     });
+  });
+});
+
+describe("real discography", () => {
+  it("keeps a setlist to one band's own songs", () => {
+    const faker = createRockstarFaker({ seed: 42 });
+    const songs = faker.band.setlist(6, "Nirvana");
+    const own = discography.en.find((a) => a.name === "Nirvana")!.albums.flatMap((a) => a.tracks.map(([t]) => t));
+    expect(songs).toHaveLength(6);
+    expect(songs.every((song) => own.includes(song))).toBe(true);
+    expect(() => faker.band.setlist(3, "Velvet Wolves")).toThrow("no discography");
   });
 });
