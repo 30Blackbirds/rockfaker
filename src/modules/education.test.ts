@@ -1,5 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { createRockstarFaker } from "../index.js";
+import en from "../locales/en/index.js";
+import { Engine } from "../core/engine.js";
+import { EducationModule } from "./education.js";
 
 describe("education module", () => {
   it("produces stable courses for a fixed seed", () => {
@@ -77,7 +80,15 @@ describe("education demo data", () => {
     }
   });
 
+  it("has demo data in every locale", () => {
+    for (const locale of ["en", "da", "sv"] as const) {
+      expect(createRockstarFaker({ locale, seed: 1 }).education.demoBundle().organisations).toHaveLength(2);
+    }
+  });
+
   it("throws a clear error for a locale without demo data", () => {
-    expect(() => createRockstarFaker({ locale: "en", seed: 1 }).education.organisations(1)).toThrow(/no demo education data/);
+    const bare = { ...en, education: { ...en.education, organisation: undefined } };
+    const education = new EducationModule(new Engine(1), bare);
+    expect(() => education.organisations(1)).toThrow(/no demo education data/);
   });
 });
