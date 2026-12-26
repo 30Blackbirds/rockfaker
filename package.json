@@ -33,6 +33,7 @@
     "fixtures",
     "mockoon",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
