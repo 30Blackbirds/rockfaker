@@ -1,0 +1,51 @@
+# Changelog
+
+Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [3.0.0] - 2026-12-26
+
+### Changed
+
+- **Breaking:** the fixtures and the Mockoon demo API are generic. Files moved and the mock was
+  renamed; see [Upgrading](https://rockfaker.dev/guide/upgrading) for the old and new paths.
+  The library, its methods and its seeded output are the same as in 2.0.0.
+- Releases are published to npm from GitHub Actions, with provenance.
+
+### Removed
+
+- **Breaking:** the tenant bootstrap, theme token and key set fixtures.
+
+### Fixed
+
+- The `education` module has English demo data, so it works with the `en` locale.
+
+### Documentation
+
+- Installing from npm, running the MCP server with `npx` and setting up Mockoon.
+
+## [2.0.0] - 2026-12-25
+
+The first version on npm.
+
+### Added
+
+- Modules: `time`, `handle`, `catalog`, `gear`, `gig`, `tour`, `festival`, `soundcheck`, `fans`,
+  `community`, `shop`, `world`, `places`, `intranet` and `industry`, plus seeded education demo
+  data.
+- Engine tools: `fork`, `multiple`, `unique`, `bool`, `template` and `refDate`.
+- A Swedish locale.
+- An MCP server (`rockfaker-mcp`) that gives AI assistants seeded data.
+- A documentation site with an API reference at [rockfaker.dev](https://rockfaker.dev).
+
+### Changed
+
+- **Breaking:** invented bands, records, gear and venues are replaced by real ones, so seeded
+  output differs from 1.x. See [Upgrading](https://rockfaker.dev/guide/upgrading).
+
+Versions before 2.0.0 were not published to npm; their history is in git.
+
+[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.0.0
+[2.0.0]: https://github.com/30Blackbirds/rockfaker/commit/c810da8

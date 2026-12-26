@@ -90,6 +90,7 @@ Keep routes generic and FILE-backed. Product-specific mocks belong in the produc
 - [ ] `bun test` green
 - [ ] `bun run fixtures:check` green if locales/generator touched
 - [ ] `mockoon/README.md` updated if routes changed
+- [ ] `CHANGELOG.md` updated under Unreleased for changes users will notice
 - [ ] No secrets or real API keys in fixtures (public repository)
 
 ## Related docs
