@@ -21,6 +21,7 @@ bun run mock:stop
 | GET | `/places` | `fixtures/places/places.en.seed-42.json` |
 | GET | `/gigs` | `fixtures/gigs/gigs.seed-42.json` |
 | GET | `/products` | `fixtures/shop/products.seed-42.json` |
+| GET | `/users` | `fixtures/users/users.seed-42.json` |
 
 Open the file in [Mockoon Desktop](https://mockoon.com/download/) to add routes or delays. Change
 data in `scripts/generate-fixtures.ts` so it stays seeded and reproducible.

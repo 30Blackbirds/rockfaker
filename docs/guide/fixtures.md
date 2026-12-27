@@ -15,6 +15,7 @@ import courses from "rockfaker/fixtures/education/courses.seed-42.json";
 | `fixtures/places/` | Places, rooms, people, leases, messages and notices |
 | `fixtures/gigs/` | Shows |
 | `fixtures/shop/` | Music shop products |
+| `fixtures/users/` | User accounts with addresses |
 
 ## JSON Schemas
 
@@ -34,6 +35,7 @@ import schema from "rockfaker/schemas/products.schema.json";
 | [famous-places](https://rockfaker.dev/schemas/famous-places.schema.json) | `fixtures/places/famous-places.json` |
 | [gigs](https://rockfaker.dev/schemas/gigs.schema.json) | `fixtures/gigs/`, `GET /gigs` |
 | [products](https://rockfaker.dev/schemas/products.schema.json) | `fixtures/shop/`, `GET /products` |
+| [users](https://rockfaker.dev/schemas/users.schema.json) | `fixtures/users/`, `GET /users` |
 | [manifest](https://rockfaker.dev/schemas/manifest.schema.json) | `fixtures/manifest.json` |
 
 The schemas are strict: a field they do not list is an error. `GET /places` in the demo API returns

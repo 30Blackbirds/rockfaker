@@ -4,6 +4,11 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `users` and `address` modules for any app, also as `rockfaker/users` and `rockfaker/address`, with a
+  users fixture, its JSON Schema and `GET /users` in the demo API.
+
 ## [3.3.0] - 2026-12-27
 
 ### Added

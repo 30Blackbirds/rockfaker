@@ -19,6 +19,8 @@ import { FansModule } from "./modules/fans.js";
 import { CommunityModule } from "./modules/community.js";
 import { ShopModule } from "./modules/shop.js";
 import { BusinessModule } from "./modules/business.js";
+import { AddressModule } from "./modules/address.js";
+import { UsersModule } from "./modules/users.js";
 import { locales, parseRefDate } from "./core/options.js";
 
 export type {
@@ -128,7 +130,7 @@ export type {
 
 export { DEFAULT_REF_DATE } from "./core/options.js";
 
-export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business", "address", "users"] as const;
 
 export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
 export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
@@ -160,6 +162,9 @@ export type {
   RoyaltyStatement,
 } from "./modules/business.js";
 export { CONTRACT_KINDS, INVOICE_KINDS } from "./locales/business.js";
+export type { Address } from "./modules/address.js";
+export type { User, UserRole } from "./modules/users.js";
+export { USER_ROLES } from "./modules/users.js";
 
 export interface RockstarFakerOptions {
   locale?: LocaleCode;
@@ -188,6 +193,8 @@ export class RockstarFaker {
   readonly community: CommunityModule;
   readonly shop: ShopModule;
   readonly business: BusinessModule;
+  readonly address: AddressModule;
+  readonly users: UsersModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -216,6 +223,8 @@ export class RockstarFaker {
     this.community = new CommunityModule(this.engine, () => this._locale);
     this.shop = new ShopModule(this.engine, () => this._locale, this.refDate);
     this.business = new BusinessModule(this.engine, () => this._locale, this.refDate);
+    this.address = new AddressModule(this.engine, () => this._locale);
+    this.users = new UsersModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */
