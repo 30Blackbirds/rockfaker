@@ -94,6 +94,10 @@
       "types": "./dist/entries/shop.d.ts",
       "import": "./dist/entries/shop.js"
     },
+    "./business": {
+      "types": "./dist/entries/business.d.ts",
+      "import": "./dist/entries/business.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"

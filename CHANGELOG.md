@@ -4,6 +4,11 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `business` module: invented music-business contracts, royalty statements, invoices and grant
+  applications, also as `rockfaker/business`.
+
 ## [3.2.0] - 2026-12-27
 
 ### Added
