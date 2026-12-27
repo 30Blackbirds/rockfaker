@@ -5,11 +5,7 @@ Om osv-scanner selv haandhaever ignoreUntil er VERSIONSAFHAENGIGT
 (v1.9.2: ja for udloebne · v2.0.0/v2.5.0: nej — begge maalt). Regn ALDRIG med det.
 Og INGEN kendt version fejler paa en MANGLENDE ignoreUntil — en ignore uden dato
 er permanent og tavs i alle versioner. DET er dette tjeks baerende funktion.
-Se .orchestration/QUALITY-GATES.md for maalingerne.
 eksterne tjek er enhver "midlertidig" accept i praksis permanent.
-
-Distribueret af @klanghaus/quality-config. Kanonisk form: QUALITY-GATES.md.
-Ret her + i noten samtidig.
 
 Parser med tomllib, ikke regex: den tidligere regex-form fejlede i begge
 retninger, og værst tavst — "[[ IgnoredVulns ]]" med whitespace er gyldig TOML
