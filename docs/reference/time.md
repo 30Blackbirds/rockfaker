@@ -1,3 +1,8 @@
+---
+title: "Seeded fake dates, handles and e-mails"
+description: "Repeatable dates, social handles, URLs and e-mail addresses on reserved test domains."
+---
+
 # Time and handles
 
 Dates that mean something, and internet identifiers that reach no one.

@@ -72,7 +72,11 @@ function page(title: string, call: string, doc: string, methods: Method[], modul
       output ? `With seed 42:\n\n\`\`\`json\n${output}\n\`\`\`` : "",
     ].filter(Boolean).join("\n\n");
   });
-  return `---\noutline: 2\n---\n\n# ${title}\n\n${doc}\n\n${parts.join("\n\n")}\n`;
+  const meta = [
+    `title: ${JSON.stringify(`${title} API`)}`,
+    `description: ${JSON.stringify(`${call} in rockfaker: ${methods.map((method) => method.name).join(", ")}. Signatures and seeded example output.`.slice(0, 160))}`,
+  ].join("\n");
+  return `---\n${meta}\noutline: 2\n---\n\n# ${title}\n\n${doc}\n\n${parts.join("\n\n")}\n`;
 }
 
 const out = new URL("docs/api/", root);
@@ -101,7 +105,7 @@ const cards = modules.map((name) => [
   "</div>",
 ].join("\n"));
 const count = modules.reduce((sum, name) => sum + listed[name]!.length, 0);
-write("index", `---\naside: false\n---\n\n# API reference\n\n${modules.length} modules and ${count} methods.\n\n<div class="api-grid">\n${cards.join("\n")}\n</div>\n`);
+write("index", `---\ntitle: "API reference"\ndescription: "Every rockfaker module and method, with signatures and seeded example output."\naside: false\n---\n\n# API reference\n\n${modules.length} modules and ${count} methods.\n\n<div class="api-grid">\n${cards.join("\n")}\n</div>\n`);
 
 writeFileSync(
   new URL("docs/.vitepress/api-sidebar.json", root),

@@ -1,3 +1,8 @@
+---
+title: "JSON fixtures, mock API and JSON Schemas"
+description: "Ready-made JSON test fixtures with JSON Schemas, served directly or through a Mockoon mock API."
+---
+
 # Fixtures and HTTP mocks
 
 The repository has committed JSON under `fixtures/`, generated from seed 42, and

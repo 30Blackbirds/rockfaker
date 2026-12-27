@@ -1,3 +1,8 @@
+---
+title: "Studio, rehearsal room and lease test data"
+description: "Test data for places with rooms, members, leases, notices and house rules."
+---
+
 # Places and intranet
 
 Studio houses, rehearsal-room associations and bands sharing a room, with the daily life inside them. Famous places can be real. Tenants and their bands are invented, because they pay rent, fall behind and argue.

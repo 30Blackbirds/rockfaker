@@ -1,3 +1,8 @@
+---
+title: "Fake invoices, contracts and royalty statements"
+description: "Invented invoices, contracts, royalty statements and grant applications for finance and admin demos."
+---
+
 # Music business
 
 Paperwork for finance and admin demos. Every act, company and figure is invented and marked

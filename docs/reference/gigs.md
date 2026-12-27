@@ -1,3 +1,8 @@
+---
+title: "Gig, tour and festival test data"
+description: "Fake events data: shows, setlists, tour routes, budgets and festival lineups."
+---
+
 # Gigs and tours
 
 Bands, venues, songs and cities are real. Dates, prices, pairings and every festival lineup are made up.

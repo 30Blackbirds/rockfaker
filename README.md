@@ -1,16 +1,24 @@
-# rockfaker
+# rockfaker: seeded fake data for JavaScript and TypeScript
 
-Part of [30Blackbirds](https://github.com/30Blackbirds).
+[![npm](https://img.shields.io/npm/v/rockfaker)](https://www.npmjs.com/package/rockfaker)
+[![CI](https://github.com/30Blackbirds/rockfaker/actions/workflows/ci.yml/badge.svg)](https://github.com/30Blackbirds/rockfaker/actions/workflows/ci.yml)
+[![MIT](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-Seeded fake data for development and tests. Three layers in one repo:
+A zero-dependency fake data library (faker) for tests and demos, with a musical twist: the same seed gives
+the same users, addresses, orders, invoices and gigs on every run, in English, Danish and Swedish.
+
+[Documentation](https://rockfaker.dev) ·
+[Online generator](https://rockfaker.dev/playground) ·
+[API reference](https://rockfaker.dev/api/) ·
+[rockfaker and Faker](https://rockfaker.dev/guide/faker-alternative)
+
+Part of [30Blackbirds](https://github.com/30Blackbirds). Three layers in one repo:
 
 | Layer | Path | Use |
 | --- | --- | --- |
 | **Library** | `src/` | `import { createRockstarFaker } from 'rockfaker'` in code/tests |
 | **Fixtures** | `fixtures/` | Committed JSON — import directly or serve via Mockoon |
 | **HTTP mocks** | `mockoon/` | A Mockoon environment that serves the fixtures as a demo API |
-
-Documentation and playground: <https://rockfaker.dev>.
 
 Zero runtime dependencies in the published library. `@mockoon/cli` is dev-only.
 

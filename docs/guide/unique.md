@@ -1,3 +1,8 @@
+---
+title: "Generate unique fake values"
+description: "Generate lists of unique fake values, such as e-mail addresses or SKUs, without duplicates."
+---
+
 # Unique values
 
 `engine.unique` calls a generator until it has enough different values.

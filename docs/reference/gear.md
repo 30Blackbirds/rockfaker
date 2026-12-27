@@ -1,3 +1,8 @@
+---
+title: "Music gear test data"
+description: "Instruments, amps, pedals, rehearsal rooms and riders as seeded test data."
+---
+
 # Gear
 
 Rehearsal-room and sound-engineer data with real makers and models.

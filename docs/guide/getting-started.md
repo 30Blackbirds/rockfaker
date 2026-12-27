@@ -1,3 +1,8 @@
+---
+title: "Getting started with seeded fake data"
+description: "Install rockfaker from npm and generate the same fake test data on every run with a seed, in TypeScript or JavaScript."
+---
+
 # Getting started
 
 rockfaker makes fake data for development and tests. It is **seeded**: the same seed gives the

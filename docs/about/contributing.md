@@ -1,3 +1,8 @@
+---
+title: "Contributing to rockfaker"
+description: "How to set up, test and contribute to rockfaker."
+---
+
 # Contributing
 
 ```bash

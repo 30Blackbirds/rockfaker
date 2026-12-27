@@ -1,3 +1,8 @@
+---
+title: "Fake course, lesson and quiz data"
+description: "Demo data for learning platforms: organisations, members, courses, lessons and quizzes."
+---
+
 # Education
 
 Demo data for a learning platform, with a musical nod. Hostnames end in `.localhost` and e-mail in `example.test`.
