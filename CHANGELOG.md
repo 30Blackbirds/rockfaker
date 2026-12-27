@@ -4,6 +4,8 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-27
+
 ### Added
 
 - `users` and `address` modules for any app, also as `rockfaker/users` and `rockfaker/address`, with a
@@ -72,7 +74,8 @@ The first version on npm.
 
 Versions before 2.0.0 were not published to npm; their history is in git.
 
-[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.3.0...HEAD
+[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.4.0...HEAD
+[3.4.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.4.0
 [3.3.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.3.0
 [3.2.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.2.0
 [3.1.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.1.0
