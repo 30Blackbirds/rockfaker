@@ -22,6 +22,78 @@
       "types": "./dist/locales/en/index.d.ts",
       "import": "./dist/locales/en/index.js"
     },
+    "./person": {
+      "types": "./dist/entries/person.d.ts",
+      "import": "./dist/entries/person.js"
+    },
+    "./band": {
+      "types": "./dist/entries/band.d.ts",
+      "import": "./dist/entries/band.js"
+    },
+    "./education": {
+      "types": "./dist/entries/education.d.ts",
+      "import": "./dist/entries/education.js"
+    },
+    "./industry": {
+      "types": "./dist/entries/industry.d.ts",
+      "import": "./dist/entries/industry.js"
+    },
+    "./places": {
+      "types": "./dist/entries/places.d.ts",
+      "import": "./dist/entries/places.js"
+    },
+    "./intranet": {
+      "types": "./dist/entries/intranet.d.ts",
+      "import": "./dist/entries/intranet.js"
+    },
+    "./world": {
+      "types": "./dist/entries/world.d.ts",
+      "import": "./dist/entries/world.js"
+    },
+    "./time": {
+      "types": "./dist/entries/time.d.ts",
+      "import": "./dist/entries/time.js"
+    },
+    "./handle": {
+      "types": "./dist/entries/handle.d.ts",
+      "import": "./dist/entries/handle.js"
+    },
+    "./catalog": {
+      "types": "./dist/entries/catalog.d.ts",
+      "import": "./dist/entries/catalog.js"
+    },
+    "./gear": {
+      "types": "./dist/entries/gear.d.ts",
+      "import": "./dist/entries/gear.js"
+    },
+    "./gig": {
+      "types": "./dist/entries/gig.d.ts",
+      "import": "./dist/entries/gig.js"
+    },
+    "./tour": {
+      "types": "./dist/entries/tour.d.ts",
+      "import": "./dist/entries/tour.js"
+    },
+    "./festival": {
+      "types": "./dist/entries/festival.d.ts",
+      "import": "./dist/entries/festival.js"
+    },
+    "./soundcheck": {
+      "types": "./dist/entries/soundcheck.d.ts",
+      "import": "./dist/entries/soundcheck.js"
+    },
+    "./fans": {
+      "types": "./dist/entries/fans.d.ts",
+      "import": "./dist/entries/fans.js"
+    },
+    "./community": {
+      "types": "./dist/entries/community.d.ts",
+      "import": "./dist/entries/community.js"
+    },
+    "./shop": {
+      "types": "./dist/entries/shop.d.ts",
+      "import": "./dist/entries/shop.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./mockoon/*": "./mockoon/*"
   },

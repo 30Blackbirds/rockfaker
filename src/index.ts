@@ -18,9 +18,7 @@ import { FestivalModule } from "./modules/festival.js";
 import { FansModule } from "./modules/fans.js";
 import { CommunityModule } from "./modules/community.js";
 import { ShopModule } from "./modules/shop.js";
-import en from "./locales/en/index.js";
-import da from "./locales/da/index.js";
-import sv from "./locales/sv/index.js";
+import { locales, parseRefDate } from "./core/options.js";
 
 export type {
   LocaleCode,
@@ -127,8 +125,7 @@ export type {
   Weekday,
 } from "./modules/time.js";
 
-/** Default reference date for relative dates. Fixed, so seeded output never depends on today. */
-export const DEFAULT_REF_DATE = "2026-01-01T00:00:00.000Z";
+export { DEFAULT_REF_DATE } from "./core/options.js";
 
 export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop"] as const;
 
@@ -148,8 +145,6 @@ export type {
   StockStatus,
 } from "./modules/shop.js";
 export { SHOP_CATEGORIES } from "./locales/shop.js";
-
-const locales: Record<LocaleCode, RockstarLocale> = { en, da, sv };
 
 export interface RockstarFakerOptions {
   locale?: LocaleCode;
@@ -183,8 +178,7 @@ export class RockstarFaker {
   private readonly _refDate: number;
 
   constructor(options: RockstarFakerOptions = {}) {
-    this._refDate = new Date(options.refDate ?? DEFAULT_REF_DATE).getTime();
-    if (Number.isNaN(this._refDate)) throw new Error(`Off beat: invalid refDate "${String(options.refDate)}"`);
+    this._refDate = parseRefDate(options.refDate);
     this._locale = locales[options.locale ?? "en"];
     this.engine = new Engine(options.seed);
     this.person = new PersonModule(this.engine, this._locale);
