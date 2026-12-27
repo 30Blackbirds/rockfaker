@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/courses.schema.json",
+  "title": "Courses",
+  "description": "fixtures/education/courses.seed-*.json and GET /courses in the demo API.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/course"
+  },
+  "$defs": {
+    "course": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moduleTitle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instructor": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "moduleTitle",
+        "subject",
+        "instructor"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -16,6 +16,29 @@ import courses from "rockfaker/fixtures/education/courses.seed-42.json";
 | `fixtures/gigs/` | Shows |
 | `fixtures/shop/` | Music shop products |
 
+## JSON Schemas
+
+Every fixture has a [JSON Schema](https://json-schema.org) (draft 2020-12) under `schemas/`, so a
+backend in any language can validate the data or generate types from it.
+
+```ts
+import schema from "rockfaker/schemas/products.schema.json";
+```
+
+| Schema | Describes |
+| --- | --- |
+| [courses](https://rockfaker.dev/schemas/courses.schema.json) | `fixtures/education/courses.*`, `GET /courses` |
+| [demo](https://rockfaker.dev/schemas/demo.schema.json) | `fixtures/education/demo.*` |
+| [places](https://rockfaker.dev/schemas/places.schema.json) | `fixtures/places/places.*` |
+| [intranet](https://rockfaker.dev/schemas/intranet.schema.json) | `fixtures/places/intranet.*` |
+| [famous-places](https://rockfaker.dev/schemas/famous-places.schema.json) | `fixtures/places/famous-places.json` |
+| [gigs](https://rockfaker.dev/schemas/gigs.schema.json) | `fixtures/gigs/`, `GET /gigs` |
+| [products](https://rockfaker.dev/schemas/products.schema.json) | `fixtures/shop/`, `GET /products` |
+| [manifest](https://rockfaker.dev/schemas/manifest.schema.json) | `fixtures/manifest.json` |
+
+The schemas are strict: a field they do not list is an error. `GET /places` in the demo API returns
+the whole `places` file, so it matches that schema.
+
 ## Serve them over HTTP
 
 Using the npm package? See [Set up Mockoon](/guide/mockoon). From a clone:

@@ -60,6 +60,9 @@ The demo API serves `/courses`, `/places`, `/gigs` and `/products`:
 const gigs = await fetch("http://localhost:4010/gigs").then((r) => r.json());
 ```
 
+Each fixture has a JSON Schema under `schemas/` (`rockfaker/schemas/products.schema.json`), see
+[Fixtures and HTTP mocks](https://rockfaker.dev/guide/fixtures).
+
 Import fixtures without HTTP:
 
 ```ts

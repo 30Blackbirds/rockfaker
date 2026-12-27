@@ -136,3 +136,4 @@ dist
 .pnp.*
 docs/api/
 docs/.vitepress/api-sidebar.json
+docs/public/schemas/
