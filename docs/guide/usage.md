@@ -22,6 +22,24 @@ const faker = createRockstarFaker({ seed: 1 });
 const users = faker.engine.multiple(() => faker.person.fullName(), { count: 10 });
 ```
 
+## One module at a time
+
+Each module can also be imported on its own, so your code loads less:
+
+```ts
+import { createGig } from "rockfaker/gig";
+
+const gig = createGig({ seed: 42, locale: "da" });
+gig.setlist();
+```
+
+The function is `create` plus the module name (`createPerson`, `createShop`, `createSoundcheck`),
+and it takes the same `seed`, `locale` and `refDate` as `createRockstarFaker`. With the same options
+you get the same data as from the full faker.
+
+Every module starts its own sequence from the seed. Use `createRockstarFaker` when several modules
+should share one, or when you need `template`, `multiple` or `unique`.
+
 ## Without installing anything
 
 Use the [playground](/playground), or connect an AI assistant through the [MCP server](/guide/mcp).

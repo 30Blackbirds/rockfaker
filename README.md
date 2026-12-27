@@ -32,6 +32,16 @@ faker.education.courses(5);
 faker.person.fullName();
 ```
 
+### One module at a time
+
+```ts
+import { createGig } from "rockfaker/gig";
+
+createGig({ seed: 42 }).setlist();
+```
+
+Every module has its own entry point; see [Usage](https://rockfaker.dev/guide/usage).
+
 ## Quick start (fixtures + Mockoon)
 
 ```bash

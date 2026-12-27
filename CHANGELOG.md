@@ -4,6 +4,11 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- An entry point for each module, such as `rockfaker/gig` with `createGig()`. The seeded output is
+  the same as from the full faker.
+
 ## [3.0.0] - 2026-12-26
 
 ### Changed
