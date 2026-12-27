@@ -4,6 +4,11 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- JSON Schemas for every fixture: `rockfaker/schemas/<name>.schema.json`, also at
+  `https://rockfaker.dev/schemas/`.
+
 ## [3.1.0] - 2026-12-27
 
 ### Added

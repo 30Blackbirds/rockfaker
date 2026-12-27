@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/intranet.schema.json",
+  "title": "Place intranets",
+  "description": "fixtures/places/intranet.{locale}.seed-*.json. Ids refer to the places file of the same locale and seed.",
+  "type": "object",
+  "properties": {
+    "_meta": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "locale": {
+          "enum": [
+            "da",
+            "sv",
+            "en"
+          ]
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dayOffsets": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "seed",
+        "locale",
+        "generator",
+        "dayOffsets"
+      ],
+      "additionalProperties": false
+    },
+    "intranets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/intranet"
+      }
+    }
+  },
+  "required": [
+    "_meta",
+    "intranets"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "intranet": {
+      "type": "object",
+      "properties": {
+        "placeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "houseRooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/houseRoom"
+          }
+        },
+        "leases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lease"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/message"
+          }
+        },
+        "notices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/notice"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rulesVersion"
+          }
+        },
+        "details": {
+          "$ref": "#/$defs/details"
+        }
+      },
+      "required": [
+        "placeId",
+        "houseRooms",
+        "leases",
+        "messages",
+        "notices",
+        "rules",
+        "details"
+      ],
+      "additionalProperties": false
+    },
+    "houseRoom": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "enum": [
+            "house",
+            "tenants"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "name",
+        "audience"
+      ],
+      "additionalProperties": false
+    },
+    "lease": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenantId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bandId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "active",
+            "starting",
+            "notice"
+          ]
+        },
+        "startDayOffset": {
+          "type": "integer"
+        },
+        "endDayOffset": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "tenantId",
+        "bandId",
+        "state",
+        "startDayOffset"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minutesAgo": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "roomId",
+        "authorId",
+        "text",
+        "minutesAgo"
+      ],
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "audience": {
+          "enum": [
+            "house",
+            "tenants",
+            "studios"
+          ]
+        },
+        "roomIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "urgent": {
+          "type": "boolean"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "channels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mail",
+              "push"
+            ]
+          },
+          "minItems": 1
+        },
+        "minutesAgo": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "audience",
+        "roomIds",
+        "title",
+        "body",
+        "urgent",
+        "pinned",
+        "channels",
+        "minutesAgo"
+      ],
+      "additionalProperties": false
+    },
+    "rulesVersion": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "significant": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "significant",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "details": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postcode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+$"
+        }
+      },
+      "required": [
+        "street",
+        "postcode",
+        "city",
+        "email"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

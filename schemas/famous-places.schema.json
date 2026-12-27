@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/famous-places.schema.json",
+  "title": "Famous places",
+  "description": "fixtures/places/famous-places.json: real studios, rehearsal rooms and associations.",
+  "type": "object",
+  "properties": {
+    "studios": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/famousPlace"
+      }
+    },
+    "rehearsalRooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/famousPlace"
+      }
+    },
+    "associations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/famousPlace"
+      }
+    }
+  },
+  "required": [
+    "studios",
+    "rehearsalRooms",
+    "associations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "famousPlace": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "knownFor": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "city",
+        "country",
+        "knownFor"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

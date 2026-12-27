@@ -63,7 +63,8 @@ bun run playground        # interactive REPL
 1. Extend locale data and/or `src/modules/` — keep **seeded** PRNG via `Engine`.
 2. Run `bun test` — add tests for stable seed output.
 3. Update `scripts/generate-fixtures.ts` if fixtures should reflect new shapes.
-4. Run `bun run fixtures:gen` and commit `fixtures/` changes.
+4. Run `bun run fixtures:gen` and commit `fixtures/` changes. A new or changed shape also needs its
+   JSON Schema in `schemas/` (`bun test` fails until it matches).
 5. Point Mockoon routes at fixture files (`bodyType: FILE`) — avoid duplicating large
    JSON inline in `mockoon/*.json`.
 6. Document new endpoints in `mockoon/README.md`.

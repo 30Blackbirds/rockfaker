@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/places.schema.json",
+  "title": "Places",
+  "description": "fixtures/places/places.{locale}.seed-*.json: labels, sign-in actors and places with rooms, people and bands.",
+  "type": "object",
+  "properties": {
+    "_meta": {
+      "type": "object",
+      "properties": {
+        "seed": {
+          "type": "integer"
+        },
+        "locale": {
+          "enum": [
+            "da",
+            "sv",
+            "en"
+          ]
+        },
+        "generator": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "seed",
+        "locale",
+        "generator"
+      ],
+      "additionalProperties": false
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "type": "object",
+          "properties": {
+            "studio_house": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rehearsal_association": {
+              "type": "string",
+              "minLength": 1
+            },
+            "band": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "studio_house",
+            "rehearsal_association",
+            "band"
+          ],
+          "additionalProperties": false
+        },
+        "roles": {
+          "type": "object",
+          "properties": {
+            "studio_house": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "board_member": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tenant": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time_share": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "engineer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "internal": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "owner",
+                "board_member",
+                "tenant",
+                "time_share",
+                "engineer",
+                "internal"
+              ],
+              "additionalProperties": false
+            },
+            "rehearsal_association": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "board_member": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tenant": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time_share": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "engineer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "internal": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "owner",
+                "board_member",
+                "tenant",
+                "time_share",
+                "engineer",
+                "internal"
+              ],
+              "additionalProperties": false
+            },
+            "band": {
+              "type": "object",
+              "properties": {
+                "owner": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "board_member": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "tenant": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "time_share": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "engineer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "internal": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "owner",
+                "board_member",
+                "tenant",
+                "time_share",
+                "engineer",
+                "internal"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "studio_house",
+            "rehearsal_association",
+            "band"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kinds",
+        "roles"
+      ],
+      "additionalProperties": false
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    }
+  },
+  "required": [
+    "_meta",
+    "labels",
+    "actors",
+    "places"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "role": {
+          "enum": [
+            "owner",
+            "tenant",
+            "outsider",
+            "team"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+$"
+        },
+        "placeId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "name",
+        "email"
+      ],
+      "additionalProperties": false
+    },
+    "place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "studio_house",
+            "rehearsal_association",
+            "band"
+          ]
+        },
+        "kindLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roomCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "famous": {
+          "type": "object",
+          "properties": {
+            "knownFor": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "knownFor"
+          ],
+          "additionalProperties": false
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room"
+          }
+        },
+        "people": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/person"
+          }
+        },
+        "bands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/band"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "kind",
+        "kindLabel",
+        "name",
+        "area",
+        "city",
+        "country",
+        "roomCount",
+        "rooms",
+        "people",
+        "bands"
+      ],
+      "additionalProperties": false
+    },
+    "room": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "live_room",
+            "control_room",
+            "vocal_booth",
+            "mixing_suite",
+            "drum_room",
+            "rehearsal_room"
+          ]
+        },
+        "kindLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sizeM2": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tenancy": {
+          "enum": [
+            "tenant",
+            "time_share",
+            "vacant"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "kindLabel",
+        "sizeM2",
+        "capacity",
+        "tenancy"
+      ],
+      "additionalProperties": false
+    },
+    "person": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "pattern": "^[^@\\s]+@[^@\\s]+$"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "owner",
+              "board_member",
+              "tenant",
+              "time_share",
+              "engineer",
+              "internal"
+            ]
+          },
+          "minItems": 1
+        },
+        "roomIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "bandId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stageName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instrument": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "roles",
+        "roomIds"
+      ],
+      "additionalProperties": false
+    },
+    "band": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "genre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenancy": {
+          "enum": [
+            "tenant",
+            "time_share"
+          ]
+        },
+        "memberIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "genre",
+        "roomId",
+        "tenancy",
+        "memberIds"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

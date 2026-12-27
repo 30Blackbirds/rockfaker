@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/gigs.schema.json",
+  "title": "Shows",
+  "description": "fixtures/gigs/gigs.seed-*.json and GET /gigs in the demo API.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/show"
+  },
+  "$defs": {
+    "show": {
+      "type": "object",
+      "properties": {
+        "band": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "doors": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "setTime": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "curfew": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ticketPrice": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "enum": [
+            "DKK",
+            "GBP",
+            "USD",
+            "EUR"
+          ]
+        },
+        "support": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "band",
+        "venue",
+        "city",
+        "country",
+        "date",
+        "doors",
+        "setTime",
+        "curfew",
+        "capacity",
+        "ticketPrice",
+        "currency",
+        "support"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
