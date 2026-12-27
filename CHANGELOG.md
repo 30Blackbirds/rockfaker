@@ -4,6 +4,8 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-27
+
 ### Added
 
 - An entry point for each module, such as `rockfaker/gig` with `createGig()`. The seeded output is
@@ -51,6 +53,7 @@ The first version on npm.
 
 Versions before 2.0.0 were not published to npm; their history is in git.
 
-[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.0.0...HEAD
+[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.1.0...HEAD
+[3.1.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.1.0
 [3.0.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.0.0
 [2.0.0]: https://github.com/30Blackbirds/rockfaker/commit/c810da8
