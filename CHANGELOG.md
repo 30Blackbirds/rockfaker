@@ -4,6 +4,8 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-27
+
 ### Changed
 
 - Better search and share information on rockfaker.dev and in the npm description and keywords.
@@ -78,7 +80,8 @@ The first version on npm.
 
 Versions before 2.0.0 were not published to npm; their history is in git.
 
-[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.4.0...HEAD
+[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.4.1...HEAD
+[3.4.1]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.4.1
 [3.4.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.4.0
 [3.3.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.3.0
 [3.2.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.2.0
