@@ -1,3 +1,8 @@
+---
+title: "Mock REST API with Mockoon"
+description: "Set up a local mock REST API with Mockoon that serves seeded JSON fixtures for users, products, gigs and courses."
+---
+
 # Set up Mockoon
 
 [Mockoon](https://mockoon.com) serves rockfaker's JSON fixtures over HTTP, so an app can call a

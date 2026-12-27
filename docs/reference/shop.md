@@ -1,3 +1,8 @@
+---
+title: "Fake e-commerce data: products and orders"
+description: "Fake webshop data with products, prices, stock, reviews, orders and returns whose totals add up."
+---
+
 # Music shop
 
 A made-up store selling real products, for webshop demos. Prices are rough, stock, reviews and

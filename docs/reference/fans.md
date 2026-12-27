@@ -1,3 +1,8 @@
+---
+title: "Fake profiles, reviews and chat messages"
+description: "Fake fan profiles, reviews, merch orders, forum threads and group chat messages."
+---
+
 # Fans and community
 
 The people in front of the stage. All invented.

@@ -4,6 +4,10 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Changed
+
+- Better search and share information on rockfaker.dev and in the npm description and keywords.
+
 ## [3.4.0] - 2026-12-27
 
 ### Added

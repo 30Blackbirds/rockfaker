@@ -1,3 +1,8 @@
+---
+title: "Fake data in Danish, Swedish and English"
+description: "Generate Danish, Swedish and English test data with local names, streets, postal codes and currencies."
+---
+
 # Localization
 
 Three locales: `en`, `da` and `sv`.

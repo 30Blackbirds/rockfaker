@@ -1,3 +1,8 @@
+---
+title: "Fake names and bands"
+description: "Generate fake person names, stage names, bands, albums and setlists from musicians, with a seed."
+---
+
 # People and bands
 
 Names of players and the bands they are in.

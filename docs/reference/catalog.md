@@ -1,3 +1,8 @@
+---
+title: "Album, track and record label test data"
+description: "Test data for music catalogs: albums, tracklists, record labels, credits and reviews."
+---
+
 # Catalog and industry
 
 What bands release and who releases it: real albums, tracklists and labels. Credits and reviews are made up.

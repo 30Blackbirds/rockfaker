@@ -1,3 +1,8 @@
+---
+title: "Seeds, locales and composing test data"
+description: "How seeds keep fake data repeatable, how locales work and how to compose strings with templates."
+---
+
 # Seeds, locales and composing
 
 ## Seeds

@@ -1,4 +1,6 @@
 ---
+title: "Seeded fake data for JavaScript and TypeScript"
+description: "Generate repeatable fake test data with a seed: people, users, addresses, shops and more, in English, Danish and Swedish. Zero dependencies, MIT."
 layout: home
 hero:
   name: rockfaker

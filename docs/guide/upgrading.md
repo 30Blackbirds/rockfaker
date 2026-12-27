@@ -1,3 +1,8 @@
+---
+title: "Upgrading rockfaker"
+description: "What changes when you upgrade rockfaker to version 2.0 or 3.0: seeded output, fixture paths and the mock API."
+---
+
 # Upgrading to 2.0
 
 Version 2.0 swaps invented names for real ones. The method names are the same, but **seeded output

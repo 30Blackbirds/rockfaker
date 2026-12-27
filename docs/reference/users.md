@@ -1,3 +1,8 @@
+---
+title: "Fake users and addresses"
+description: "Generate fake user accounts with unique test e-mails, roles, handles and postal addresses."
+---
+
 # Users and addresses
 
 General data for any app. User names combine musicians' first and last names, handles are gear wordplay,

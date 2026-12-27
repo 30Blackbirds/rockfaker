@@ -1,3 +1,8 @@
+---
+title: "Real musicians, venues, labels and studios"
+description: "Public facts about musicians, venues, festivals, record labels and studios for realistic demos."
+---
+
 # World (real names)
 
 Real, public facts shared by every language: names do not translate. Use these when a demo needs something people recognise.

@@ -1,3 +1,8 @@
+---
+title: "Data sources"
+description: "Where rockfaker's names, albums, venues and gear come from and how they are licensed."
+---
+
 # Data sources
 
 | Data | Source |

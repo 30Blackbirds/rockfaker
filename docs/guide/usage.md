@@ -1,3 +1,8 @@
+---
+title: "Using the fake data library in tests"
+description: "Create a seeded faker, call its modules and import one module at a time to keep tests and bundles small."
+---
+
 # Usage
 
 Create a faker with a seed, then ask its modules for data.

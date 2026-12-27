@@ -1,0 +1,14 @@
+# rockfaker
+
+> Seeded fake data for JavaScript and TypeScript tests and demos, with a musical twist. Locales: en, da, sv. MIT. Install: npm install --save-dev rockfaker
+
+## Docs
+
+- [Getting started with seeded fake data](https://rockfaker.dev/guide/getting-started)
+- [Using the fake data library in tests](https://rockfaker.dev/guide/usage)
+- [Fake data in Danish, Swedish and English](https://rockfaker.dev/guide/localization)
+- [JSON fixtures, mock API and JSON Schemas](https://rockfaker.dev/guide/fixtures)
+- [Mock REST API with Mockoon](https://rockfaker.dev/guide/mockoon)
+- [MCP server for seeded test data](https://rockfaker.dev/guide/mcp)
+- [API reference](https://rockfaker.dev/api/)
+- [Fake data generator online](https://rockfaker.dev/playground)

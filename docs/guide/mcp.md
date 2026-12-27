@@ -1,3 +1,8 @@
+---
+title: "MCP server for seeded test data"
+description: "Let an AI assistant generate repeatable test data through the rockfaker Model Context Protocol server."
+---
+
 # MCP server
 
 An AI assistant can ask for seeded data through the
