@@ -17,9 +17,9 @@ The library and its methods are unchanged. Fixtures and the mock are now generic
 
 | 2.x | 3.0 |
 | --- | --- |
-| `fixtures/backtone/` | `fixtures/places/` |
-| `fixtures/etude/courses.seed-42.json` | `fixtures/education/courses.seed-42.json` |
+| The places and intranet fixtures | `fixtures/places/` |
+| The courses fixture | `fixtures/education/courses.seed-42.json` |
 | Tenant bootstrap, theme tokens and key set fixtures | Removed |
-| `mockoon/etude.json` | `mockoon/demo-api.json` with `/courses`, `/places`, `/gigs`, `/products` |
+| The old Mockoon environment | `mockoon/demo-api.json` with `/courses`, `/places`, `/gigs`, `/products` |
 
 The test identities in the places fixtures now use `@places.example.test`.
