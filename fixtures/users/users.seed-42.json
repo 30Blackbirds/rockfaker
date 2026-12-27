@@ -1,0 +1,202 @@
+[
+  {
+    "id": "usr-554044",
+    "name": "Ozzy Richards",
+    "firstName": "Ozzy",
+    "lastName": "Richards",
+    "handle": "shreddy_freddie",
+    "email": "ozzy.richards@example.test",
+    "role": "editor",
+    "favouriteGenre": "Garage Rock",
+    "address": {
+      "street": "Backbeat Terrace 26",
+      "postalCode": "67711",
+      "area": "Silver Lake",
+      "city": "Los Angeles",
+      "country": "United States"
+    },
+    "createdAt": "2021-02-28",
+    "lastSeenAt": "2024-07-27",
+    "active": true
+  },
+  {
+    "id": "usr-994926",
+    "name": "Kurt Raitt",
+    "firstName": "Kurt",
+    "lastName": "Raitt",
+    "handle": "drop_d_forever",
+    "email": "kurt.raitt@example.test",
+    "role": "member",
+    "favouriteGenre": "Glam Rock",
+    "address": {
+      "street": "Cowbell Court 148",
+      "postalCode": "68697",
+      "area": "Temple Bar",
+      "city": "Dublin",
+      "country": "Ireland"
+    },
+    "createdAt": "2025-06-27",
+    "lastSeenAt": "2025-09-16",
+    "active": false
+  },
+  {
+    "id": "usr-055136",
+    "name": "Freddie Rose",
+    "firstName": "Freddie",
+    "lastName": "Rose",
+    "handle": "riff_hoarder_1987",
+    "email": "freddie.rose@example.test",
+    "role": "member",
+    "favouriteGenre": "Stoner Rock",
+    "address": {
+      "street": "Power Chord Street 50",
+      "postalCode": "97398",
+      "area": "Brooklyn",
+      "city": "New York",
+      "country": "United States"
+    },
+    "createdAt": "2025-01-02",
+    "lastSeenAt": "2025-01-24",
+    "active": true
+  },
+  {
+    "id": "usr-434685",
+    "name": "Jack Jett",
+    "firstName": "Jack",
+    "lastName": "Jett",
+    "handle": "stairway_to_snare",
+    "email": "jack.jett@example.test",
+    "role": "editor",
+    "favouriteGenre": "Doom Metal",
+    "address": {
+      "street": "Cowbell Court 75",
+      "postalCode": "84015",
+      "area": "Camden",
+      "city": "London",
+      "country": "United Kingdom"
+    },
+    "createdAt": "2025-10-09",
+    "lastSeenAt": "2025-12-10",
+    "active": true
+  },
+  {
+    "id": "usr-941113",
+    "name": "Eddie Nicks",
+    "firstName": "Eddie",
+    "lastName": "Nicks",
+    "handle": "shreddy_freddie",
+    "email": "eddie.nicks@example.test",
+    "role": "member",
+    "favouriteGenre": "Thrash Metal",
+    "address": {
+      "street": "Stairway Lane 4",
+      "postalCode": "31792",
+      "area": "Temple Bar",
+      "city": "Dublin",
+      "country": "Ireland"
+    },
+    "createdAt": "2023-11-06",
+    "lastSeenAt": "2025-10-27",
+    "active": true
+  },
+  {
+    "id": "usr-259272",
+    "name": "Slash Jagger",
+    "firstName": "Slash",
+    "lastName": "Jagger",
+    "handle": "shreddy_iggy",
+    "email": "slash.jagger@example.test",
+    "role": "editor",
+    "favouriteGenre": "Doom Metal",
+    "address": {
+      "street": "Stairway Lane 108",
+      "postalCode": "33526",
+      "area": "Kreuzberg",
+      "city": "Berlin",
+      "country": "Germany"
+    },
+    "createdAt": "2024-10-15",
+    "lastSeenAt": null,
+    "active": false
+  },
+  {
+    "id": "usr-124141",
+    "name": "Iggy Joplin",
+    "firstName": "Iggy",
+    "lastName": "Joplin",
+    "handle": "shreddy_freddie",
+    "email": "iggy.joplin@example.test",
+    "role": "member",
+    "favouriteGenre": "Hard Rock",
+    "address": {
+      "street": "Stairway Lane 10",
+      "postalCode": "71260",
+      "area": "East Nashville",
+      "city": "Nashville",
+      "country": "United States"
+    },
+    "createdAt": "2022-07-22",
+    "lastSeenAt": "2022-11-10",
+    "active": true
+  },
+  {
+    "id": "usr-117554",
+    "name": "Kurt Joplin",
+    "firstName": "Kurt",
+    "lastName": "Joplin",
+    "handle": "wah_goblin_1967",
+    "email": "kurt.joplin@example.test",
+    "role": "member",
+    "favouriteGenre": "Doom Metal",
+    "address": {
+      "street": "Backbeat Terrace 195",
+      "postalCode": "45897",
+      "area": "Brooklyn",
+      "city": "New York",
+      "country": "United States"
+    },
+    "createdAt": "2024-04-21",
+    "lastSeenAt": "2025-08-28",
+    "active": true
+  },
+  {
+    "id": "usr-977376",
+    "name": "Debbie Kilmister",
+    "firstName": "Debbie",
+    "lastName": "Kilmister",
+    "handle": "shreddy_kurt",
+    "email": "debbie.kilmister@example.test",
+    "role": "member",
+    "favouriteGenre": "Classic Rock",
+    "address": {
+      "street": "Overdrive Drive 104",
+      "postalCode": "42449",
+      "area": "Capitol Hill",
+      "city": "Seattle",
+      "country": "United States"
+    },
+    "createdAt": "2023-08-12",
+    "lastSeenAt": "2024-03-07",
+    "active": true
+  },
+  {
+    "id": "usr-915716",
+    "name": "Eddie Mercury",
+    "firstName": "Eddie",
+    "lastName": "Mercury",
+    "handle": "kickdrum_gremlin",
+    "email": "eddie.mercury@example.test",
+    "role": "editor",
+    "favouriteGenre": "Hard Rock",
+    "address": {
+      "street": "Overdrive Drive 125",
+      "postalCode": "72381",
+      "area": "Brooklyn",
+      "city": "New York",
+      "country": "United States"
+    },
+    "createdAt": "2025-11-24",
+    "lastSeenAt": "2025-12-07",
+    "active": true
+  }
+]

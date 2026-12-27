@@ -42,6 +42,7 @@ To start it with your project, add a script to `package.json`:
 | GET | `/places` | Studios, rehearsal rooms and bands |
 | GET | `/gigs` | Shows |
 | GET | `/products` | Music shop products |
+| GET | `/users` | User accounts |
 
 ## Serve other data
 

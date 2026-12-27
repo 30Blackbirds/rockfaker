@@ -98,6 +98,14 @@
       "types": "./dist/entries/business.d.ts",
       "import": "./dist/entries/business.js"
     },
+    "./address": {
+      "types": "./dist/entries/address.d.ts",
+      "import": "./dist/entries/address.js"
+    },
+    "./users": {
+      "types": "./dist/entries/users.d.ts",
+      "import": "./dist/entries/users.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"

@@ -282,6 +282,17 @@ faker.business.invoice({ kind: "studioDay" }); // lines, VAT and total that add 
 faker.business.grant(); // fund, programme, amount and deadline
 ```
 
+## Users and addresses
+
+General data for any app. Names come from musicians, streets are music wordplay in real cities and e-mail
+is under `example.test`.
+
+```ts
+faker.users.user({ role: "editor" }); // id, name, handle, e-mail, role, genre, address, dates
+faker.users.users(20); // unique e-mail addresses
+faker.address.full(); // street, postal code, area, city, country
+```
+
 ## Data sources
 
 Artists, members, albums, tracks and labels come from [MusicBrainz](https://musicbrainz.org) (CC0);
