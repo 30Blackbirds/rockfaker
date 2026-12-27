@@ -270,6 +270,18 @@ faker.shop.order(); // lines, shipping and total that add up
 faker.shop.returnRequest();
 ```
 
+## Music business
+
+Contracts, royalty statements, invoices and grant applications for finance and admin demos. Every act,
+company and figure is invented, and there are no account, VAT or company numbers.
+
+```ts
+faker.business.contract({ kind: "record" }); // term, territory, share, advance, clause
+faker.business.royaltyStatement(); // last quarter, with the advance recouped first
+faker.business.invoice({ kind: "studioDay" }); // lines, VAT and total that add up
+faker.business.grant(); // fund, programme, amount and deadline
+```
+
 ## Data sources
 
 Artists, members, albums, tracks and labels come from [MusicBrainz](https://musicbrainz.org) (CC0);

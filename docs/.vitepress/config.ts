@@ -46,6 +46,7 @@ export default defineConfig({
           { text: "Catalog and industry", link: "/reference/catalog" },
           { text: "Gear", link: "/reference/gear" },
           { text: "Music shop", link: "/reference/shop" },
+          { text: "Music business", link: "/reference/business" },
           { text: "Gigs and tours", link: "/reference/gigs" },
           { text: "Fans and community", link: "/reference/fans" },
           { text: "Time and handles", link: "/reference/time" },

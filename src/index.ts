@@ -18,6 +18,7 @@ import { FestivalModule } from "./modules/festival.js";
 import { FansModule } from "./modules/fans.js";
 import { CommunityModule } from "./modules/community.js";
 import { ShopModule } from "./modules/shop.js";
+import { BusinessModule } from "./modules/business.js";
 import { locales, parseRefDate } from "./core/options.js";
 
 export type {
@@ -127,7 +128,7 @@ export type {
 
 export { DEFAULT_REF_DATE } from "./core/options.js";
 
-export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business"] as const;
 
 export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
 export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
@@ -145,6 +146,20 @@ export type {
   StockStatus,
 } from "./modules/shop.js";
 export { SHOP_CATEGORIES } from "./locales/shop.js";
+export type {
+  BusinessCurrency,
+  Contract,
+  ContractKind,
+  Grant,
+  Invoice,
+  InvoiceKind,
+  InvoiceLine,
+  InvoiceStatus,
+  RoyaltyLine,
+  RoyaltySource,
+  RoyaltyStatement,
+} from "./modules/business.js";
+export { CONTRACT_KINDS, INVOICE_KINDS } from "./locales/business.js";
 
 export interface RockstarFakerOptions {
   locale?: LocaleCode;
@@ -172,6 +187,7 @@ export class RockstarFaker {
   readonly fans: FansModule;
   readonly community: CommunityModule;
   readonly shop: ShopModule;
+  readonly business: BusinessModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -199,6 +215,7 @@ export class RockstarFaker {
     this.fans = new FansModule(this.engine, () => this._locale, this.refDate);
     this.community = new CommunityModule(this.engine, () => this._locale);
     this.shop = new ShopModule(this.engine, () => this._locale, this.refDate);
+    this.business = new BusinessModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */
