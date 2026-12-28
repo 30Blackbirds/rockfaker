@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/companies.schema.json",
+  "title": "Companies",
+  "description": "fixtures/companies/companies.seed-*.json and GET /companies in the demo API.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/company"
+  },
+  "$defs": {
+    "address": {
+      "type": "object",
+      "properties": {
+        "street": {
+          "type": "string",
+          "minLength": 1
+        },
+        "postalCode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1
+        },
+        "country": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "street",
+        "postalCode",
+        "area",
+        "city",
+        "country"
+      ],
+      "additionalProperties": false
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^cmp-\\d{6}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legalForm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "industry": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slogan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "registrationNumber": {
+          "type": "string",
+          "pattern": "^00[\\d-]+$"
+        },
+        "website": {
+          "type": "string",
+          "pattern": "^https://[a-z0-9-]+\\.example\\.test$"
+        },
+        "email": {
+          "type": "string",
+          "pattern": "@[a-z0-9-]+\\.example\\.test$"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "$ref": "#/$defs/address"
+        },
+        "employees": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "founded": {
+          "type": "integer"
+        },
+        "invented": {
+          "const": true
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "legalForm",
+        "industry",
+        "slogan",
+        "registrationNumber",
+        "website",
+        "email",
+        "phone",
+        "address",
+        "employees",
+        "founded",
+        "invented"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

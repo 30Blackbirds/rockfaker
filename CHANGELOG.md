@@ -4,6 +4,12 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `company` module: invented companies with names, registration numbers, test domains, addresses,
+  departments, job titles and slogans. Also importable as `rockfaker/company`, with a fixture, its JSON
+  Schema and `GET /companies` in the demo API. Existing output is unchanged.
+
 ## [3.5.0] - 2026-12-28
 
 ### Added

@@ -25,6 +25,7 @@ const FIXTURE_SCHEMAS: [RegExp, string][] = [
   [/^gigs\/gigs\./, "gigs"],
   [/^shop\/products\./, "products"],
   [/^users\/users\./, "users"],
+  [/^companies\/companies\./, "companies"],
   [/^places\/famous-places\.json$/, "famous-places"],
   [/^places\/places\./, "places"],
   [/^places\/intranet\./, "intranet"],
@@ -51,6 +52,7 @@ describe("fixture schemas", () => {
       expect(errors("gigs", [faker.gig.show(), faker.gig.show()])).toBeNull();
       expect(errors("products", faker.shop.products(20))).toBeNull();
       expect(errors("users", faker.users.users(20))).toBeNull();
+      expect(errors("companies", faker.company.companies(20))).toBeNull();
       const { places } = faker.places.demoBundle();
       expect(errors("intranet", { _meta: { ..._meta, dayOffsets: "x" }, ...faker.intranet.demoBundle(places) })).toBeNull();
     }
