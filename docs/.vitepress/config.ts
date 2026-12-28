@@ -86,6 +86,7 @@ export default defineConfig({
         items: [
           { text: "People and bands", link: "/reference/people" },
           { text: "Users and addresses", link: "/reference/users" },
+          { text: "Basic values", link: "/reference/primitives" },
           { text: "Catalog and industry", link: "/reference/catalog" },
           { text: "Gear", link: "/reference/gear" },
           { text: "Music shop", link: "/reference/shop" },

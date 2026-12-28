@@ -47,6 +47,7 @@ const DEFAULT_ARGS: Record<string, unknown[]> = {
   "places.roleLabel": ["owner"],
   "places.rooms": ["rehearsal_association", 2],
   "intranet.houseRooms": ["place-1"],
+  "date.between": [{ from: "2020-01-01", to: "2025-01-01" }],
 };
 
 function example(module: string, method: string): string {
