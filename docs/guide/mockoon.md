@@ -49,6 +49,7 @@ To start it with your project, add a script to `package.json`:
 | GET | `/products` | Music shop products |
 | GET | `/users` | User accounts |
 | GET | `/companies` | Invented companies |
+| GET | `/messages` | E-mails, chat and text messages |
 
 ## Serve other data
 

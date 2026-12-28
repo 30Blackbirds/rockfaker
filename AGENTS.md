@@ -81,7 +81,7 @@ bun run playground        # interactive REPL
 
 | File | Port | Scope |
 | --- | --- | --- |
-| `mockoon/demo-api.json` | 4010 | `/courses`, `/places`, `/gigs`, `/products`, `/users`, `/companies` |
+| `mockoon/demo-api.json` | 4010 | `/courses`, `/places`, `/gigs`, `/products`, `/users`, `/companies`, `/messages` |
 
 Keep routes generic and FILE-backed. Product-specific mocks belong in the product's own repository.
 

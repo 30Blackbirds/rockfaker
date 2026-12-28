@@ -62,7 +62,7 @@ bun run mock:up
 
 See [mockoon/README.md](./mockoon/README.md) for endpoint list.
 
-The demo API serves `/courses`, `/places`, `/gigs`, `/products`, `/users` and `/companies`:
+The demo API serves `/courses`, `/places`, `/gigs`, `/products`, `/users`, `/companies` and `/messages`:
 
 ```ts
 const gigs = await fetch("http://localhost:4010/gigs").then((r) => r.json());
@@ -305,6 +305,13 @@ faker.lorem.sentence(); // music words in the faker's language
 ```ts
 faker.company.company(); // name, registration number, website, phone, address
 faker.company.jobTitle();
+```
+
+## Messages
+
+```ts
+faker.messages.message({ channel: "email" }); // sender, recipient, subject, body, time
+faker.messages.notification();
 ```
 
 ## Users and addresses

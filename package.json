@@ -130,6 +130,10 @@
       "types": "./dist/entries/company.d.ts",
       "import": "./dist/entries/company.js"
     },
+    "./messages": {
+      "types": "./dist/entries/messages.d.ts",
+      "import": "./dist/entries/messages.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"
