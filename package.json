@@ -126,6 +126,10 @@
       "types": "./dist/entries/lorem.d.ts",
       "import": "./dist/entries/lorem.js"
     },
+    "./company": {
+      "types": "./dist/entries/company.d.ts",
+      "import": "./dist/entries/company.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"

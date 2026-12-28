@@ -48,6 +48,7 @@ To start it with your project, add a script to `package.json`:
 | GET | `/gigs` | Shows |
 | GET | `/products` | Music shop products |
 | GET | `/users` | User accounts |
+| GET | `/companies` | Invented companies |
 
 ## Serve other data
 

@@ -177,6 +177,40 @@
       ],
       "enabled": true,
       "responseMode": null
+    },
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000006",
+      "type": "http",
+      "documentation": "Companies",
+      "method": "get",
+      "endpoint": "companies",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000006",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Companies",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/companies/companies.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
     }
   ],
   "rootChildren": [
@@ -199,6 +233,10 @@
     {
       "type": "route",
       "uuid": "a1f4c3d2-0000-4000-8000-000000000005"
+    },
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000006"
     }
   ],
   "proxyMode": false,

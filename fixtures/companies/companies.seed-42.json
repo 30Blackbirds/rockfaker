@@ -1,0 +1,212 @@
+[
+  {
+    "id": "cmp-709834",
+    "name": "B-Side Construction Inc",
+    "legalForm": "Inc",
+    "industry": "Retail",
+    "slogan": "Tuned before we start.",
+    "registrationNumber": "00-9379918",
+    "website": "https://b-side-construction.example.test",
+    "email": "hello@b-side-construction.example.test",
+    "phone": "+1-512-555-0170",
+    "address": {
+      "street": "Power Chord Street 99",
+      "postalCode": "17179",
+      "area": "Hackney",
+      "city": "London",
+      "country": "United Kingdom"
+    },
+    "employees": 371,
+    "founded": 1997,
+    "invented": true
+  },
+  {
+    "id": "cmp-152062",
+    "name": "Crescendo Foods LLC",
+    "legalForm": "LLC",
+    "industry": "Consulting",
+    "slogan": "The rhythm section of your business.",
+    "registrationNumber": "00-4644007",
+    "website": "https://crescendo-foods.example.test",
+    "email": "hello@crescendo-foods.example.test",
+    "phone": "+1-323-555-0147",
+    "address": {
+      "street": "Backbeat Terrace 142",
+      "postalCode": "57617",
+      "area": "Kreuzberg",
+      "city": "Berlin",
+      "country": "Germany"
+    },
+    "employees": 479,
+    "founded": 1988,
+    "invented": true
+  },
+  {
+    "id": "cmp-059931",
+    "name": "Crescendo Consulting Ltd",
+    "legalForm": "Ltd",
+    "industry": "Consulting",
+    "slogan": "Turned up to eleven.",
+    "registrationNumber": "00-8370896",
+    "website": "https://crescendo-consulting.example.test",
+    "email": "hello@crescendo-consulting.example.test",
+    "phone": "+1-216-555-0173",
+    "address": {
+      "street": "Vinyl Crescent 41",
+      "postalCode": "92312",
+      "area": "Capitol Hill",
+      "city": "Seattle",
+      "country": "United States"
+    },
+    "employees": 88,
+    "founded": 1975,
+    "invented": true
+  },
+  {
+    "id": "cmp-261064",
+    "name": "Setlist Media LLC",
+    "legalForm": "LLC",
+    "industry": "Retail",
+    "slogan": "From soundcheck to last chorus.",
+    "registrationNumber": "00-6959899",
+    "website": "https://setlist-media.example.test",
+    "email": "hello@setlist-media.example.test",
+    "phone": "+1-323-555-0189",
+    "address": {
+      "street": "Stairway Lane 149",
+      "postalCode": "40664",
+      "area": "Camden",
+      "city": "London",
+      "country": "United Kingdom"
+    },
+    "employees": 371,
+    "founded": 1967,
+    "invented": true
+  },
+  {
+    "id": "cmp-023480",
+    "name": "Middle Eight Energy Inc",
+    "legalForm": "Inc",
+    "industry": "Consulting",
+    "slogan": "Loud ideas, clean delivery.",
+    "registrationNumber": "00-2568034",
+    "website": "https://middle-eight-energy.example.test",
+    "email": "hello@middle-eight-energy.example.test",
+    "phone": "+1-212-555-0198",
+    "address": {
+      "street": "Middle Eight Mews 47",
+      "postalCode": "72367",
+      "area": "Brooklyn",
+      "city": "New York",
+      "country": "United States"
+    },
+    "employees": 438,
+    "founded": 2011,
+    "invented": true
+  },
+  {
+    "id": "cmp-803343",
+    "name": "Downstroke Design Inc",
+    "legalForm": "Inc",
+    "industry": "Media",
+    "slogan": "No filler, only singles.",
+    "registrationNumber": "00-4283426",
+    "website": "https://downstroke-design.example.test",
+    "email": "hello@downstroke-design.example.test",
+    "phone": "+1-313-555-0143",
+    "address": {
+      "street": "Feedback Road 63",
+      "postalCode": "36345",
+      "area": "Temple Bar",
+      "city": "Dublin",
+      "country": "Ireland"
+    },
+    "employees": 204,
+    "founded": 2003,
+    "invented": true
+  },
+  {
+    "id": "cmp-430138",
+    "name": "Gaffer Tape Energy Ltd",
+    "legalForm": "Ltd",
+    "industry": "Media",
+    "slogan": "From soundcheck to last chorus.",
+    "registrationNumber": "00-9045114",
+    "website": "https://gaffer-tape-energy.example.test",
+    "email": "hello@gaffer-tape-energy.example.test",
+    "phone": "+1-323-555-0183",
+    "address": {
+      "street": "Vinyl Crescent 44",
+      "postalCode": "26622",
+      "area": "East Nashville",
+      "city": "Nashville",
+      "country": "United States"
+    },
+    "employees": 109,
+    "founded": 2009,
+    "invented": true
+  },
+  {
+    "id": "cmp-829177",
+    "name": "Power Chord Partners LLC",
+    "legalForm": "LLC",
+    "industry": "Finance",
+    "slogan": "From soundcheck to last chorus.",
+    "registrationNumber": "00-9716552",
+    "website": "https://power-chord-partners.example.test",
+    "email": "hello@power-chord-partners.example.test",
+    "phone": "+1-212-555-0117",
+    "address": {
+      "street": "Power Chord Street 65",
+      "postalCode": "65832",
+      "area": "Silver Lake",
+      "city": "Los Angeles",
+      "country": "United States"
+    },
+    "employees": 397,
+    "founded": 1976,
+    "invented": true
+  },
+  {
+    "id": "cmp-201854",
+    "name": "Headstock Trading Ltd",
+    "legalForm": "Ltd",
+    "industry": "Energy",
+    "slogan": "Loud ideas, clean delivery.",
+    "registrationNumber": "00-0640428",
+    "website": "https://headstock-trading.example.test",
+    "email": "hello@headstock-trading.example.test",
+    "phone": "+1-212-555-0193",
+    "address": {
+      "street": "Stairway Lane 31",
+      "postalCode": "28296",
+      "area": "Silver Lake",
+      "city": "Los Angeles",
+      "country": "United States"
+    },
+    "employees": 84,
+    "founded": 2009,
+    "invented": true
+  },
+  {
+    "id": "cmp-482298",
+    "name": "Offbeat Insurance Group",
+    "legalForm": "Group",
+    "industry": "Finance",
+    "slogan": "Loud ideas, clean delivery.",
+    "registrationNumber": "00-2188713",
+    "website": "https://offbeat-insurance.example.test",
+    "email": "hello@offbeat-insurance.example.test",
+    "phone": "+1-216-555-0162",
+    "address": {
+      "street": "Stairway Lane 117",
+      "postalCode": "26080",
+      "area": "Brooklyn",
+      "city": "New York",
+      "country": "United States"
+    },
+    "employees": 198,
+    "founded": 1977,
+    "invented": true
+  }
+]
