@@ -290,6 +290,16 @@ faker.business.invoice({ kind: "studioDay" }); // lines, VAT and total that add 
 faker.business.grant(); // fund, programme, amount and deadline
 ```
 
+## Basic values
+
+```ts
+faker.string.uuid();
+faker.number.int({ min: 1, max: 10 });
+faker.date.past(); // counted from refDate
+faker.phone.number(); // reaches no one
+faker.lorem.sentence(); // music words in the faker's language
+```
+
 ## Users and addresses
 
 General data for any app. Names come from musicians, streets are music wordplay in real cities and e-mail

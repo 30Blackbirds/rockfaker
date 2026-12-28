@@ -4,6 +4,12 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `string`, `number`, `date`, `phone` and `lorem` modules for basic values: UUIDs, numbers, dates
+  counted from `refDate`, phone numbers that reach no one and filler text made of music words.
+  Also importable as `rockfaker/string` and so on. Existing output is unchanged.
+
 ## [3.4.1] - 2026-12-27
 
 ### Changed

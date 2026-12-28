@@ -106,6 +106,26 @@
       "types": "./dist/entries/users.d.ts",
       "import": "./dist/entries/users.js"
     },
+    "./string": {
+      "types": "./dist/entries/string.d.ts",
+      "import": "./dist/entries/string.js"
+    },
+    "./number": {
+      "types": "./dist/entries/number.d.ts",
+      "import": "./dist/entries/number.js"
+    },
+    "./date": {
+      "types": "./dist/entries/date.d.ts",
+      "import": "./dist/entries/date.js"
+    },
+    "./phone": {
+      "types": "./dist/entries/phone.d.ts",
+      "import": "./dist/entries/phone.js"
+    },
+    "./lorem": {
+      "types": "./dist/entries/lorem.d.ts",
+      "import": "./dist/entries/lorem.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"

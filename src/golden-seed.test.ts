@@ -14,8 +14,8 @@ const LOCALES = ["da", "en", "sv"] as const;
 const CALLS_PER_METHOD = 5;
 
 type Faker = ReturnType<typeof createRockstarFaker>;
-type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle" | "catalog" | "gear" | "gig" | "tour" | "festival" | "soundcheck" | "fans" | "community" | "shop" | "business" | "address" | "users";
-const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business", "address", "users"];
+type ModuleName = "person" | "band" | "education" | "industry" | "places" | "intranet" | "world" | "time" | "handle" | "catalog" | "gear" | "gig" | "tour" | "festival" | "soundcheck" | "fans" | "community" | "shop" | "business" | "address" | "users" | "string" | "number" | "date" | "phone" | "lorem";
+const MODULES: ModuleName[] = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business", "address", "users", "string", "number", "date", "phone", "lorem"];
 
 /** Arguments for methods that have required parameters. Methods not listed are called with none. */
 const ARGS: Record<string, (i: number) => unknown[]> = {
@@ -30,6 +30,7 @@ const ARGS: Record<string, (i: number) => unknown[]> = {
   "places.kindLabel": () => ["rehearsal_room"],
   "places.roleLabel": () => ["owner"],
   "places.rooms": () => ["rehearsal_room", 2],
+  "date.between": () => [{ from: "2020-01-01", to: "2025-01-01" }],
 };
 
 /** Methods that are not data draws or that take arguments the table above cannot express. */
