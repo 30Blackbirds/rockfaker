@@ -1,0 +1,162 @@
+[
+  {
+    "id": "msg-031017",
+    "channel": "chat",
+    "from": {
+      "name": "Debbie Hendrix",
+      "address": "fuzz_goblin_1976"
+    },
+    "to": {
+      "name": "Janis Young",
+      "address": "fuzz_goblin_1968"
+    },
+    "subject": null,
+    "body": "One more take?",
+    "sentAt": "2025-12-30T01:55:51.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-546348",
+    "channel": "email",
+    "from": {
+      "name": "Lemmy Jett",
+      "address": "lemmy.jett@example.test"
+    },
+    "to": {
+      "name": "Debbie Harry",
+      "address": "debbie.harry@example.test"
+    },
+    "subject": "Soundcheck moved to 4 pm",
+    "body": "Hi Debbie, soundcheck is now at 4 pm. Bring earplugs and your patience.",
+    "sentAt": "2025-12-29T06:16:20.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-601108",
+    "channel": "email",
+    "from": {
+      "name": "Axl Jagger",
+      "address": "axl.jagger@example.test"
+    },
+    "to": {
+      "name": "Kurt Joplin",
+      "address": "kurt.joplin@example.test"
+    },
+    "subject": "Rehearsal notes",
+    "body": "Hi Kurt, we start on the downbeat next time. The notes are attached.",
+    "sentAt": "2025-12-28T12:03:00.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-624569",
+    "channel": "sms",
+    "from": {
+      "name": "Axl Van Halen",
+      "address": "+1-206-555-0119"
+    },
+    "to": {
+      "name": "Stevie Van Halen",
+      "address": "+1-206-555-0117"
+    },
+    "subject": null,
+    "body": "That meeting could have been a single.",
+    "sentAt": "2025-12-25T01:30:53.000Z",
+    "read": false
+  },
+  {
+    "id": "msg-019901",
+    "channel": "chat",
+    "from": {
+      "name": "Slash Jagger",
+      "address": "riff_gremlin"
+    },
+    "to": {
+      "name": "Stevie Hendrix",
+      "address": "shreddy_ozzy"
+    },
+    "subject": null,
+    "body": "The demo sounds great.",
+    "sentAt": "2025-12-22T20:49:03.000Z",
+    "read": false
+  },
+  {
+    "id": "msg-124239",
+    "channel": "email",
+    "from": {
+      "name": "Ozzy Pop",
+      "address": "ozzy.pop@example.test"
+    },
+    "to": {
+      "name": "Joan Rose",
+      "address": "joan.rose@example.test"
+    },
+    "subject": "Your invoice is on the B-side",
+    "body": "Hi Joan, the invoice is attached. It pays better than it plays.",
+    "sentAt": "2025-12-21T13:16:19.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-531434",
+    "channel": "chat",
+    "from": {
+      "name": "Keith Kilmister",
+      "address": "born_to_be_loud"
+    },
+    "to": {
+      "name": "Keith Reznor",
+      "address": "tremolo_apostle_1982"
+    },
+    "subject": null,
+    "body": "The demo sounds great.",
+    "sentAt": "2025-12-18T18:33:55.000Z",
+    "read": false
+  },
+  {
+    "id": "msg-222827",
+    "channel": "sms",
+    "from": {
+      "name": "Axl Joplin",
+      "address": "+1-323-555-0120"
+    },
+    "to": {
+      "name": "Bono Grohl",
+      "address": "+1-323-555-0136"
+    },
+    "subject": null,
+    "body": "Encore at three, don't be late.",
+    "sentAt": "2025-12-12T15:08:02.000Z",
+    "read": true
+  },
+  {
+    "id": "msg-718050",
+    "channel": "email",
+    "from": {
+      "name": "Mick Osbourne",
+      "address": "mick.osbourne@example.test"
+    },
+    "to": {
+      "name": "Courtney Grohl",
+      "address": "courtney.grohl@example.test"
+    },
+    "subject": "Your invoice is on the B-side",
+    "body": "Hi Courtney, the invoice is attached. It pays better than it plays.",
+    "sentAt": "2025-12-09T06:46:32.000Z",
+    "read": false
+  },
+  {
+    "id": "msg-754042",
+    "channel": "chat",
+    "from": {
+      "name": "Freddie Armstrong",
+      "address": "shreddy_trent"
+    },
+    "to": {
+      "name": "Stevie Osbourne",
+      "address": "kickdrum_wrecker"
+    },
+    "subject": null,
+    "body": "That meeting could have been a single.",
+    "sentAt": "2025-12-04T21:12:37.000Z",
+    "read": false
+  }
+]

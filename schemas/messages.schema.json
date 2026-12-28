@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rockfaker.dev/schemas/messages.schema.json",
+  "title": "Messages",
+  "description": "fixtures/messages/messages.seed-*.json and GET /messages in the demo API.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/message"
+  },
+  "$defs": {
+    "party": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^msg-\\d{6}$"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "chat",
+            "sms"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/party"
+        },
+        "to": {
+          "$ref": "#/$defs/party"
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sentAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+        },
+        "read": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "channel",
+        "from",
+        "to",
+        "subject",
+        "body",
+        "sentAt",
+        "read"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

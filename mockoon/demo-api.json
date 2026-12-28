@@ -211,6 +211,40 @@
       ],
       "enabled": true,
       "responseMode": null
+    },
+    {
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000007",
+      "type": "http",
+      "documentation": "Messages",
+      "method": "get",
+      "endpoint": "messages",
+      "responses": [
+        {
+          "uuid": "b2e5d4c3-0000-4000-8000-000000000007",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Messages",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "FILE",
+          "filePath": "../fixtures/messages/messages.seed-42.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id"
+        }
+      ],
+      "enabled": true,
+      "responseMode": null
     }
   ],
   "rootChildren": [
@@ -237,6 +271,10 @@
     {
       "type": "route",
       "uuid": "a1f4c3d2-0000-4000-8000-000000000006"
+    },
+    {
+      "type": "route",
+      "uuid": "a1f4c3d2-0000-4000-8000-000000000007"
     }
   ],
   "proxyMode": false,

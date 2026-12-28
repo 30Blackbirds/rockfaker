@@ -4,6 +4,12 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `messages` module: e-mails, chat and text messages and notifications with senders, recipients,
+  subjects and timestamps. Also importable as `rockfaker/messages`, with a fixture, its JSON Schema
+  and `GET /messages` in the demo API. Existing output is unchanged.
+
 ## [3.6.0] - 2026-12-28
 
 ### Added

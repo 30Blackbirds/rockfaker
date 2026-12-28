@@ -27,6 +27,7 @@ import { DateModule } from "./modules/date.js";
 import { PhoneModule } from "./modules/phone.js";
 import { LoremModule } from "./modules/lorem.js";
 import { CompanyModule } from "./modules/company.js";
+import { MessagesModule } from "./modules/messages.js";
 import { locales, parseRefDate } from "./core/options.js";
 
 export type {
@@ -136,7 +137,7 @@ export type {
 
 export { DEFAULT_REF_DATE } from "./core/options.js";
 
-export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business", "address", "users", "string", "number", "date", "phone", "lorem", "company"] as const;
+export const MODULE_NAMES = ["person", "band", "education", "industry", "places", "intranet", "world", "time", "handle", "catalog", "gear", "gig", "tour", "festival", "soundcheck", "fans", "community", "shop", "business", "address", "users", "string", "number", "date", "phone", "lorem", "company", "messages"] as const;
 
 export type { FanProfile, FanReview, FirstGig, MerchItem, MerchKind, MerchOrder, ReviewKind, Taste } from "./modules/fans.js";
 export type { ForumThread, RoomChat, ChatRoomKind } from "./modules/community.js";
@@ -175,6 +176,7 @@ export { USER_ROLES } from "./modules/users.js";
 export type { NumberRange } from "./modules/number.js";
 
 export type { Company } from "./modules/company.js";
+export type { Message, MessageChannel, MessageParty, Notification } from "./modules/messages.js";
 
 export interface RockstarFakerOptions {
   locale?: LocaleCode;
@@ -211,6 +213,7 @@ export class RockstarFaker {
   readonly phone: PhoneModule;
   readonly lorem: LoremModule;
   readonly company: CompanyModule;
+  readonly messages: MessagesModule;
   readonly engine: Engine;
 
   private _locale: RockstarLocale;
@@ -247,6 +250,7 @@ export class RockstarFaker {
     this.phone = new PhoneModule(this.engine, () => this._locale);
     this.lorem = new LoremModule(this.engine, () => this._locale);
     this.company = new CompanyModule(this.engine, () => this._locale, this.refDate);
+    this.messages = new MessagesModule(this.engine, () => this._locale, this.refDate);
   }
 
   /** Switch locale on the fly */
