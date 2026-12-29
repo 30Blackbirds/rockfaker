@@ -1,0 +1,442 @@
+[
+  {
+    "id": "evt-640108",
+    "type": "concert",
+    "title": "Acoustic set: Blackbird",
+    "description": "A quiet set. Phones stay in pockets.",
+    "location": "Rehearsal room B-side",
+    "startsAt": "2026-01-06T19:30:00.000Z",
+    "endsAt": "2026-01-06T21:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Billie Kilmister",
+      "email": "billie.kilmister@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Lemmy Hendrix",
+        "email": "lemmy.hendrix@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Bonnie White",
+        "email": "bonnie.white@example.test",
+        "response": "pending"
+      }
+    ],
+    "capacity": 35
+  },
+  {
+    "id": "evt-921071",
+    "type": "party",
+    "title": "Release party: Born to Run",
+    "description": "We made it. Come and hear about it.",
+    "location": "The backstage kitchen",
+    "startsAt": "2026-01-25T19:30:00.000Z",
+    "endsAt": "2026-01-25T23:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Angus Raitt",
+      "email": "angus.raitt@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Flea Joplin",
+        "email": "flea.joplin@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Jett",
+        "email": "axl.jett@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Hendrix",
+        "email": "axl.hendrix@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Janis Raitt",
+        "email": "janis.raitt@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Bonnie Rose",
+        "email": "bonnie.rose@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Kurt Cobain",
+        "email": "kurt.cobain@example.test",
+        "response": "pending"
+      }
+    ],
+    "capacity": 25
+  },
+  {
+    "id": "evt-091417",
+    "type": "workshop",
+    "title": "Clinic: Comfortably Numb",
+    "description": "Ear care and hearing protection for loud rooms.",
+    "location": "Hall Graceland",
+    "startsAt": "2026-02-07T11:30:00.000Z",
+    "endsAt": "2026-02-07T15:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Dave Cobain",
+      "email": "dave.cobain@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Debbie Hendrix",
+        "email": "debbie.hendrix@example.test",
+        "response": "declined"
+      },
+      {
+        "name": "Dave Mercury",
+        "email": "dave.mercury@example.test",
+        "response": "declined"
+      },
+      {
+        "name": "Bono Nicks",
+        "email": "bono.nicks@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Nicks",
+        "email": "axl.nicks@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Joan Jagger",
+        "email": "joan.jagger@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Debbie Young",
+        "email": "debbie.young@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Mercury",
+        "email": "axl.mercury@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Mick Cobain",
+        "email": "mick.cobain@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 13
+  },
+  {
+    "id": "evt-005690",
+    "type": "workshop",
+    "title": "Workshop: Back in Black",
+    "description": "Hands on: from first riff to finished demo.",
+    "location": "The Sun Studio room",
+    "startsAt": "2026-02-26T10:30:00.000Z",
+    "endsAt": "2026-02-26T12:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Lemmy Grohl",
+      "email": "lemmy.grohl@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Jimi Rose",
+        "email": "jimi.rose@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Pop",
+        "email": "axl.pop@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Iggy Rose",
+        "email": "iggy.rose@example.test",
+        "response": "tentative"
+      },
+      {
+        "name": "Debbie Nicks",
+        "email": "debbie.nicks@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Debbie Mercury",
+        "email": "debbie.mercury@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Trent Nicks",
+        "email": "trent.nicks@example.test",
+        "response": "pending"
+      }
+    ],
+    "capacity": 29
+  },
+  {
+    "id": "evt-464776",
+    "type": "party",
+    "title": "Farewell: Time of Your Life",
+    "description": "One more round for a departing bandmate.",
+    "location": "The rooftop by Penny Lane",
+    "startsAt": "2026-03-02T18:30:00.000Z",
+    "endsAt": "2026-03-02T23:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Slash Hendrix",
+      "email": "slash.hendrix@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Eddie Mercury",
+        "email": "eddie.mercury@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Eddie Osbourne",
+        "email": "eddie.osbourne@example.test",
+        "response": "tentative"
+      },
+      {
+        "name": "Axl White",
+        "email": "axl.white@example.test",
+        "response": "declined"
+      },
+      {
+        "name": "Axl Hendrix",
+        "email": "axl.hendrix@example.test",
+        "response": "tentative"
+      },
+      {
+        "name": "Kurt Van Halen",
+        "email": "kurt.van.halen@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Jack Cobain",
+        "email": "jack.cobain@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 37
+  },
+  {
+    "id": "evt-259303",
+    "type": "rehearsal",
+    "title": "Rehearsal: Come Together",
+    "description": "The whole crew runs it from the top.",
+    "location": "Rehearsal room B-side",
+    "startsAt": "2026-03-04T16:30:00.000Z",
+    "endsAt": "2026-03-04T19:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Flea Joplin",
+      "email": "flea.joplin@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Iggy Young",
+        "email": "iggy.young@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Lemmy Joplin",
+        "email": "lemmy.joplin@example.test",
+        "response": "declined"
+      },
+      {
+        "name": "Freddie Young",
+        "email": "freddie.young@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Mick Mercury",
+        "email": "mick.mercury@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Jimi Young",
+        "email": "jimi.young@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Slash Kilmister",
+        "email": "slash.kilmister@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 20
+  },
+  {
+    "id": "evt-125076",
+    "type": "rehearsal",
+    "title": "Sectional: Paint It Black",
+    "description": "The rhythm section works through the hard bars.",
+    "location": "Meeting room Kashmir",
+    "startsAt": "2026-03-14T19:30:00.000Z",
+    "endsAt": "2026-03-14T22:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Bono Pop",
+      "email": "bono.pop@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Mick Rose",
+        "email": "mick.rose@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Iggy Osbourne",
+        "email": "iggy.osbourne@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Stevie Jagger",
+        "email": "stevie.jagger@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Ozzy Grohl",
+        "email": "ozzy.grohl@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Keith Young",
+        "email": "keith.young@example.test",
+        "response": "pending"
+      }
+    ],
+    "capacity": 5
+  },
+  {
+    "id": "evt-510267",
+    "type": "rehearsal",
+    "title": "Rehearsal: Come Together",
+    "description": "The whole crew runs it from the top.",
+    "location": "The Sun Studio room",
+    "startsAt": "2026-03-18T16:30:00.000Z",
+    "endsAt": "2026-03-18T19:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Ozzy Mercury",
+      "email": "ozzy.mercury@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Jack Osbourne",
+        "email": "jack.osbourne@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Freddie Nicks",
+        "email": "freddie.nicks@example.test",
+        "response": "tentative"
+      },
+      {
+        "name": "Axl Nicks",
+        "email": "axl.nicks@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Jimi Jagger",
+        "email": "jimi.jagger@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Stevie Osbourne",
+        "email": "stevie.osbourne@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 16
+  },
+  {
+    "id": "evt-272919",
+    "type": "meeting",
+    "title": "Budget review: Money",
+    "description": "The numbers, side A and side B.",
+    "location": "The Sun Studio room",
+    "startsAt": "2026-03-19T09:00:00.000Z",
+    "endsAt": "2026-03-19T09:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Bono Nicks",
+      "email": "bono.nicks@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Axl Osbourne",
+        "email": "axl.osbourne@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Lemmy White",
+        "email": "lemmy.white@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Kurt Jett",
+        "email": "kurt.jett@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Keith White",
+        "email": "keith.white@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Axl Cobain",
+        "email": "axl.cobain@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 7
+  },
+  {
+    "id": "evt-881382",
+    "type": "rehearsal",
+    "title": "Practice: Smells Like Team Spirit",
+    "description": "Loud, honest practice. Bring earplugs.",
+    "location": "The backstage kitchen",
+    "startsAt": "2026-03-23T20:30:00.000Z",
+    "endsAt": "2026-03-23T22:30:00.000Z",
+    "status": "confirmed",
+    "organizer": {
+      "name": "Axl Reznor",
+      "email": "axl.reznor@example.test"
+    },
+    "attendees": [
+      {
+        "name": "Courtney Rose",
+        "email": "courtney.rose@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Kurt Joplin",
+        "email": "kurt.joplin@example.test",
+        "response": "pending"
+      },
+      {
+        "name": "Mick Raitt",
+        "email": "mick.raitt@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Jack Joplin",
+        "email": "jack.joplin@example.test",
+        "response": "accepted"
+      },
+      {
+        "name": "Debbie Kilmister",
+        "email": "debbie.kilmister@example.test",
+        "response": "accepted"
+      }
+    ],
+    "capacity": 44
+  }
+]

@@ -134,6 +134,10 @@
       "types": "./dist/entries/messages.d.ts",
       "import": "./dist/entries/messages.js"
     },
+    "./events": {
+      "types": "./dist/entries/events.d.ts",
+      "import": "./dist/entries/events.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"

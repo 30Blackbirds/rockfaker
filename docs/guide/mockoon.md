@@ -50,6 +50,7 @@ To start it with your project, add a script to `package.json`:
 | GET | `/users` | User accounts |
 | GET | `/companies` | Invented companies |
 | GET | `/messages` | E-mails, chat and text messages |
+| GET | `/events` | Calendar and booking events |
 
 ## Serve other data
 

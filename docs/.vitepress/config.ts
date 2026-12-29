@@ -89,6 +89,7 @@ export default defineConfig({
           { text: "Basic values", link: "/reference/primitives" },
           { text: "Companies", link: "/reference/company" },
           { text: "Messages", link: "/reference/messages" },
+          { text: "Events", link: "/reference/events" },
           { text: "Catalog and industry", link: "/reference/catalog" },
           { text: "Gear", link: "/reference/gear" },
           { text: "Music shop", link: "/reference/shop" },

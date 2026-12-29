@@ -23,6 +23,7 @@ import courses from "rockfaker/fixtures/education/courses.seed-42.json";
 | `fixtures/users/` | User accounts with addresses |
 | `fixtures/companies/` | Invented companies |
 | `fixtures/messages/` | E-mails, chat and text messages |
+| `fixtures/events/` | Calendar and booking events |
 
 ## JSON Schemas
 
@@ -45,6 +46,7 @@ import schema from "rockfaker/schemas/products.schema.json";
 | [users](https://rockfaker.dev/schemas/users.schema.json) | `fixtures/users/`, `GET /users` |
 | [companies](https://rockfaker.dev/schemas/companies.schema.json) | `fixtures/companies/`, `GET /companies` |
 | [messages](https://rockfaker.dev/schemas/messages.schema.json) | `fixtures/messages/`, `GET /messages` |
+| [events](https://rockfaker.dev/schemas/events.schema.json) | `fixtures/events/`, `GET /events` |
 | [manifest](https://rockfaker.dev/schemas/manifest.schema.json) | `fixtures/manifest.json` |
 
 The schemas are strict: a field they do not list is an error. `GET /places` in the demo API returns
