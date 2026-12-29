@@ -4,6 +4,12 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `events` module: calendar and booking events (rehearsals, concerts, meetings, workshops and
+  parties) with locations, times, organizers and attendees. Also importable as `rockfaker/events`,
+  with a fixture, its JSON Schema and `GET /events` in the demo API. Existing output is unchanged.
+
 ## [3.7.0] - 2026-12-29
 
 ### Added
