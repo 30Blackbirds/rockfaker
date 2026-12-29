@@ -62,6 +62,7 @@ export default defineConfig({
       { text: "API", link: "/api/" },
       { text: "Reference", link: "/reference/people" },
       { text: "Playground", link: "/playground" },
+      { text: "Changelog", link: "/changelog" },
     ],
     sidebar: [
       {
@@ -76,7 +77,8 @@ export default defineConfig({
           { text: "Fixtures and HTTP mocks", link: "/guide/fixtures" },
           { text: "Set up Mockoon", link: "/guide/mockoon" },
           { text: "MCP server", link: "/guide/mcp" },
-          { text: "Upgrading to 2.0", link: "/guide/upgrading" },
+          { text: "Upgrading to 3.8", link: "/guide/upgrading" },
+          { text: "Changelog", link: "/changelog" },
           { text: "rockfaker and Faker", link: "/guide/faker-alternative" },
         ],
       },
