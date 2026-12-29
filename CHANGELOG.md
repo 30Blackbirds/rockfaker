@@ -4,6 +4,8 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+## [3.9.0] - 2026-12-29
+
 ### Added
 
 - `rockfaker` command: seeded data as JSON, CSV or SQL from the terminal, for example
@@ -126,7 +128,8 @@ The first version on npm.
 
 Versions before 2.0.0 were not published to npm; their history is in git.
 
-[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.8.0...HEAD
+[Unreleased]: https://github.com/30Blackbirds/rockfaker/compare/v3.9.0...HEAD
+[3.9.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.9.0
 [3.8.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.8.0
 [3.7.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.7.0
 [3.6.0]: https://github.com/30Blackbirds/rockfaker/releases/tag/v3.6.0
