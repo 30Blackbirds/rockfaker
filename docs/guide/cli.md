@@ -9,12 +9,12 @@ Fill a file or a database without writing code:
 
 ```bash
 npx rockfaker users 100 --locale da --format csv > users.csv
-npx rockfaker company 20 --format sql --table companies > companies.sql
+npx rockfaker company 20 --format sql --table firms > firms.sql
 npx rockfaker person.fullName 5 --seed 7
 ```
 
 The first argument is a module or `module.method`, the second how many rows you want. A bare module
-name means its list method, so `users` is `users.users`, `events` is `events.events` and `company`
+name picks its main method, so `users` is `users.users`, `events` is `events.events` and `company`
 is `company.companies`. `npx rockfaker --list` shows every method. Methods are called without
 arguments of their own.
 
