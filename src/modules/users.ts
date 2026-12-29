@@ -82,9 +82,14 @@ export class UsersModule {
     };
   }
 
-  /** A list of users with unique e-mail addresses. */
+  /** A list of users with unique e-mail addresses; namesakes get a number once the names run out. */
   users(count = 10, options: { role?: UserRole } = {}): User[] {
-    return this.engine.unique(() => this.user(options), { count, maxAttempts: count * 10, key: (u) => u.email });
+    return this.engine.unique(() => this.user(options), {
+      count,
+      maxAttempts: count * 10,
+      key: (u) => u.email,
+      numbered: (u, turn) => ({ ...u, email: u.email.replace("@", `${turn}@`) }),
+    });
   }
 }
 

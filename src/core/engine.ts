@@ -38,6 +38,8 @@ export interface UniqueOptions<T> {
   maxAttempts?: number;
   /** What makes two items the same. Defaults to the JSON form of the item. */
   key?: (item: T) => unknown;
+  /** Instead of throwing when the pool runs out, make a repeat distinct with its turn number (2, 3, ...). */
+  numbered?: (item: T, turn: number) => T;
 }
 
 export class Engine {
@@ -102,6 +104,21 @@ export class Engine {
       if (!seen.has(key)) {
         seen.add(key);
         results.push(item);
+      }
+    }
+    // The pool is played out: number the repeats, like a band's second and third album.
+    const { numbered } = options;
+    if (numbered) {
+      const turns = new Map<unknown, number>();
+      while (results.length < count) {
+        const item = generate();
+        let turn = turns.get(keyOf(item)) ?? 1;
+        let next: T;
+        do next = numbered(item, ++turn);
+        while (seen.has(keyOf(next)));
+        turns.set(keyOf(item), turn);
+        seen.add(keyOf(next));
+        results.push(next);
       }
     }
     if (results.length < count) {

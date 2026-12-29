@@ -4,6 +4,17 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `rockfaker` command: seeded data as JSON, CSV or SQL from the terminal, for example
+  `npx rockfaker users 100 --locale da --format csv`.
+
+### Changed
+
+- `users.users` and `company.companies` no longer throw when you ask for more than there are
+  distinct names; further e-mail addresses and company names get a number. Output that worked
+  before is unchanged.
+
 ## [3.8.0] - 2026-12-29
 
 ### Added
