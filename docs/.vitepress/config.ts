@@ -27,6 +27,15 @@ export default defineConfig({
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
   ],
   sitemap: { hostname: SITE },
+  // Right after a release CHANGELOG.md has an empty "Unreleased" section; leave that heading out.
+  markdown: {
+    config(md) {
+      md.core.ruler.push("empty-unreleased", ({ tokens }) => {
+        const at = tokens.findIndex((t, i) => t.tag === "h2" && tokens[i + 1]?.content === "[Unreleased]");
+        if (at !== -1 && tokens[at + 3]?.tag === "h2") tokens.splice(at, 3);
+      });
+    },
+  },
   // Canonical address and share tags differ per page.
   transformHead({ pageData, title, description }) {
     if (pageData.isNotFound) return [["meta", { name: "robots", content: "noindex" }]];
@@ -62,6 +71,7 @@ export default defineConfig({
       { text: "API", link: "/api/" },
       { text: "Reference", link: "/reference/people" },
       { text: "Playground", link: "/playground" },
+      { text: "Changelog", link: "/changelog" },
     ],
     sidebar: [
       {
@@ -76,7 +86,8 @@ export default defineConfig({
           { text: "Fixtures and HTTP mocks", link: "/guide/fixtures" },
           { text: "Set up Mockoon", link: "/guide/mockoon" },
           { text: "MCP server", link: "/guide/mcp" },
-          { text: "Upgrading to 2.0", link: "/guide/upgrading" },
+          { text: "Upgrading to 3.8", link: "/guide/upgrading" },
+          { text: "Changelog", link: "/changelog" },
           { text: "rockfaker and Faker", link: "/guide/faker-alternative" },
         ],
       },

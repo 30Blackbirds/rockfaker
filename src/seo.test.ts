@@ -18,6 +18,15 @@ describe("search and share tags", () => {
     expect(field(page, "description").length).toBeLessThanOrEqual(160);
   });
 
+  // A release bumps package.json; the upgrade page and its sidebar link have to follow.
+  test("the upgrade page is named after the current version", () => {
+    const { version } = JSON.parse(readFileSync(join(DOCS, "..", "package.json"), "utf8"));
+    const name = `Upgrading to ${version.split(".").slice(0, 2).join(".")}`;
+    expect(field("guide/upgrading.md", "title")).toBe(name);
+    expect(readFileSync(join(DOCS, "guide/upgrading.md"), "utf8")).toContain(`\n# ${name}\n`);
+    expect(readFileSync(join(DOCS, ".vitepress/config.ts"), "utf8")).toContain(`"${name}"`);
+  });
+
   test("no two pages share a title or a description", () => {
     for (const name of ["title", "description"]) {
       expect(new Set(pages.map((page) => field(page, name))).size).toBe(pages.length);
