@@ -10,8 +10,11 @@ addresses on the company's domain, messages go from one user to another, and eve
 attended by the users.
 
 ```ts
-const { company, users, messages, events } = faker.workspace.workspace();
-faker.workspace.workspace({ users: 25, messages: 100, events: 30 }); // defaults: 8, 20 and 10
+const data = faker.workspace.workspace();
+data.users; // also data.company, data.messages and data.events
+
+// 8 users, 20 messages and 10 events unless you say otherwise
+faker.workspace.workspace({ users: 25, messages: 100, events: 30 });
 ```
 
 <Try method="workspace.workspace" />
