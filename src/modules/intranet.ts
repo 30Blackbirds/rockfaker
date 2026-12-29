@@ -2,7 +2,7 @@ import type { Engine } from "../core/engine.js";
 import type { HouseAudience, IntranetLocale, RockstarLocale } from "../core/types.js";
 import type { PlaceBundle, PlacePersonFixture } from "./places.js";
 
-/** A shared room that is not tied to a lease, e.g. the kitchen or the tenants' room (US-016, US-020). */
+/** A shared room that is not tied to a lease, e.g. the kitchen or the tenants' room. */
 export interface HouseRoomFixture {
   id: string;
   key: string;
@@ -12,7 +12,7 @@ export interface HouseRoomFixture {
 
 /**
  * Where a lease stands on the fixture's day 0: running, starting later, or running with a notice
- * that ends it (US-009 to US-011).
+ * that ends it.
  */
 export type LeaseState = "active" | "starting" | "notice";
 
@@ -76,7 +76,7 @@ export interface HouseIntranetFixture {
   details: HouseDetailsFixture;
 }
 
-/** Days from a notice to the end of the lease (US-010: three months). */
+/** Days from a notice to the end of the lease: three months. */
 const NOTICE_DAYS = 91;
 const LEASE_STATES: readonly LeaseState[] = ["active", "notice", "starting"];
 
@@ -103,7 +103,7 @@ export class IntranetModule {
   /**
    * One lease per studio let to a single band; the band's first member is the primary tenant.
    * States cycle active, notice, starting, so a demo house has each kind once it has three.
-   * Only studio houses have leases; associations and bands come in M7.
+   * Only studio houses have leases.
    */
   leases(bundle: PlaceBundle): LeaseFixture[] {
     if (bundle.kind !== "studio_house") return [];
