@@ -350,6 +350,14 @@ claude mcp add rockfaker -- npx -y -p rockfaker rockfaker-mcp
 
 Other MCP clients use the same command: `npx -y -p rockfaker rockfaker-mcp`.
 
+## Command line
+
+```bash
+npx rockfaker users 100 --locale da --format csv
+```
+
+Writes JSON, CSV or SQL; `npx rockfaker --help` lists the options.
+
 ## Playground
 
 ```bash
