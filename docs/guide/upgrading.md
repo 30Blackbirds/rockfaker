@@ -1,9 +1,9 @@
 ---
-title: "Upgrading to 3.8"
-description: "What changes when you upgrade rockfaker to 3.8: seeded output, fixture paths and the mock API."
+title: "Upgrading to 3.9"
+description: "What changes when you upgrade rockfaker to 3.9: seeded output, fixture paths and the mock API."
 ---
 
-# Upgrading to 3.8
+# Upgrading to 3.9
 
 Coming from 3.x, nothing breaks: new modules are added and seeded output stays the same. Coming from
 an older major version, read the sections below. Every release is listed in the
