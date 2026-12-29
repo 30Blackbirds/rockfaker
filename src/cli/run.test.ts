@@ -19,6 +19,10 @@ describe("rockfaker command", () => {
     expect(JSON.parse(run(["person.fullName", "2", "--seed", "7"]))).toEqual(names);
   });
 
+  test("a single-item method named after its module still gives one row per count", () => {
+    expect(JSON.parse(run(["company.company", "3"]))).toHaveLength(3);
+  });
+
   test("csv has a header, quotes commas and writes nested values as JSON", () => {
     const [header, first] = run(["users", "1", "--format", "csv"]).split("\n");
     expect(header).toStartWith("id,name,");

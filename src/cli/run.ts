@@ -9,6 +9,8 @@ import { listMethods } from "../mcp/server.js";
 const LOCALE_CODES: readonly LocaleCode[] = ["da", "en", "sv"];
 const FORMATS = ["json", "csv", "sql"] as const;
 const MAX_COUNT = 100_000;
+/** Methods that take the row count themselves, so their rows stay unique and sorted. */
+const LIST_METHODS = new Set(["users.users", "company.companies", "messages.messages", "events.events"]);
 
 type Format = (typeof FORMATS)[number];
 type Row = Record<string, unknown>;
@@ -111,9 +113,8 @@ function toSql(data: unknown[], table: string): string {
 }
 
 /**
- * A bare module name means its list method (`users` is `users.users`). A list method named after
- * its module takes the count itself, so its rows stay unique and sorted; any other method is called
- * once per row.
+ * A bare module name means the method of the same name (`users` is `users.users`). A list method
+ * takes the count itself; any other method is called once per row.
  */
 function generate(target: string, count: number | undefined, options: Options): { data: unknown; method: string } {
   const [moduleName = "", given, ...rest] = target.split(".");
@@ -127,7 +128,7 @@ function generate(target: string, count: number | undefined, options: Options): 
     string,
     (...values: unknown[]) => unknown
   >;
-  const listsItself = methodName === moduleName || (moduleName === "company" && methodName === "companies");
+  const listsItself = LIST_METHODS.has(`${moduleName}.${methodName}`);
   let data: unknown;
   if (listsItself) data = module[methodName]!(count);
   else if (count === undefined) data = module[methodName]!();
