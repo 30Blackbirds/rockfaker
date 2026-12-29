@@ -86,6 +86,7 @@ export default defineConfig({
           { text: "Fixtures and HTTP mocks", link: "/guide/fixtures" },
           { text: "Set up Mockoon", link: "/guide/mockoon" },
           { text: "MCP server", link: "/guide/mcp" },
+          { text: "Command line", link: "/guide/cli" },
           { text: "Upgrading to 3.8", link: "/guide/upgrading" },
           { text: "Changelog", link: "/changelog" },
           { text: "rockfaker and Faker", link: "/guide/faker-alternative" },

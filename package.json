@@ -147,6 +147,7 @@
     "./mockoon/*": "./mockoon/*"
   },
   "bin": {
+    "rockfaker": "dist/cli/main.js",
     "rockfaker-mcp": "dist/mcp/cli.js"
   },
   "files": [

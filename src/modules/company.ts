@@ -74,9 +74,14 @@ export class CompanyModule {
     };
   }
 
-  /** A list of companies with unique names. */
+  /** A list of companies with unique names; repeats get a number once the names run out. */
   companies(count = 10): Company[] {
-    return this.engine.unique(() => this.company(), { count, maxAttempts: count * 10, key: (c) => c.name });
+    return this.engine.unique(() => this.company(), {
+      count,
+      maxAttempts: count * 10,
+      key: (c) => c.name,
+      numbered: (c, turn) => ({ ...c, name: `${c.name.slice(0, -c.legalForm.length).trimEnd()} ${turn} ${c.legalForm}` }),
+    });
   }
 
   /** A company name with its legal form. */

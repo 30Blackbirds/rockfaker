@@ -6,9 +6,17 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ### Added
 
+- `rockfaker` command: seeded data as JSON, CSV or SQL from the terminal, for example
+  `npx rockfaker users 100 --locale da --format csv`.
 - `workspace` module: one company with users, messages and events that refer to each other. Also
   importable as `rockfaker/workspace`, with a fixture, its JSON Schema and `GET /workspace` in the
   demo API. Existing output is unchanged.
+
+### Changed
+
+- `users.users` and `company.companies` no longer throw when you ask for more than there are
+  distinct names; further e-mail addresses and company names get a number. Output that worked
+  before is unchanged.
 
 ## [3.8.0] - 2026-12-29
 
