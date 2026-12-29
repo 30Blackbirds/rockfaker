@@ -4,6 +4,12 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 ## [Unreleased]
 
+### Added
+
+- `workspace` module: one company with users, messages and events that refer to each other. Also
+  importable as `rockfaker/workspace`, with a fixture, its JSON Schema and `GET /workspace` in the
+  demo API. Existing output is unchanged.
+
 ## [3.8.0] - 2026-12-29
 
 ### Added

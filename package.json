@@ -138,6 +138,10 @@
       "types": "./dist/entries/events.d.ts",
       "import": "./dist/entries/events.js"
     },
+    "./workspace": {
+      "types": "./dist/entries/workspace.d.ts",
+      "import": "./dist/entries/workspace.js"
+    },
     "./fixtures/*": "./fixtures/*",
     "./schemas/*": "./schemas/*",
     "./mockoon/*": "./mockoon/*"
