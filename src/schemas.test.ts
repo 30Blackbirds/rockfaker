@@ -28,6 +28,7 @@ const FIXTURE_SCHEMAS: [RegExp, string][] = [
   [/^companies\/companies\./, "companies"],
   [/^messages\/messages\./, "messages"],
   [/^events\/events\./, "events"],
+  [/^workspace\/workspace\./, "workspace"],
   [/^places\/famous-places\.json$/, "famous-places"],
   [/^places\/places\./, "places"],
   [/^places\/intranet\./, "intranet"],

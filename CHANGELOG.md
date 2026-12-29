@@ -8,6 +8,9 @@ Notable changes to rockfaker. Versions follow [Semantic Versioning](https://semv
 
 - `rockfaker` command: seeded data as JSON, CSV or SQL from the terminal, for example
   `npx rockfaker users 100 --locale da --format csv`.
+- `workspace` module: one company with users, messages and events that refer to each other. Also
+  importable as `rockfaker/workspace`, with a fixture, its JSON Schema and `GET /workspace` in the
+  demo API. Existing output is unchanged.
 
 ### Changed
 

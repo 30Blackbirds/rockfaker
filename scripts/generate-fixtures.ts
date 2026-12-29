@@ -54,6 +54,7 @@ function generate(seed: number) {
   writeJson(`companies/companies.seed-${seed}.json`, createRockstarFaker({ locale: "en", seed }).company.companies(LIST_COUNT));
   writeJson(`messages/messages.seed-${seed}.json`, createRockstarFaker({ locale: "en", seed }).messages.messages(LIST_COUNT));
   writeJson(`events/events.seed-${seed}.json`, createRockstarFaker({ locale: "en", seed }).events.events(LIST_COUNT));
+  writeJson(`workspace/workspace.seed-${seed}.json`, createRockstarFaker({ locale: "en", seed }).workspace.workspace());
 }
 
 /**
@@ -115,6 +116,7 @@ function checkMode(): boolean {
     join(FIXTURES, `companies/companies.seed-${DEFAULT_SEED}.json`),
     join(FIXTURES, `messages/messages.seed-${DEFAULT_SEED}.json`),
     join(FIXTURES, `events/events.seed-${DEFAULT_SEED}.json`),
+    join(FIXTURES, `workspace/workspace.seed-${DEFAULT_SEED}.json`),
   ];
   const expected = paths.map((path) => readFileSync(path, "utf8"));
   generate(DEFAULT_SEED);

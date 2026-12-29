@@ -102,6 +102,7 @@ export default defineConfig({
           { text: "Companies", link: "/reference/company" },
           { text: "Messages", link: "/reference/messages" },
           { text: "Events", link: "/reference/events" },
+          { text: "Linked data", link: "/reference/workspace" },
           { text: "Catalog and industry", link: "/reference/catalog" },
           { text: "Gear", link: "/reference/gear" },
           { text: "Music shop", link: "/reference/shop" },
