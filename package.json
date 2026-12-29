@@ -1,6 +1,6 @@
 {
   "name": "rockfaker",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "description": "Seeded fake data (faker) for JavaScript and TypeScript tests and demos, with a musical twist: JSON fixtures, Mockoon mock API and MCP server. Part of 30Blackbirds.",
   "type": "module",
   "main": "dist/index.js",
