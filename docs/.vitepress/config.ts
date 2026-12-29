@@ -27,6 +27,15 @@ export default defineConfig({
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
   ],
   sitemap: { hostname: SITE },
+  // Right after a release CHANGELOG.md has an empty "Unreleased" section; leave that heading out.
+  markdown: {
+    config(md) {
+      md.core.ruler.push("empty-unreleased", ({ tokens }) => {
+        const at = tokens.findIndex((t, i) => t.tag === "h2" && tokens[i + 1]?.content === "[Unreleased]");
+        if (at !== -1 && tokens[at + 3]?.tag === "h2") tokens.splice(at, 3);
+      });
+    },
+  },
   // Canonical address and share tags differ per page.
   transformHead({ pageData, title, description }) {
     if (pageData.isNotFound) return [["meta", { name: "robots", content: "noindex" }]];
