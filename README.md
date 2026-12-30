@@ -319,8 +319,13 @@ faker.messages.notification();
 ```ts
 faker.events.event({ type: "rehearsal" }); // title, location, start, end, organizer, attendees
 faker.events.events(10); // soonest first
+```
 
-// One company with users, messages and events that refer to each other
+## Linked data
+
+One company with users, messages and events that refer to each other, for apps with several tables.
+
+```ts
 faker.workspace.workspace({ users: 8, messages: 20, events: 10 });
 ```
 

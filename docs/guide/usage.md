@@ -47,4 +47,5 @@ should share one, or when you need `template`, `multiple` or `unique`.
 
 ## Without installing anything
 
-Use the [playground](/playground), or connect an AI assistant through the [MCP server](/guide/mcp).
+Use the [playground](/playground), run `npx rockfaker` on the [command line](/guide/cli), or connect
+an AI assistant through the [MCP server](/guide/mcp).
