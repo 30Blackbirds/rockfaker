@@ -32,11 +32,23 @@ faker.gig.show({ city: "Copenhagen" });
 
 <Try method="catalog.album" />
 
+No code needed for a file: the [command line](/guide/cli) writes JSON, CSV or SQL.
+
+```bash
+npx rockfaker users 100 --format csv > users.csv
+```
+
 ## What is in the box
 
 | Module | What you get |
 | --- | --- |
 | [person, band](/reference/people) | Names, stage names, genres, setlists |
+| [users, address](/reference/users) | User accounts with e-mail, role and address |
+| [string, number, date, phone, lorem](/reference/primitives) | Ids, numbers, dates, phone numbers, text |
+| [company](/reference/company) | Invented companies and job titles |
+| [messages](/reference/messages) | E-mails, chat, text messages, notifications |
+| [events](/reference/events) | Calendar and booking events |
+| [workspace](/reference/workspace) | Users, messages and events that refer to each other |
 | [industry, catalog](/reference/catalog) | Labels, venues, albums, tracklists, credits |
 | [gear](/reference/gear) | Instruments, pedalboards, riders, fault reports |
 | [shop](/reference/shop) | Products, stock, reviews, orders, returns |

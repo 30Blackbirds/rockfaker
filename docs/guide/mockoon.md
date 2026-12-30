@@ -51,6 +51,7 @@ To start it with your project, add a script to `package.json`:
 | GET | `/companies` | Invented companies |
 | GET | `/messages` | E-mails, chat and text messages |
 | GET | `/events` | Calendar and booking events |
+| GET | `/workspace` | A company with linked users, messages and events |
 
 ## Serve other data
 

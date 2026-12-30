@@ -13,7 +13,7 @@ and themed: every name, street and message carries a musical reference.
 - you want demo data that people enjoy reading
 - you need whole objects that hang together, such as orders whose totals add up or tours with off days
 - Danish or Swedish data matters
-- you also want committed JSON fixtures, JSON Schemas, a mock API or an MCP server
+- you also want committed JSON fixtures, JSON Schemas, a mock API, a command line or an MCP server
 
 ## Pick Faker when
 

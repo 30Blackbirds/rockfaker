@@ -37,7 +37,11 @@ features:
 npm install --save-dev rockfaker
 ```
 
-Or `bun add -d rockfaker`.
+Or `bun add -d rockfaker`. To get a file without writing code, use the [command line](/guide/cli):
+
+```bash
+npx rockfaker users 100 --format csv > users.csv
+```
 
 ## One call to hear it
 
